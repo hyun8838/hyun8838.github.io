@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <script>
 /* 첫 화면 깜빡임 방지: 저장된 테마를 먼저 적용 */
-(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t);}catch(e){}})();
+(function(){var d=document.documentElement;try{var t=localStorage.getItem('theme');if(t)d.setAttribute('data-theme',t);var l=localStorage.getItem('lang');if(l){d.setAttribute('data-lang',l);d.lang=l;}}catch(e){}})();
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -491,16 +491,19 @@ footer a{color:var(--t2)}
         <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       </button>
     </div>
+    <div class="ctrl" role="group" aria-label="Language">
+      <button type="button" data-set-lang="ko" aria-pressed="true">KOR</button><span class="sep">|</span><button type="button" data-set-lang="en" aria-pressed="false">ENG</button>
+    </div>
   </div>
 
   <div class="tabbar">
   <div class="tabs" role="tablist" aria-label="Portfolio index">
-    <button class="tab" role="tab" id="t-overview" aria-controls="overview" aria-selected="true"><small>01</small><span class="ko">이력서</span></button>
-    <button class="tab" role="tab" id="t-metrics" aria-controls="metrics" aria-selected="false"><small>02</small><span class="ko">고객 행동·실험 분석</span></button>
-    <button class="tab" role="tab" id="t-context" aria-controls="context" aria-selected="false"><small>03</small><span class="ko"><span>수요 발굴·<br>소비자 인사이트</span></span></button>
-    <button class="tab" role="tab" id="t-data" aria-controls="data" aria-selected="false"><small>04</small><span class="ko">데이터 검증</span></button>
-    <button class="tab" role="tab" id="t-build" aria-controls="build" aria-selected="false"><small>05</small><span class="ko"><span>운영 파이프라인·<br>챗봇</span></span></button>
-    <button class="tab" role="tab" id="t-papers" aria-controls="papers" aria-selected="false"><small>06</small><span class="ko">연구·방법론</span></button>
+    <button class="tab" role="tab" id="t-overview" aria-controls="overview" aria-selected="true"><small>01</small><span class="ko">이력서</span><span class="en">Resume</span></button>
+    <button class="tab" role="tab" id="t-metrics" aria-controls="metrics" aria-selected="false"><small>02</small><span class="ko">고객 행동</span><span class="en">Customers</span></button>
+    <button class="tab" role="tab" id="t-context" aria-controls="context" aria-selected="false"><small>03</small><span class="ko">시장·소비자 반응</span><span class="en">Markets &amp; Consumer Voice</span></button>
+    <button class="tab" role="tab" id="t-data" aria-controls="data" aria-selected="false"><small>04</small><span class="ko">데이터 검증</span><span class="en">Data Quality</span></button>
+    <button class="tab" role="tab" id="t-build" aria-controls="build" aria-selected="false"><small>05</small><span class="ko">파이프라인·RAG</span><span class="en">Pipelines &amp; RAG</span></button>
+    <button class="tab" role="tab" id="t-papers" aria-controls="papers" aria-selected="false"><small>06</small><span class="ko">연구·방법론</span><span class="en">Research</span></button>
   </div>
   <button type="button" class="tab-more" id="tabMore" aria-label="다음 탭 보기" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
   </div>
@@ -512,34 +515,34 @@ footer a{color:var(--t2)}
     <header class="hero">
       <div>
         <p class="role">Data Analyst</p>
-        <h1>전현일<span class="roman">Hyunil Jeon</span></h1>
-        <p class="line ko">현장의 데이터와 흩어진 데이터를 모아, 사람이 물건을 고르고, 쓰고, 다시 찾는 이유를 끝까지 파고들어 왔습니다. 매장 안팎의 움직임이 실제 의사결정으로 이어지는 현장에서, 사람의 행동을 읽는 분석가로 더 깊게 성장하고 싶습니다.</p>
+        <h1><span class="ko">전현일</span><span class="en">Hyunil Jeon</span><span class="roman ko">Hyunil Jeon</span></h1>
+        <p class="line ko">현장의 데이터와 흩어진 데이터를 모아, 사람이 물건을 고르고, 쓰고, 다시 찾는 이유를 끝까지 파고들어 왔습니다. 데이터가 실제 의사결정으로 이어지는 현장에서, 사람의 행동을 읽는 분석가로 더 깊게 성장하고 싶습니다.</p><p class="line en">I'm a data analyst who looks for the reasons behind what people do. I combine raw, real-world data with information scattered across sources to dig deep into why people choose a product, use it, and come back to it. Where data informs decisions, I want to be the analyst who understands the people behind the numbers.</p>
 
         <dl class="contact">
-          <div><dt><span class="ko">이메일</span></dt><dd><a href="mailto:wjsgusdlf46@naver.com">wjsgusdlf46@naver.com</a></dd></div>
+          <div><dt><span class="ko">이메일</span><span class="en">Email</span></dt><dd><a href="mailto:wjsgusdlf46@naver.com">wjsgusdlf46@naver.com</a></dd></div>
           <div><dt>GitHub</dt><dd><a href="https://github.com/hyun8838">github.com/hyun8838</a></dd></div>
-          <div><dt><span class="ko">거주지</span></dt><dd><span class="ko">서울시 동작구 상도동</span></dd></div>
-          <div><dt><span class="ko">생년월일</span></dt><dd>1996.04.06</dd></div>
-          <div><dt><span class="ko">병역</span></dt><dd><span class="ko">공군 병장 만기전역</span></dd></div>
+          <div><dt><span class="ko">거주지</span><span class="en">Location</span></dt><dd><span class="ko">서울시 동작구 상도동</span><span class="en">Sangdo-dong, Dongjak-gu, Seoul</span></dd></div>
+          <div><dt><span class="ko">생년월일</span><span class="en">Date of birth</span></dt><dd>1996.04.06</dd></div>
+          <div><dt><span class="ko">병역</span><span class="en">Military service</span></dt><dd><span class="ko">공군 병장 만기전역</span><span class="en">Republic of Korea Air Force, Sergeant, honorably discharged</span></dd></div>
         </dl>
         <div class="cta">
-          <a class="btn primary" href="#metrics"><span class="ko">프로젝트 상세 보기</span> →</a>
+          <a class="btn primary" href="#metrics"><span class="ko">프로젝트 상세 보기</span><span class="en">View project details</span> →</a>
           <details class="save" id="saveMenu">
             <summary class="btn">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-              <span class="ko">PDF로 저장</span>
+              <span class="ko">PDF로 저장</span><span class="en">Save as PDF</span>
             </summary>
             <div class="save-menu" role="menu">
-              <p class="save-title"><span class="ko">어떤 범위로 저장할까요?</span></p>
+              <p class="save-title"><span class="ko">어떤 범위로 저장할까요?</span><span class="en">What would you like to save?</span></p>
               <a class="save-opt" role="menuitem" href="assets/Hyunil_Jeon_Resume.pdf" download="전현일_이력서.pdf">
-                <strong><span class="ko">이력서만</span></strong>
-                <span><span class="ko">01 이력서 · A4 2쪽</span></span>
+                <strong><span class="ko">이력서만</span><span class="en">Resume only</span></strong>
+                <span><span class="ko">01 이력서 · A4 2쪽</span><span class="en">01 Resume · 2 A4 pages</span></span>
               </a>
               <a class="save-opt" role="menuitem" href="assets/Hyunil_Jeon_Portfolio.pdf" download="전현일_포트폴리오.pdf">
-                <strong><span class="ko">포트폴리오 전체</span></strong>
-                <span><span class="ko">이력서와 프로젝트 상세 01~06 · A4 <span data-pages>0</span>쪽</span></span>
+                <strong><span class="ko">포트폴리오 전체</span><span class="en">Full portfolio</span></strong>
+                <span><span class="ko">이력서와 프로젝트 상세 01~06 · A4 <span data-pages>0</span>쪽</span><span class="en">Resume and project details 01–06 · <span data-pages>0</span> A4 pages</span></span>
               </a>
-              <button type="button" class="save-print" id="printResume"><span class="ko">이력서 바로 인쇄하기</span></button>
+              <button type="button" class="save-print" id="printResume"><span class="ko">이력서 바로 인쇄하기</span><span class="en">Print the resume now</span></button>
             </div>
           </details>
         </div>
@@ -549,102 +552,102 @@ footer a{color:var(--t2)}
       </div>
     </header>
 
-    <p class="rs-guide ko">항목 오른쪽의 번호(<span class="go-detail">2-1 →</span>)를 누르면 다음 탭에서 문제 정의부터 한계까지 자세히 볼 수 있습니다.</p>
+    <p class="rs-guide ko">항목 오른쪽의 번호(<span class="go-detail">2-1 →</span>)를 누르면 다음 탭에서 문제 정의부터 한계까지 자세히 볼 수 있습니다.</p><p class="rs-guide en">Click the number next to an item (<span class="go-detail">2-1 →</span>) to open its full write-up, from problem to limitations, in the later tabs.</p>
 
     <section class="rs">
-      <h2 class="rs-h"><span class="ko">학력·경험</span><span class="rs-note ko">최신순</span></h2>
+      <h2 class="rs-h"><span class="ko">학력·경험</span><span class="en">Education &amp; Experience</span><span class="rs-note ko">최신순</span><span class="rs-note en">Most recent first</span></h2>
       <div class="rows">
 
-        <p class="group-label"><span class="ko">졸업 후 · 개인 프로젝트, 연구 의뢰, 논문</span></p>
+        <p class="group-label"><span class="ko">졸업 후 · 개인 프로젝트, 연구 의뢰, 논문</span><span class="en">After graduation · Personal projects, research commissions, papers</span></p>
         <div class="row"><span class="when">2026.09~2026.10</span><div class="what">
-          <p class="tags"><span class="tag type" data-kind="project"><span class="ko">프로젝트</span></span><span class="tag"><span class="ko">개인</span></span></p>
-          <strong><span class="ko">갤럭시 기기별 사용설명서 RAG 챗봇</span></strong>
-          <ul class="dots ko"><li>삼성 공식 설명서 120개를 기기별 검색 범위로 나누고 검색 구성 13개를 비교, R@5&nbsp;0.637&nbsp;→&nbsp;0.909 (BM25&nbsp;→&nbsp;최종 구성)</li><li>기기 필터로 top5의 다른 모델 설명서 비율 84.0%&nbsp;→&nbsp;0%</li></ul>
+          <p class="tags"><span class="tag type" data-kind="project"><span class="ko">프로젝트</span><span class="en">Project</span></span><span class="tag"><span class="ko">개인</span><span class="en">Personal</span></span></p>
+          <strong><span class="ko">갤럭시 기기별 사용설명서 RAG 챗봇</span><span class="en">Galaxy Device-Specific User Manual RAG Chatbot</span></strong>
+          <ul class="dots ko"><li>삼성 공식 설명서와 자가수리 가이드 120개를 기기별 검색 범위로 나누고 검색 구성 13개를 비교, R@5&nbsp;0.637&nbsp;→&nbsp;0.909 (BM25&nbsp;→&nbsp;최종 구성)</li><li>기기 필터로 top5의 다른 모델 설명서 비율 84.0%&nbsp;→&nbsp;0%</li></ul><ul class="dots en"><li>Split 120 official Samsung manuals and self-repair guides into per-device search scopes and compared 13 retrieval setups: R@5&nbsp;0.637&nbsp;→&nbsp;0.909 (BM25&nbsp;→&nbsp;final setup)</li><li>With the device filter, other models' manuals in the top 5 fell from 84.0%&nbsp;→&nbsp;0%</li></ul>
 
           <p class="row-tools"><span class="chip">Python</span><span class="chip">LangChain</span><span class="chip">Chroma</span><span class="chip">RAGAS</span></p>
-            <p class="abbr row-abbr ko"><b>* R@5</b>: 질문별 정답 근거 중 상위 5개 검색 결과 안에 든 비율의 평균</p>
+            <p class="abbr row-abbr ko"><b>* R@5</b>: 질문별 정답 근거 중 상위 5개 검색 결과 안에 든 비율의 평균</p><p class="abbr row-abbr en"><b>* R@5</b>: average share of each question's gold chunks (manual passages) that appear in the top 5 search results</p>
         </div><a class="ref go-detail" href="#p5-2">5-2 →</a></div>
         <div class="row"><span class="when">2026</span><div class="what">
-          <p class="tags"><span class="tag type" data-kind="paper"><span class="ko">논문</span></span><span class="tag">ICES 2026</span><span class="tag"><span class="ko">제2저자</span></span></p>
+          <p class="tags"><span class="tag type" data-kind="paper"><span class="ko">논문</span><span class="en">Paper</span></span><span class="tag">ICES 2026</span><span class="tag"><span class="ko">제2저자</span><span class="en">Second author</span></span></p>
           <strong>A Comparative Analysis of ESG Concepts in Home Economics Departments in Korea and Japan: Text Mining of Department Websites</strong>
-          <span class="sub ko">국제학술대회 · 분석 설계, 데이터 수집·분류, 분석, 결과 해석 담당</span>
+          <span class="sub ko">국제학술대회 · 분석 설계, 데이터 수집·분류, 분석, 결과 해석 담당</span><span class="sub en">International conference · Analysis design, data collection and classification, analysis, and interpretation</span>
 
           <p class="row-tools"><span class="chip">Python</span><span class="chip">gpt-4o-mini</span></p>
 
         </div><a class="ref go-detail" href="#p6-2">6-2 →</a></div>
         <div class="row"><span class="when">2026.05~2026.07</span><div class="what">
-          <p class="tags"><span class="tag type" data-kind="project"><span class="ko">프로젝트</span></span><span class="tag"><span class="ko">개인</span></span></p>
-          <strong><span class="ko">X5 RetailHero SMS 발송 대상 선정 (uplift 모델링)</span></strong>
-          <ul class="dots ko"><li>캠페인 고객 200,039명의 무작위 실험 데이터로 후보 28개를 nested CV로 비교</li><li>점수 상위 30%의 문자 효과 +7.37%p(전체의 약 2.2배), 새 고객 검증 실험 설계</li></ul>
+          <p class="tags"><span class="tag type" data-kind="project"><span class="ko">프로젝트</span><span class="en">Project</span></span><span class="tag"><span class="ko">개인</span><span class="en">Personal</span></span></p>
+          <strong><span class="ko">X5 RetailHero SMS 발송 대상 선정 (uplift 모델링)</span><span class="en">X5 RetailHero: Choosing SMS Recipients (Uplift Modeling)</span></strong>
+          <ul class="dots ko"><li>캠페인 고객 200,039명의 무작위 실험 데이터로 후보 28개를 nested CV로 비교</li><li>점수 상위 30%의 문자 효과 +7.37%p(전체의 약 2.2배), 새 고객 검증 실험 설계</li></ul><ul class="dots en"><li>Compared 28 candidate models with nested CV on randomized experiment data from 200,039 campaign customers</li><li>SMS effect in the top 30% by score: +7.37%p (about 2.2× the overall effect); proposed a follow-up experiment on new customers</li></ul>
 
           <p class="row-tools"><span class="chip">Python</span><span class="chip">XGBoost</span><span class="chip">LightGBM</span><span class="chip">scikit-uplift</span></p>
-            <p class="abbr row-abbr ko"><b>* uplift</b>: 문자를 받았을 때와 안 받았을 때의 구매 확률 차이</p>
+            <p class="abbr row-abbr ko"><b>* uplift</b>: 문자를 받았을 때와 안 받았을 때의 구매 확률 차이</p><p class="abbr row-abbr en"><b>* uplift</b>: difference in purchase probability between receiving and not receiving the SMS</p>
         </div><a class="ref go-detail" href="#p2-2">2-2 →</a></div>
         <div class="row"><span class="when">2026.01~2026.03</span><div class="what">
-          <p class="tags"><span class="tag type" data-kind="project"><span class="ko">프로젝트</span></span><span class="tag"><span class="ko">개인</span></span></p>
-          <strong><span class="ko">이커머스 행동 진단 대시보드</span></strong>
-          <ul class="dots ko"><li>원본 6개 테이블을 BigQuery SQL로 마트 4개로 설계하고 진단 화면 5개 구현</li><li>90일 재구매 지표가 1년 내 재구매 고객의 4분의 3을 놓친다는 점을 확인하고 A/B 테스트 제안</li></ul>
+          <p class="tags"><span class="tag type" data-kind="project"><span class="ko">프로젝트</span><span class="en">Project</span></span><span class="tag"><span class="ko">개인</span><span class="en">Personal</span></span></p>
+          <strong><span class="ko">이커머스 행동 진단 대시보드</span><span class="en">E-commerce Behavior Diagnostic Dashboard</span></strong>
+          <ul class="dots ko"><li>원본 6개 테이블을 BigQuery SQL로 마트 4개로 설계하고 진단 화면 5개 구현</li><li>90일 재구매 지표가 1년 내 재구매 고객의 4분의 3을 놓친다는 점을 확인하고 A/B 테스트 제안</li></ul><ul class="dots en"><li>Designed 4 data marts from 6 source tables in BigQuery SQL and built 5 diagnostic views</li><li>Found that the 90-day repurchase metric misses three-quarters of customers who repurchase within a year; proposed an A/B test</li></ul>
 
             <p class="row-tools"><span class="chip">BigQuery SQL</span><span class="chip">Python</span><span class="chip">Dash</span></p>
           </div><a class="ref go-detail" href="#p2-1">2-1 →</a></div>
 
         <div class="row"><span class="when">2025.07~2025.09</span><div class="what">
-          <p class="tags"><span class="tag type" data-kind="industry"><span class="ko">연구 의뢰</span></span><span class="tag"><span class="ko">개인</span></span></p>
-          <strong><span class="ko">패션 유튜브 댓글 반응 분석</span></strong>
-          <ul class="dots ko"><li>20개 채널 댓글 42,256건을 토픽 모델링으로 8개 토픽 도출, 배정된 댓글의 58.3%가 사이즈·할인 후기</li><li>의뢰받은 분석 결과가 Human Ecology Research(2026) 논문에 수록</li></ul>
+          <p class="tags"><span class="tag type" data-kind="industry"><span class="ko">연구 의뢰</span><span class="en">Research commission</span></span><span class="tag"><span class="ko">개인</span><span class="en">Personal</span></span></p>
+          <strong><span class="ko">패션 유튜브 댓글 반응 분석</span><span class="en">Fashion YouTube Comment Analysis</span></strong>
+          <ul class="dots ko"><li>20개 채널 댓글 42,256건에서 토픽 모델링으로 8개 토픽 도출, 배정된 댓글의 58.3%가 사이즈·할인 후기</li><li>의뢰받은 분석 결과가 Human Ecology Research(2026) 논문에 수록</li></ul><ul class="dots en"><li>Topic modeling on 42,256 comments from 20 channels produced 8 topics; 58.3% of assigned comments were size and discount reviews</li><li>The commissioned analysis was included in a 2026 paper in <i>Human Ecology Research</i></li></ul>
 
           <p class="row-tools"><span class="chip">Python</span><span class="chip">BERTopic</span></p>
         </div><a class="ref go-detail" href="#p3-3">3-3 →</a></div>
         <div class="row anchor"><span class="when">2023.09~2025.08</span><div class="what edu"><img class="edu-logo" src="assets/logo-korea.png" alt="고려대학교" width="40" height="40"><div class="edu-text">
-          <p class="tags"><span class="tag type" data-kind="edu"><span class="ko">학력</span></span></p>
-          <strong><span class="ko">고려대학교 대학원 통계학과</span></strong>
-          <span class="sub ko">석사 졸업</span>
+          <p class="tags"><span class="tag type" data-kind="edu"><span class="ko">학력</span><span class="en">Education</span></span></p>
+          <strong><span class="ko">고려대학교 대학원 통계학과</span><span class="en">Korea University Graduate School, Department of Statistics</span></strong>
+          <span class="sub ko">석사 졸업</span><span class="sub en">M.S.</span>
         </div></div><span class="ref"></span></div>
         <div class="group">
-          <p class="group-label"><span class="ko">재학 중 · 연구실 산학 과제, 공모전, 졸업논문</span></p>
+          <p class="group-label"><span class="ko">재학 중 · 연구실 산학 과제, 공모전, 졸업논문</span><span class="en">During the program · Lab industry projects, competitions, thesis</span></p>
           <div class="row"><span class="when">2025</span><div class="what">
-            <p class="tags"><span class="tag type" data-kind="paper"><span class="ko">논문</span></span><span class="tag"><span class="ko">석사 졸업논문</span></span></p>
+            <p class="tags"><span class="tag type" data-kind="paper"><span class="ko">논문</span><span class="en">Paper</span></span><span class="tag"><span class="ko">석사 졸업논문</span><span class="en">Master's thesis</span></span></p>
             <strong>A Three-Step Maximum Likelihood Approach to the Multilevel Topic Model</strong>
-            <span class="sub ko">2025 한국통계학회 하계학술논문발표회 학생세션 III 발표 (2025.06.20)</span>
+            <span class="sub ko">2025 한국통계학회 하계학술논문발표회 학생세션 III 발표 (2025.06.20)</span><span class="sub en">Presented at Student Session III, 2025 Korean Statistical Society Summer Conference (2025.06.20)</span>
           </div><a class="ref go-detail" href="#p6-1">6-1 →</a></div>
           <div class="row"><span class="when">2024.11~2025.02</span><div class="what">
-            <p class="tags"><span class="tag type" data-kind="industry"><span class="ko">산학협력</span></span><span class="tag"><span class="ko">LG전자</span></span><span class="tag"><span class="ko">4인 팀</span></span></p>
-            <strong><span class="ko">가전제품 VOC 분석</span></strong>
-            <span class="sub ko">고려대 생활과학연구소 의뢰</span>
-            <ul class="dots ko"><li>의류관리기 5,044건, 무선청소기 5,909건 후기를 연관어·네트워크로 분석</li><li>'미니' 연관어 순위 17위&nbsp;→&nbsp;1위 등 소형 제품의 사용 장면을 제품·메시지 검토 단서로 제시</li></ul>
+            <p class="tags"><span class="tag type" data-kind="industry"><span class="ko">산학협력</span><span class="en">Industry–academia</span></span><span class="tag"><span class="ko">LG전자</span><span class="en">LG Electronics</span></span><span class="tag"><span class="ko">4인 팀</span><span class="en">Team of 4</span></span></p>
+            <strong><span class="ko">가전제품 VOC 분석</span><span class="en">Home Appliance VOC Analysis</span></strong>
+            <span class="sub ko">고려대 생활과학연구소 의뢰</span><span class="sub en">Commissioned by the Center for Human Ecology Research, Korea University</span>
+            <ul class="dots ko"><li>의류관리기 5,044건, 무선청소기 5,909건 후기를 연관어·네트워크로 분석</li><li>'미니' 연관어 순위 17위&nbsp;→&nbsp;1위 등 소형 제품의 사용 장면을 제품·메시지 검토 단서로 제시</li></ul><ul class="dots en"><li>Analyzed 5,044 garment care cabinet posts and 5,909 cordless vacuum posts with associated words and networks</li><li>Presented usage scenes of small products as leads for product and messaging review, such as 'mini' rising from 17th&nbsp;→&nbsp;1st among associated words</li></ul>
 
           <p class="row-tools"><span class="chip">Python</span><span class="chip">KoNLPy</span><span class="chip">NetworkX</span></p>
 
         </div><a class="ref go-detail" href="#p3-2">3-2 →</a></div>
           <div class="row"><span class="when">2024.09~2024.12</span><div class="what">
-            <p class="tags"><span class="tag type" data-kind="industry"><span class="ko">산학협력</span></span><span class="tag"><span class="ko">닐슨 코리아</span></span><span class="tag"><span class="ko">3인 팀 (팀장)</span></span></p>
-            <strong><span class="ko">닐슨 코리아 시청기록 편집규칙 검증</span></strong>
-            <span class="sub ko">정부 주관 연구실 과제</span>
-            <ul class="dots ko"><li>원시 시청 로그의 편집규칙을 문서대로 독립 구현해 공식 집계와 기록 단위로 대조</li><li>불일치를 5개 유형으로 분류하고 보완 권고 4건을 정부 제출 보고서에 수록</li></ul>
+            <p class="tags"><span class="tag type" data-kind="industry"><span class="ko">산학협력</span><span class="en">Industry–academia</span></span><span class="tag"><span class="ko">닐슨 코리아</span><span class="en">Nielsen Korea</span></span><span class="tag"><span class="ko">3인 팀 (팀장)</span><span class="en">Team of 3 (team lead)</span></span></p>
+            <strong><span class="ko">닐슨 코리아 시청기록 편집규칙 검증</span><span class="en">Nielsen Korea Viewing-Record Editing Rule Validation</span></strong>
+            <span class="sub ko">정부 주관 연구실 과제</span><span class="sub en">Government-led lab project</span>
+            <ul class="dots ko"><li>원본 시청 로그의 편집규칙을 문서대로 독립 구현해 공식 집계와 기록 단위로 대조</li><li>불일치를 5개 유형으로 분류하고 보완 권고 4건을 정부 제출 보고서에 수록</li></ul><ul class="dots en"><li>Implemented the editing rules for raw viewing logs independently, as documented, and compared the output with official figures record by record</li><li>Classified mismatches into 5 types; 4 recommendations went into the report submitted to the government</li></ul>
 
             <p class="row-tools"><span class="chip">R</span></p>
           </div><a class="ref go-detail" href="#p4-1">4-1 →</a></div>
           <div class="row"><span class="when">2024.06~2024.08</span><div class="what">
-            <p class="tags"><span class="tag type" data-kind="industry"><span class="ko">산학협력</span></span><span class="tag">KT</span><span class="tag"><span class="ko">4인 팀</span></span></p>
-            <strong><span class="ko">KT 시청기록 편집규칙 검토</span></strong>
-            <span class="sub ko">정부 주관 연구실 과제</span>
-            <ul class="dots ko"><li>IPTV 편집규칙을 독립 구현해 KT 처리 결과와 시청 시간을 대조하고 규칙 적용 순서·기준의 타당성 검토</li><li>불일치를 3개 유형으로 분류하고 처리 순서 변경안 제안</li></ul>
+            <p class="tags"><span class="tag type" data-kind="industry"><span class="ko">산학협력</span><span class="en">Industry–academia</span></span><span class="tag">KT</span><span class="tag"><span class="ko">4인 팀</span><span class="en">Team of 4</span></span></p>
+            <strong><span class="ko">KT 시청기록 편집규칙 검토</span><span class="en">KT Viewing-Record Editing Rule Review</span></strong>
+            <span class="sub ko">정부 주관 연구실 과제</span><span class="sub en">Government-led lab project</span>
+            <ul class="dots ko"><li>IPTV 편집규칙을 독립 구현해 KT 처리 결과와 시청 시간을 대조하고 규칙 적용 순서·기준의 타당성 검토</li><li>불일치를 3개 유형으로 분류하고 처리 순서 변경안 제안</li></ul><ul class="dots en"><li>Implemented IPTV editing rules independently, compared viewing duration against KT's processed output, and reviewed whether the rule order and criteria held up</li><li>Classified mismatches into 3 types and proposed a revised processing order</li></ul>
 
             <p class="row-tools"><span class="chip">R</span></p>
 
         </div><a class="ref go-detail" href="#p4-2">4-2 →</a></div>
           <div class="row"><span class="when">2024.06~2024.07</span><div class="what">
-            <p class="tags"><span class="tag type" data-kind="contest"><span class="ko">공모전</span></span><span class="tag"><span class="ko">2024 빅콘테스트</span></span><span class="tag"><span class="ko">2인 팀</span></span></p>
-            <strong><span class="ko">전통시장 이동·체류 수요 유형화</span></strong>
-            <ul class="dots ko"><li>SKT 이동·체류 데이터와 공공 자료를 결합해 전국 830개 시장을 4유형으로 분류</li><li>유형별 시범 방안과 현장에서 수집할 판정 지표 제안</li></ul>
+            <p class="tags"><span class="tag type" data-kind="contest"><span class="ko">공모전</span><span class="en">Competition</span></span><span class="tag"><span class="ko">2024 빅콘테스트</span><span class="en">2024 BigContest</span></span><span class="tag"><span class="ko">2인 팀</span><span class="en">Team of 2</span></span></p>
+            <strong><span class="ko">전통시장 이동·체류 수요 유형화</span><span class="en">Traditional Market Typology by Movement and Stay Demand</span></strong>
+            <ul class="dots ko"><li>SKT 이동·체류 데이터와 공공 자료를 결합해 전국 830개 시장을 4유형으로 분류</li><li>유형별 시범 방안과 현장에서 수집할 판정 지표 제안</li></ul><ul class="dots en"><li>Combined SKT movement and stay data with public data to classify 830 markets nationwide into 4 types</li><li>Proposed a pilot plan for each type and on-site metrics to judge it</li></ul>
 
             <p class="row-tools"><span class="chip">Python</span><span class="chip">GeoPandas</span><span class="chip">scikit-learn</span></p>
           </div><a class="ref go-detail" href="#p3-1">3-1 →</a></div>
           <div class="row"><span class="when">2024.04~2024.06</span><div class="what">
-            <p class="tags"><span class="tag type" data-kind="project"><span class="ko">프로젝트</span></span><span class="tag"><span class="ko">대학원 수업</span></span><span class="tag"><span class="ko">6인 팀</span></span></p>
-            <strong><span class="ko">MLOps 기반 고객·마케팅 모니터링 대시보드</span></strong>
-            <span class="sub ko">유입 시뮬레이터·마케팅비 예측·CLV·재학습 구조 담당</span>
-            <ul class="dots ko"><li>마케팅비 예측 MAE 550.5(전일 값 예측 853.4, 시연 화면 기록값)</li><li>분포 변화 시 자동 재학습 구조 구현, 인위적으로 키운 입력에서 작동 확인</li></ul>
+            <p class="tags"><span class="tag type" data-kind="project"><span class="ko">프로젝트</span><span class="en">Project</span></span><span class="tag"><span class="ko">대학원 수업</span><span class="en">Graduate course</span></span><span class="tag"><span class="ko">6인 팀</span><span class="en">Team of 6</span></span></p>
+            <strong><span class="ko">MLOps 기반 이커머스 고객·마케팅 모니터링 대시보드</span><span class="en">MLOps-Based E-commerce Customer &amp; Marketing Monitoring Dashboard</span></strong>
+            <span class="sub ko">유입 시뮬레이터·마케팅비 예측·CLV·재학습 구조 담당</span><span class="sub en">My part: inflow simulator, marketing spend forecast, CLV, retraining setup</span>
+            <ul class="dots ko"><li>마케팅비 예측 MAE 550.5(전일 값 예측 853.4, 시연 화면 기록값)</li><li>분포 변화 시 자동 재학습 구조 구현, 인위적으로 키운 입력에서 작동 확인</li></ul><ul class="dots en"><li>Marketing spend forecast MAE 550.5 (previous-day baseline 853.4; values recorded on the demo screen)</li><li>Built automatic retraining on distribution shift and confirmed it works with artificially inflated input</li></ul>
 
           <p class="row-tools"><span class="chip">Python</span><span class="chip">Dash</span><span class="chip">LightGBM</span><span class="chip">SQLite</span></p>
 
@@ -652,22 +655,22 @@ footer a{color:var(--t2)}
         </div>
 
         <div class="row anchor"><span class="when">2016.03~2023.08</span><div class="what edu"><img class="edu-logo" src="assets/logo-konkuk.png" alt="건국대학교" width="40" height="40"><div class="edu-text">
-          <p class="tags"><span class="tag type" data-kind="edu"><span class="ko">학력</span></span></p>
-          <strong><span class="ko">건국대학교 통계학과</span></strong>
-          <span class="sub ko">학사 졸업</span>
+          <p class="tags"><span class="tag type" data-kind="edu"><span class="ko">학력</span><span class="en">Education</span></span></p>
+          <strong><span class="ko">건국대학교 통계학과</span><span class="en">Konkuk University, Department of Statistics</span></strong>
+          <span class="sub ko">학사 졸업</span><span class="sub en">B.S.</span>
         </div></div><span class="ref"></span></div>
         <div class="group">
-          <p class="group-label"><span class="ko">재학 중 · 병역 휴학</span></p>
+          <p class="group-label"><span class="ko">재학 중 · 병역 휴학</span><span class="en">During the program · Leave of absence for military service</span></p>
           <div class="row"><span class="when">2017.10~2019.09</span><div class="what">
-            <p class="tags"><span class="tag type" data-kind="military"><span class="ko">병역</span></span></p>
-            <strong><span class="ko">공군 병장 만기전역</span></strong>
+            <p class="tags"><span class="tag type" data-kind="military"><span class="ko">병역</span><span class="en">Military service</span></span></p>
+            <strong><span class="ko">공군 병장 만기전역</span><span class="en">Republic of Korea Air Force, Sergeant, honorably discharged</span></strong>
           </div><span class="ref"></span></div>
         </div>
       </div>
     </section>
 
     <section class="rs">
-      <h2 class="rs-h"><span class="ko">핵심 역량</span></h2>
+      <h2 class="rs-h"><span class="ko">핵심 역량</span><span class="en">Core skills</span></h2>
       <div>
         <ul class="skills ko">
           <li>고객 행동 분석: 리텐션·코호트·CLV <a href="#p2-1">2-1</a> <a href="#p5-1">5-1</a></li>
@@ -676,208 +679,208 @@ footer a{color:var(--t2)}
           <li>텍스트 마이닝: 연관어·토픽 모델링 <a href="#p3-2">3-2</a> <a href="#p3-3">3-3</a> <a href="#p6-1">6-1</a> <a href="#p6-2">6-2</a></li>
           <li>데이터 통합·검증: SQL, 크롤링·API 수집, 로그 정형화·대조 <a href="#p2-1">2-1</a> <a href="#p3-1">3-1</a> <a href="#p3-2">3-2</a> <a href="#p3-3">3-3</a> <a href="#p4-1">4-1</a> <a href="#p4-2">4-2</a> <a href="#p6-2">6-2</a></li>
           <li>대시보드·RAG 챗봇 구현: Dash·Plotly, LangChain <a href="#p2-1">2-1</a> <a href="#p5-1">5-1</a> <a href="#p5-2">5-2</a></li>
-        </ul>
+        </ul><ul class="skills en"><li>Customer behavior analysis: retention, cohorts, CLV <a href="#p2-1">2-1</a> <a href="#p5-1">5-1</a></li> <li>Effect estimation: randomized experiment data, uplift modeling <a href="#p2-2">2-2</a></li> <li>Segmentation: clustering, archetypes, customer segment exploration <a href="#p2-2">2-2</a> <a href="#p3-1">3-1</a></li> <li>Text mining: associated words, topic modeling <a href="#p3-2">3-2</a> <a href="#p3-3">3-3</a> <a href="#p6-1">6-1</a> <a href="#p6-2">6-2</a></li> <li>Data integration and validation: SQL, crawling and API collection, log structuring and reconciliation <a href="#p2-1">2-1</a> <a href="#p3-1">3-1</a> <a href="#p3-2">3-2</a> <a href="#p3-3">3-3</a> <a href="#p4-1">4-1</a> <a href="#p4-2">4-2</a> <a href="#p6-2">6-2</a></li> <li>Building dashboards and RAG chatbots: Dash, Plotly, LangChain <a href="#p2-1">2-1</a> <a href="#p5-1">5-1</a> <a href="#p5-2">5-2</a></li></ul>
 
         <div class="toolrow"><span class="chip">SQL (BigQuery)</span><span class="chip">Python</span><span class="chip">R</span><span class="chip">pandas</span><span class="chip">GeoPandas</span><span class="chip"><span class="nw">scikit-learn</span></span><span class="chip">XGBoost</span><span class="chip">LightGBM</span><span class="chip">Optuna</span><span class="chip"><span class="nw">scikit-uplift</span></span><span class="chip">Dash</span><span class="chip">Plotly</span><span class="chip">SQLite</span><span class="chip">KoNLPy</span><span class="chip">NetworkX</span><span class="chip">LangChain</span><span class="chip">Chroma</span><span class="chip">RAGAS</span></div>
       </div>
     </section>
 
     <section class="rs">
-      <h2 class="rs-h"><span class="ko">자격·어학</span></h2>
+      <h2 class="rs-h"><span class="ko">자격·어학</span><span class="en">Certifications &amp; Language</span></h2>
       <div class="rows">
-        <div class="row"><span class="when">2026.02</span><div class="what"><strong><span class="ko">데이터분석 준전문가 (ADsP)</span></strong><span class="sub ko">한국데이터산업진흥원</span></div><span class="ref"></span></div>
-        <div class="row"><span class="when">2025.12</span><div class="what"><strong>OPIc IH</strong><span class="sub ko">영어 말하기 · Intermediate High</span></div><span class="ref"></span></div>
-        <div class="row"><span class="when">2025.06</span><div class="what"><strong><span class="ko">SQL 개발자 (SQLD)</span></strong><span class="sub ko">한국데이터산업진흥원</span></div><span class="ref"></span></div>
+        <div class="row"><span class="when">2026.02</span><div class="what"><strong><span class="ko">데이터분석 준전문가 (ADsP)</span><span class="en">Advanced Data Analytics Semi-Professional (ADsP)</span></strong><span class="sub ko">한국데이터산업진흥원</span><span class="sub en">Korea Data Agency</span></div><span class="ref"></span></div>
+        <div class="row"><span class="when">2025.12</span><div class="what"><strong>OPIc IH</strong><span class="sub ko">영어 말하기 · Intermediate High</span><span class="sub en">English speaking · Intermediate High</span></div><span class="ref"></span></div>
+        <div class="row"><span class="when">2025.06</span><div class="what"><strong><span class="ko">SQL 개발자 (SQLD)</span><span class="en">SQL Developer (SQLD)</span></strong><span class="sub ko">한국데이터산업진흥원</span><span class="sub en">Korea Data Agency</span></div><span class="ref"></span></div>
       </div>
     </section>
   </section>
 
   <!-- =================== 02 고객 행동·실험 분석 =================== -->
   <section class="panel" id="metrics" role="tabpanel" aria-labelledby="t-metrics" hidden>
-    <h2><span class="en-eyebrow">02</span><span class="ko">고객 행동·실험 분석</span></h2>
-    <div class="lead chapter-intro"><p class="ci-label"><span class="ko">챕터 요약</span></p><p class="ci-head"><span class="ko">90일 재구매율, 구매 확률처럼 익숙한 지표가 실제 고객 행동을 반영하는지부터 검증했습니다.</span></p><p class="ci-body"><span class="ko">이커머스 데이터에서는 재구매가 약하다는 신호가 측정 기간 탓인지 보려고, 365일을 모두 관측한 고객 10,551명으로 분모를 고정해 기간별 재구매율을 다시 계산했습니다. SMS 캠페인에서는 질문 자체를 바꿨습니다. 살 것 같은 고객 대신 문자를 받아야 사는 고객을 찾기 위해 무작위 실험 데이터로 uplift 모델을 만들었습니다. 두 결과 모두 결론에서 멈추지 않고, 다음에 돌릴 A/B 테스트와 검증 실험 설계로 이어집니다.</span></p><nav class="ci-jump" aria-label="Projects in this chapter"><a href="#p2-1"><b>2-1</b><span class="ko">이커머스 행동 진단 대시보드</span><i aria-hidden="true">↓</i></a><a href="#p2-2"><b>2-2</b><span class="ko">X5 RetailHero SMS 발송 대상 선정 (uplift 모델링)</span><i aria-hidden="true">↓</i></a></nav></div>
+    <h2><span class="en-eyebrow">02</span><span class="ko">고객 행동</span><span class="en">Customers</span></h2>
+    <div class="lead chapter-intro"><p class="ci-label"><span class="ko">챕터 요약</span><span class="en">Chapter summary</span></p><p class="ci-head"><span class="ko">90일 재구매율, 구매 확률처럼 익숙한 지표가 실제 고객 행동을 반영하는지부터 검증했습니다.</span><span class="en">I started by checking whether familiar metrics, such as the 90-day repurchase rate and purchase probability, reflect what customers actually do.</span></p><p class="ci-body"><span class="ko">이커머스 데이터에서는 재구매가 약하다는 신호가 측정 기간 탓인지 보려고, 365일을 모두 관측한 고객 10,551명으로 분모를 고정해 기간별 재구매율을 다시 계산했습니다. SMS 캠페인에서는 살 것 같은 고객 대신 문자를 받아야 사는 고객을 찾기 위해 무작위 실험 데이터로 uplift 모델을 만들었습니다. 두 결과를 바탕으로 다음에 진행할 A/B 테스트와 검증 실험을 제안했습니다.</span><span class="en">With the e-commerce data, I wanted to know whether the weak repurchase signal came from the measurement window, so I fixed the denominator to 10,551 customers observed for the full 365 days and recalculated repurchase rates by period. For the SMS campaign, I built an uplift model on randomized experiment data to find customers who buy because they get the text, not customers who would buy anyway. Based on both results, I proposed follow-up A/B tests and experiments.</span></p><nav class="ci-jump" aria-label="Projects in this chapter"><a href="#p2-1"><b>2-1</b><span class="ko">이커머스 행동 진단 대시보드</span><span class="en">E-commerce Behavior Diagnostic Dashboard</span><i aria-hidden="true">↓</i></a><a href="#p2-2"><b>2-2</b><span class="ko">X5 RetailHero SMS 발송 대상 선정 (uplift 모델링)</span><span class="en">X5 RetailHero: Choosing SMS Recipients (Uplift Modeling)</span><i aria-hidden="true">↓</i></a></nav></div>
 
     <article class="proj" id="p2-1">
-      <h3><span class="no">2-1</span><span class="ko">이커머스 행동 진단 대시보드</span></h3>
-      <p class="meta"><span class="ko">개인 프로젝트 · 2026.01~2026.03 · BigQuery 공개 theLook 합성 데이터 (유저 100,000명, 이벤트 2,425,654건)</span></p>
+      <h3><span class="no">2-1</span><span class="ko">이커머스 행동 진단 대시보드</span><span class="en">E-commerce Behavior Diagnostic Dashboard</span></h3>
+      <p class="meta"><span class="ko">개인 프로젝트 · 2026.01~2026.03 · BigQuery 공개 theLook 합성 데이터 (유저 100,000명, 이벤트 2,425,654건)</span><span class="en">Personal project · 2026.01–2026.03 · Public theLook synthetic data on BigQuery (100,000 users, 2,425,654 events)</span></p>
       <p class="links"><span class="chip">BigQuery SQL</span><span class="chip">Python</span><span class="chip">Dash</span><span class="chip">Plotly</span> <a class="gh" href="https://github.com/hyun8838/thelook-ecommerce-analytics" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><code>hyun8838/thelook-ecommerce-analytics</code><span class="gh-arrow" aria-hidden="true">↗</span></a></p>
-      <p class="tldr ko">재구매가 약해 보인 이유가 고객인지 90일이라는 측정 기간인지부터 의심해 같은 고객으로 다시 비교하고, 90일 이후까지 나눈 재구매 안내 실험을 제안</p>
+      <p class="tldr ko">재구매가 약해 보인 이유가 고객에게 있는지, 90일이라는 측정 기간에 있는지부터 따져 보려고 같은 고객으로 다시 비교하고, 90일 이후까지 나눈 재구매 안내 실험을 제안</p><p class="tldr en">To see whether repurchases looked weak because of the customers or because of the 90-day window, I compared the same customers again and proposed a repurchase reminder experiment with send timing split beyond 90 days</p>
 
       <div class="stats three">
-        <div class="stat"><b>3/4</b><span class="ko">1년 내 재구매 고객 783명 중 90일 지표가 놓친 비중</span></div>
-        <div class="stat"><b>1.90&nbsp;→&nbsp;7.42%</b><span class="ko">같은 고객 10,551명의 재구매율 (90일&nbsp;→&nbsp;365일)</span></div>
-        <div class="stat"><b>1,076&nbsp;→&nbsp;4,446</b><span class="ko">월 주문 수. 객단가는 그대로라 성장의 출처는 주문 수</span></div>
+        <div class="stat"><b>3/4</b><span class="ko">1년 내 재구매 고객 783명 중 90일 지표가 놓친 비중</span><span class="en">Share of the 783 customers who repurchased within a year that the 90-day metric missed</span></div>
+        <div class="stat"><b>1.90&nbsp;→&nbsp;7.42%</b><span class="ko">같은 고객 10,551명의 재구매율 (90일&nbsp;→&nbsp;365일)</span><span class="en">Repurchase rate of the same 10,551 customers (90&nbsp;→&nbsp;365 days)</span></div>
+        <div class="stat"><b>1,076&nbsp;→&nbsp;4,446</b><span class="ko">월 주문 수. 객단가는 그대로라 성장은 주문 수가 늘어난 데서 나옴</span><span class="en">Monthly orders. Average order value stayed flat, so growth came from order count</span></div>
       </div>
       <dl class="steps">
-        <dt><span class="ko">문제</span></dt>
+        <dt><span class="ko">문제</span><span class="en">Problem</span></dt>
         <dd>
-          <p class="ko">EDA에서 반복 구매가 드물고 재구매 간격이 길어 90일 재구매 지표로는 신호가 약했으나, 주문 수는 계속 증가함. 개선 대상을 정하려면 두 가지를 먼저 확인해야 했음</p>
+          <p class="ko">EDA에서 반복 구매가 드물고 재구매 간격이 길어 90일 재구매 지표로는 신호가 약했으나, 주문 수는 계속 증가함. 개선 대상을 정하려면 두 가지를 먼저 확인해야 했음</p><p class="en">EDA showed that repeat purchases were rare and repurchase gaps were long, so the 90-day repurchase metric gave a weak signal, yet orders kept growing. Two things had to be checked before choosing what to improve</p>
 
-          <ul class="ko"><li><b>재구매가 약한 원인</b>: 측정 기간 때문인가, 유입 부족이나 구매 전 이탈 때문인가</li><li><b>주문 증가의 출처</b>: 주문 수, 객단가, 반복 주문 중 어디인가</li></ul>
+          <ul class="ko"><li><b>재구매가 약해 보이는 이유</b>: 측정 기간 때문인가, 유입 부족이나 구매 전 이탈 때문인가</li><li><b>주문 증가의 출처</b>: 주문 수, 객단가, 반복 주문 중 어디인가</li></ul><ul class="en"><li><b>Why repurchase looked weak</b>: the measurement window, or low inflow and drop-off before purchase?</li><li><b>Where order growth came from</b>: order count, average order value, or repeat orders?</li></ul>
 
         </dd>
-        <dt><span class="ko">가설</span></dt>
+        <dt><span class="ko">가설</span><span class="en">Hypothesis</span></dt>
         <dd>
-          <p class="ko">재구매 간격이 길면 상당수가 90일 이후에 일어나므로, 90일 지표는 재구매를 과소 측정할 것으로 봄</p>
+          <p class="ko">재구매 간격이 길면 상당수가 90일 이후에 일어나므로, 90일 지표는 재구매를 과소 측정할 것으로 봄</p><p class="en">With long repurchase gaps, many repurchases happen after 90 days, so the 90-day metric would undercount them</p>
 
         </dd>
-        <dt><span class="ko">방법</span></dt>
+        <dt><span class="ko">방법</span><span class="en">Method</span></dt>
         <dd>
           <ul class="ko">
             <li><b>분모 고정</b>: 고객마다 관측 기간이 달라 비교가 왜곡되지 않도록, 첫 주문 후 365일을 모두 관측한 고객 10,551명으로 분모를 고정하고 같은 고객의 90일, 180일, 365일 누적 재구매율을 비교</li>
             <li><b>데이터 마트</b>: 원본 6개 테이블을 세션, 주문, 고객, 품목 단위의 마트 4개로 나눠 BigQuery SQL로 설계. 주문 순번, 재구매 간격, 코호트는 윈도우 함수로 집계</li>
             <li><b>지표 정의</b>: 주문액은 취소 주문 제외, MAU는 ID가 있는 사용자 기준, 재구매율은 기간을 다 관측한 고객만 분모로 사용</li>
             <li><b>대시보드</b>: 성장, 세션 퍼널, 재구매, 상품, 고객 5개 화면이 각각 질문 하나에 답하도록 구현하고, 모든 차트에 같은 기간 필터를 적용</li>
-          </ul>
+          </ul><ul class="en"><li><b>Fixed denominator</b>: Observation periods differ by customer and distort comparisons, so I fixed the denominator to 10,551 customers observed for all 365 days after their first order and compared the same customers' cumulative repurchase rates at 90, 180, and 365 days</li> <li><b>Data marts</b>: Designed 4 marts in BigQuery SQL from 6 source tables, at session, order, customer, and item level. Order sequence, repurchase gap, and cohorts computed with window functions</li> <li><b>Metric definitions</b>: Order value excludes canceled orders, MAU counts users with an ID, and repurchase rate uses only customers observed for the full period as the denominator</li> <li><b>Dashboard</b>: Built 5 views (growth, session funnel, repurchase, products, customers), each answering one question, with the same date filter on every chart</li></ul>
 
         </dd>
-        <dt><span class="ko">결과</span></dt>
+        <dt><span class="ko">결과</span><span class="en">Results</span></dt>
         <dd>
           <div class="scroll">
           <table class="tbl">
-            <thead><tr><th><span class="ko">관측 기간 (같은 고객 10,551명)</span></th><th class="num">90<span class="ko">일</span></th><th class="num">180<span class="ko">일</span></th><th class="num">365<span class="ko">일</span></th></tr></thead>
-            <tbody><tr><td><span class="ko">누적 재구매율</span></td><td class="num">1.90%</td><td class="num">3.71%</td><td class="num">7.42%</td></tr></tbody>
+            <thead><tr><th><span class="ko">관측 기간 (같은 고객 10,551명)</span><span class="en">Observation window (same 10,551 customers)</span></th><th class="num">90<span class="ko">일</span><span class="en">days</span></th><th class="num">180<span class="ko">일</span><span class="en">days</span></th><th class="num">365<span class="ko">일</span><span class="en">days</span></th></tr></thead>
+            <tbody><tr><td><span class="ko">누적 재구매율</span><span class="en">Cumulative repurchase rate</span></td><td class="num">1.90%</td><td class="num">3.71%</td><td class="num">7.42%</td></tr></tbody>
           </table>
           </div>
           <ul class="ko">
             <li>1년 내 재구매 고객 783명 중 90일 안에 재구매한 고객은 200명</li>
-            <li>주문액 증가의 출처는 주문 수. 객단가는 36개월 내내 82.53~91.22</li>
+            <li>주문액 증가는 주문 수가 늘어난 데서 나옴. 객단가는 36개월 내내 82.53~91.22</li>
             <li>반복 주문 3.7배, 첫 주문 2.1배 증가로 반복 주문 비중 상승</li>
             <li>ID 없는 세션 209,466개의 구매는 0건. 현재 로그로는 구매 전 이탈 확인 불가</li>
-            <li>첫 주문 금액과 재구매율은 거의 무관: 365일 재구매율 Low 7.57% · Mid 7.49% · High 7.20%</li>
-          </ul>
+            <li>첫 주문 금액 구간별 365일 재구매율은 차이가 작음: Low 7.57% · Mid 7.49% · High 7.20%</li>
+          </ul><ul class="en"><li>Of 783 customers who repurchased within a year, 200 did so within 90 days</li> <li>Total order value growth came from order count. Average order value stayed between 82.53 and 91.22 for all 36 months</li> <li>Repeat orders grew 3.7× and first orders 2.1×, so the share of repeat orders rose</li> <li>The 209,466 sessions without an ID had 0 purchases. Drop-off before purchase cannot be checked with the current logs</li> <li>365-day repurchase rates differed little by first order value: Low 7.57% · Mid 7.49% · High 7.20%</li></ul>
 
           <div class="figs">
             <figure>
               <a class="zoom" href="assets/fig/ec-dashboard.png"><img src="assets/fig/ec-dashboard.png" alt="" loading="lazy" width="1100" height="682"></a>
-              <figcaption><span class="ko"><b>그림 2-1-1. 대시보드 첫 화면 (성장)</b>위쪽은 최근 달의 주문액·MAU·구매자·주문 수, 왼쪽은 5개 화면 메뉴, 가운데는 공통 기간 필터</span></figcaption>
+              <figcaption><span class="ko"><b>그림 2-1-1. 대시보드 첫 화면 (성장)</b>위쪽은 최근 달의 주문액·MAU·구매자·주문 수, 왼쪽은 5개 화면 메뉴, 가운데는 공통 기간 필터</span><span class="en"><b>Figure 2-1-1. Dashboard home (growth)</b>Top: latest month's order value, MAU, buyers, and orders. Left: menu of the 5 views. Center: shared date filter</span></figcaption>
             </figure>
             <figure>
               <a class="zoom" href="assets/fig/ec-repeat.png"><img src="assets/fig/ec-repeat.png" alt="" loading="lazy" width="1096" height="762"></a>
-              <figcaption><span class="ko"><b>그림 2-1-2. 같은 고객 10,551명의 누적 재구매율</b>가로축은 첫 주문 후 경과일(90·180·365일). 90일에서 365일로 가며 재구매율이 약 4배로 상승</span></figcaption>
+              <figcaption><span class="ko"><b>그림 2-1-2. 같은 고객 10,551명의 누적 재구매율</b>가로축은 첫 주문 후 경과일(90·180·365일). 90일에서 365일로 가며 재구매율이 약 4배로 상승</span><span class="en"><b>Figure 2-1-2. Cumulative repurchase rate of the same 10,551 customers</b>The x-axis is days since first order (90, 180, 365). The rate rises about 4× from 90 to 365 days</span></figcaption>
             </figure>
             <figure>
               <a class="zoom" href="assets/fig/ec-growth.png"><img src="assets/fig/ec-growth.png" alt="" loading="lazy" width="2186" height="902"></a>
-              <figcaption><span class="ko"><b>그림 2-1-3. 월 주문 수<span class="nw">(막대)와</span> 객단가(선), 2023.01~2025.12</b>막대는 계속 오르지만 빨간 선(객단가)은 평평함. 성장이 주문 수에서 왔다는 근거</span></figcaption>
+              <figcaption><span class="ko"><b>그림 2-1-3. 월 주문 수<span class="nw">(막대)와</span> 객단가(선), 2023.01~2025.12</b>막대는 계속 오르지만 빨간 선(객단가)은 평평함. 성장이 주문 수에서 왔다는 근거</span><span class="en"><b>Figure 2-1-3. Monthly orders <span class="nw">(bars) and</span> average order value (line), 2023.01–2025.12</b>The bars keep rising while the red line (average order value) stays flat, which shows growth came from order count</span></figcaption>
             </figure>
           </div>
-          <p class="note ko">재구매율의 분모는 두 가지: 90일 관측을 마친 17,464명 기준 90일 재구매율은 2.74%, 위 1.90%는 365일 관측을 마친 10,551명 기준</p>
+          <p class="note ko">재구매율의 분모는 두 가지: 90일 관측을 마친 17,464명 기준 90일 재구매율은 2.74%, 위 1.90%는 365일 관측을 마친 10,551명의 90일 재구매율</p><p class="note en">Two denominators: the 90-day repurchase rate is 2.74% for the 17,464 customers with 90 days of observation; the 1.90% above is the 90-day rate for the 10,551 customers observed for 365 days</p>
 
         </dd>
-        <dt><span class="ko">다음 액션</span></dt>
+        <dt><span class="ko">다음 액션</span><span class="en">Next steps</span></dt>
         <dd>
           <ul class="ko">
             <li><b>재구매 안내 A/B 테스트</b>: 발송 시점을 90일 이후 구간까지 나누고, 미발송 대조군과의 재구매율 차이로 판정</li>
             <li><b>로그 보강</b>: 로그인·가입 이벤트와 구매 이벤트의 주문 ID를 수집해 세션과 주문을 연결하고, 세션별 주문 전환율을 퍼널 지표로 추가</li>
             <li><b>브랜드 평가 기준</b>: 판매액 비중이 비슷한 두 브랜드도 판매 건수는 3.6배 차이가 나므로, 판매액과 판매 건수를 함께 평가</li>
-          </ul>
+          </ul><ul class="en"><li><b>Repurchase reminder A/B test</b>: Split send timing into windows that extend beyond 90 days and judge by the repurchase-rate difference against a no-send control group</li> <li><b>Log enrichment</b>: Collect order IDs on login, sign-up, and purchase events to link sessions to orders, and add session-level order conversion as a funnel metric</li> <li><b>Brand evaluation</b>: Two brands with similar revenue shares can differ 3.6× in sales count, so evaluate revenue and sales count together</li></ul>
 
           <div class="scroll">
           <table class="tbl">
-            <thead><tr><th><span class="ko">아우터 브랜드</span></th><th class="num"><span class="ko">판매액 비중</span></th><th class="num"><span class="ko">판매 건수</span></th><th class="num"><span class="ko">건수 비중</span></th><th class="num"><span class="ko">건당 평균가</span></th></tr></thead>
+            <thead><tr><th><span class="ko">아우터 브랜드</span><span class="en">Outerwear brand</span></th><th class="num"><span class="ko">판매액 비중</span><span class="en">Revenue share</span></th><th class="num"><span class="ko">판매 건수</span><span class="en">Sales count</span></th><th class="num"><span class="ko">건수 비중</span><span class="en">Share of sales count</span></th><th class="num"><span class="ko">건당 평균가</span><span class="en">Average price per sale</span></th></tr></thead>
             <tbody>
               <tr><td>The North Face</td><td class="num">7.44%</td><td class="num">36</td><td class="num">2.34%</td><td class="num">471.49</td></tr>
               <tr><td>Carhartt</td><td class="num">7.05%</td><td class="num">129</td><td class="num">8.38%</td><td class="num">124.79</td></tr>
             </tbody>
           </table>
           </div>
-          <p class="note ko">The North Face 아우터 판매액의 74.48%는 판매가 903으로 기록된 14건에서 발생</p>
+          <p class="note ko">The North Face 아우터 판매액의 74.48%는 판매가 903으로 기록된 14건에서 발생</p><p class="note en">74.48% of The North Face outerwear revenue came from 14 sales recorded at a price of 903</p>
 
         </dd>
-        <dt><span class="ko">한계</span></dt>
+        <dt><span class="ko">한계</span><span class="en">Limitations</span></dt>
         <dd>
           <ul class="ko">
             <li>합성 데이터라 수치 자체보다 분모 고정과 기간 비교라는 절차에 의미가 있음</li>
             <li>실제 서비스라면 같은 절차로 재구매 지표를 다시 계산하고, 제안한 A/B 테스트로 효과를 확인하는 것이 다음 단계</li>
-          </ul>
+          </ul><ul class="en"><li>The data is synthetic, so the procedure (fixed denominator, period comparison) matters more than the numbers</li> <li>For a real service, the next step would be to recalculate the repurchase metric the same way and confirm the effect with the proposed A/B test</li></ul>
 
         </dd>
       </dl>
     </article>
 
     <article class="proj" id="p2-2">
-      <h3><span class="no">2-2</span><span class="ko">X5 RetailHero SMS 발송 대상 선정 (uplift 모델링)</span></h3>
-      <p class="meta"><span class="ko">개인 프로젝트 · 2026.05~2026.07 · 마스킹된 실제 오프라인 리테일 데이터 (캠페인 고객 200,039명, 매장 구매 로그 45,786,568행, 2018.11.21~2019.03.18)</span></p>
+      <h3><span class="no">2-2</span><span class="ko">X5 RetailHero SMS 발송 대상 선정 (uplift 모델링)</span><span class="en">X5 RetailHero: Choosing SMS Recipients (Uplift Modeling)</span></h3>
+      <p class="meta"><span class="ko">개인 프로젝트 · 2026.05~2026.07 · 마스킹된 실제 오프라인 리테일 데이터 (캠페인 고객 200,039명, 매장 구매 로그 45,786,568행, 2018.11.21~2019.03.18)</span><span class="en">Personal project · 2026.05–2026.07 · Masked real offline retail data (200,039 campaign customers, 45,786,568 rows of in-store purchase logs, 2018.11.21–2019.03.18)</span></p>
       <p class="links"><span class="chip">Python</span><span class="chip">XGBoost</span><span class="chip">LightGBM</span><span class="chip">Optuna</span><span class="chip"><span class="nw">scikit-uplift</span></span> <a class="gh" href="https://github.com/hyun8838/x5-uplift-modeling" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><code>hyun8838/x5-uplift-modeling</code><span class="gh-arrow" aria-hidden="true">↗</span></a></p>
-      <p class="tldr ko">'살 것 같은 고객' 대신 '문자를 받아야 사는 고객'을 앞 순위에 두는 모델을 만들고, 이 결과가 새 고객에게도 나오는지 확인할 실험을 설계</p>
+      <p class="tldr ko">'살 것 같은 고객' 대신 '문자를 받아야 사는 고객'을 앞 순위에 두는 모델을 만들고, 이 결과가 새 고객에게서도 나오는지 확인할 실험을 설계</p><p class="tldr en">Built a model that ranks 'customers who buy because of the text' ahead of 'customers likely to buy', and proposed an experiment to check whether the result holds for new customers</p>
 
       <div class="stats three">
-        <div class="stat"><b>60.33%</b><span class="ko">문자를 받지 않고도 구매한 고객 비율 (구매 확률 순 발송이 어차피 살 고객에게 가는 이유)</span></div>
-        <div class="stat"><b>+7.37<span class="pp"></span></b><span class="ko">점수 상위 30%의 문자 효과. 전체(+3.32%p)의 약 2.2배</span></div>
-        <div class="stat"><b>3</b><span class="ko">보정 후에도 문자 효과 차이가 유의한 고객군. 다음 실험의 층화 변수로 제안</span></div>
+        <div class="stat"><b>60.33%</b><span class="ko">문자를 받지 않고도 구매한 고객 비율 (구매 확률 순 발송이 어차피 살 고객에게 가는 이유)</span><span class="en">Share of customers who bought without receiving the SMS (why sending by purchase probability reaches customers who would buy anyway)</span></div>
+        <div class="stat"><b>+7.37<span class="pp"></span></b><span class="ko">점수 상위 30%의 문자 효과. 전체(+3.32%p)의 약 2.2배</span><span class="en">SMS effect in the top 30% by score, about 2.2× the overall effect (+3.32%p)</span></div>
+        <div class="stat"><b>3</b><span class="ko">보정 후에도 문자 효과 차이가 유의한 고객군. 다음 실험의 층화 변수로 제안</span><span class="en">Customer segments whose SMS-effect gap stays significant after multiple-comparison correction; proposed as stratification variables for the next experiment</span></div>
       </div>
       <dl class="steps">
-        <dt><span class="ko">문제</span></dt>
+        <dt><span class="ko">문제</span><span class="en">Problem</span></dt>
         <dd>
-          <p class="ko">문자를 받지 않은 고객도 60.33%가 구매해, 받은 고객(63.65%)과의 차이는 3.32%p에 그침. 구매 확률이 높은 순서로 보내면 어차피 살 고객에게 문자가 먼저 가므로, 고객마다 문자 효과가 얼마나 다른지를 추정해야 했음</p>
+          <p class="ko">문자를 받지 않은 고객도 60.33%가 구매해, 받은 고객(63.65%)과의 차이는 3.32%p에 그침. 구매 확률이 높은 순서로 보내면 어차피 살 고객에게 문자가 먼저 가므로, 고객마다 문자 효과가 얼마나 다른지를 추정해야 했음</p><p class="en">60.33% of customers who did not get the SMS still bought, only 3.32%p below those who did (63.65%). Sending in order of purchase probability puts the SMS in front of customers who would buy anyway, so I needed to estimate how much the SMS effect differs by customer</p>
 
         </dd>
-        <dt><span class="ko">가설</span></dt>
+        <dt><span class="ko">가설</span><span class="en">Hypothesis</span></dt>
         <dd>
-          <p class="ko">문자 효과는 고객마다 다르며, 고객 특성으로 효과가 큰 고객을 앞 순위에 둘 수 있을 것으로 봄</p>
+          <p class="ko">문자 효과는 고객마다 다르며, 고객 특성으로 효과가 큰 고객을 앞 순위에 둘 수 있을 것으로 봄</p><p class="en">The SMS effect varies by customer, and customer attributes can be used to rank high-effect customers first</p>
 
         </dd>
-        <dt><span class="ko">방법</span></dt>
+        <dt><span class="ko">방법</span><span class="en">Method</span></dt>
         <dd>
-          <p class="ko">한 고객이 문자를 받았을 때와 안 받았을 때를 동시에 볼 수 없으므로, X5가 무작위로 나눈 실험 데이터에서 두 집단의 구매율 차이를 고객 특성별로 추정하는 uplift 모델을 사용</p>
+          <p class="ko">한 고객이 문자를 받았을 때와 안 받았을 때를 동시에 볼 수 없으므로, X5가 무작위로 나눈 실험 데이터에서 두 집단의 구매율 차이를 고객 특성별로 추정하는 uplift 모델을 사용</p><p class="en">No customer can be observed both receiving and not receiving the SMS, so I used an uplift model that estimates the purchase-rate difference between the two groups by customer attributes, on X5's randomized experiment data</p>
 
           <ul class="ko">
             <li><b>피처</b>: 구매 로그를 고객 단위로 묶어 구매 횟수·금액, 장바구니, 포인트, 카드·인구통계 피처 38개를 설계</li>
             <li><b>누수 점검</b>: 기준일 이후 정보가 섞인 포인트 관련 변수 3개를 기준일 이전 정보로 재구성. 피처로 문자 수신 여부를 예측하는 AUC가 0.5189에서 0.4998로 내려가, 무작위 배정 수준(0.5)이 됨을 확인</li>
             <li><b>모델 선정</b>: 피처 구성 2종(전체 38개, KL 기준 상위 10개) × 모델 2종(XGBoost, LightGBM) × uplift 학습기 7종을 train 70%에서 nested CV(outer 5 × inner 3)와 Optuna로 비교하고, CV 평균 Qini가 가장 높은 모델을 선정</li>
             <li><b>최종 평가</b>: 남겨 둔 holdout 30%를 1회 사용</li>
-          </ul>
+          </ul><ul class="en"><li><b>Features</b>: Aggregated purchase logs to the customer level and designed 38 features on purchase count and amount, basket, points, card, and demographics</li> <li><b>Leakage check</b>: Rebuilt 3 point-related variables that mixed in post-cutoff information using pre-cutoff information only. The AUC for predicting SMS assignment from the features fell from 0.5189 to 0.4998, chance level (0.5)</li> <li><b>Model selection</b>: Compared 2 feature sets (all 38, top 10 by KL) × 2 models (XGBoost, LightGBM) × 7 uplift learners on the 70% training split with nested CV (outer 5 × inner 3) and Optuna, and chose the model with the highest mean CV Qini</li> <li><b>Final evaluation</b>: Used the held-out 30% once</li></ul>
 
-          <p class="abbr ko"><b>* KL</b>: Kullback–Leibler divergence, 수신군·미수신군 분포 차이로 피처를 고르는 기준 · <b>nested CV</b>: 바깥 겹으로 성능을 평가하고 안쪽 겹으로 하이퍼파라미터를 고르는 교차검증 · <b>Qini</b>: 효과가 큰 고객을 얼마나 앞 순위에 두는지 보는 uplift 평가 지표</p>
+          <p class="abbr ko"><b>* KL</b>: Kullback–Leibler divergence, 수신군·미수신군 분포 차이로 피처를 고르는 기준 · <b>nested CV</b>: 바깥 겹으로 성능을 평가하고 안쪽 겹으로 하이퍼파라미터를 고르는 교차검증 · <b>Qini</b>: 효과가 큰 고객을 얼마나 앞 순위에 두는지 보는 uplift 평가 지표</p><p class="abbr en"><b>* KL</b>: Kullback–Leibler divergence, a feature selection criterion based on how differently features are distributed in the treated and control groups · <b>nested CV</b>: cross-validation in which the outer folds evaluate performance and the inner folds choose hyperparameters · <b>Qini</b>: an uplift metric for how well high-effect customers are ranked first</p>
 
         </dd>
-        <dt><span class="ko">결과</span></dt>
+        <dt><span class="ko">결과</span><span class="en">Results</span></dt>
         <dd>
           <ul class="ko">
-            <li>holdout Qini 구간 [0.0108, 0.0214]. holdout에서 수신군과 미수신군을 각각 점수(예측한 문자 효과) 상위 30%로 자르면 구매율 차이가 +7.37%p로, 전체 차이 +3.32%p의 약 2.2배</li>
-            <li>10분위로 나누면 최상위 10%는 +9.53%p. 4~10분위는 +0.6~+2.2%p로 모두 0과 구분되지 않았고, 음수인 분위는 없음</li>
-          </ul>
+            <li>holdout Qini 95% 신뢰구간 [0.0108, 0.0214]. holdout에서 수신군과 미수신군을 각각 점수(예측한 문자 효과) 상위 30%로 자르면 구매율 차이가 +7.37%p로, 전체 차이 +3.32%p의 약 2.2배</li>
+            <li>10분위로 나누면 최상위 10%는 +9.53%p. 4~10분위는 +0.6~+2.2%p로 모두 0과의 차이가 유의하지 않았고, 음수인 분위는 없음</li>
+          </ul><ul class="en"><li>Holdout Qini 95% confidence interval [0.0108, 0.0214]. Cutting both the treated and control groups in the holdout at the top 30% by score (predicted SMS effect) gives a purchase-rate difference of +7.37%p, about 2.2× the overall +3.32%p</li> <li>By decile, the top 10% shows +9.53%p. Deciles 4–10 range from +0.6 to +2.2%p, none significantly different from 0, and no decile is negative</li></ul>
 
           <div class="scroll">
           <table class="tbl">
-            <thead><tr><th><span class="ko">사후 탐색 고객군</span></th><th><span class="ko">문자 효과의 격차</span></th><th><span class="ko">검증 결과</span></th></tr></thead>
+            <thead><tr><th><span class="ko">사후 탐색 고객군</span><span class="en">Post-hoc segments</span></th><th><span class="ko">문자 효과의 격차</span><span class="en">SMS-effect gap</span></th><th><span class="ko">검증 결과</span><span class="en">Validation result</span></th></tr></thead>
             <tbody>
-              <tr><td><span class="ko">구매 카테고리 10개 이하 vs 15개 이상</span></td><td class="num">+5.3<span class="pp"></span></td><td><span class="ko">보정 후에도 유의</span></td></tr>
-              <tr><td><span class="ko">카드 발급 368일 이하 vs 583일 초과</span></td><td class="num">+2.9<span class="pp"></span></td><td><span class="ko">보정 후에도 유의 (368일 이하 +4.3 · 368~583일 +4.3 · 583일 초과 +1.3%p)</span></td></tr>
-              <tr><td><span class="ko">익스프레스 포인트 사용 vs 미사용</span></td><td class="num">+2.8<span class="pp"></span></td><td><span class="ko">보정 후에도 유의</span></td></tr>
-              <tr><td><span class="ko">최근 90일 구매액 · 구매 횟수가 적은 고객</span></td><td class="num">+4.3 · +3.6<span class="pp"></span></td><td><span class="ko">조건부 (다른 변수를 통제하면 0과 구분 안 됨)</span></td></tr>
-              <tr><td><span class="ko">65세 이상 vs 18~34세</span></td><td class="num">+2.8<span class="pp"></span></td><td><span class="ko">약함 (비교 수 보정 후 0과 구분 안 됨)</span></td></tr>
+              <tr><td><span class="ko">구매 카테고리 10개 이하 vs 15개 이상</span><span class="en">10 or fewer purchase categories vs 15 or more</span></td><td class="num">+5.3<span class="pp"></span></td><td><span class="ko">보정 후에도 유의</span><span class="en">Significant after multiple-comparison correction</span></td></tr>
+              <tr><td><span class="ko">카드 발급 368일 이하 vs 583일 초과</span><span class="en">Card tenure of 368 days or less vs more than 583 days</span></td><td class="num">+2.9<span class="pp"></span></td><td><span class="ko">보정 후에도 유의 (368일 이하 +4.3 · 368~583일 +4.3 · 583일 초과 +1.3%p)</span><span class="en">Significant after multiple-comparison correction (368 days or less +4.3 · 368–583 days +4.3 · more than 583 days +1.3%p)</span></td></tr>
+              <tr><td><span class="ko">익스프레스 포인트 사용 vs 미사용</span><span class="en">Express points used vs not used</span></td><td class="num">+2.8<span class="pp"></span></td><td><span class="ko">보정 후에도 유의</span><span class="en">Significant after multiple-comparison correction</span></td></tr>
+              <tr><td><span class="ko">최근 90일 구매액 · 구매 횟수가 적은 고객</span><span class="en">Customers with low purchase amount and count in the last 90 days</span></td><td class="num">+4.3 · +3.6<span class="pp"></span></td><td><span class="ko">조건부 (다른 변수를 통제하면 0과의 차이가 유의하지 않음)</span><span class="en">Conditional (not significantly different from 0 when other variables are controlled)</span></td></tr>
+              <tr><td><span class="ko">65세 이상 vs 18~34세</span><span class="en">Age 65+ vs 18–34</span></td><td class="num">+2.8<span class="pp"></span></td><td><span class="ko">약함 (다중비교 보정 후 0과의 차이가 유의하지 않음)</span><span class="en">Weak (not significantly different from 0 after multiple-comparison correction)</span></td></tr>
             </tbody>
           </table>
           </div>
-          <p class="note ko">사후 탐색 결과이고 변수끼리 상관이 있어, 인과 해석 대신 다음 실험의 층화 변수로 활용. +7.37%p(각 군 상위 30%)와 10분위 1~3분위 합산 +7.44%p는 집계 방식이 다른 별개의 수치</p>
+          <p class="note ko">사후 탐색 결과이고 변수끼리 상관이 있어, 인과 해석 대신 다음 실험의 층화 변수로 활용. +7.37%p(각 군 상위 30%)와 10분위 1~3분위 합산 +7.44%p는 집계 방식이 다른 별개의 수치</p><p class="note en">These are post-hoc findings and the variables are correlated, so I use them as stratification variables for the next experiment rather than read them causally. +7.37%p (top 30% of each group) and +7.44%p (deciles 1–3 combined) are separate figures with different aggregation</p>
 
           <div class="figs">
             <figure>
               <a class="zoom" href="assets/fig/x5-decile.png"><img src="assets/fig/x5-decile.png" alt="" loading="lazy" width="1260" height="675"></a>
-              <figcaption><span class="ko"><b>그림 2-2-1. 점수 10분위별 문자 효과와 95% 신뢰구간</b>빨간 막대(1~3분위)가 점선(전체 평균 +3.32%p)보다 높고, 4분위부터는 오차막대가 0에 걸침</span></figcaption>
+              <figcaption><span class="ko"><b>그림 2-2-1. 점수 10분위별 문자 효과와 95% 신뢰구간</b>빨간 막대(1~3분위)가 점선(전체 평균 +3.32%p)보다 높고, 4분위부터는 오차막대가 0에 걸침</span><span class="en"><b>Figure 2-2-1. SMS effect by score decile with 95% confidence intervals</b>The red bars (deciles 1–3) sit above the dashed line (overall average +3.32%p); from decile 4 on, the error bars cross 0</span></figcaption>
             </figure>
             <figure>
               <a class="zoom" href="assets/fig/x5-segment.png"><img src="assets/fig/x5-segment.png" alt="" loading="lazy" width="1290" height="660"></a>
-              <figcaption><span class="ko"><b>그림 2-2-2. 고객군별 문자 효과 격차</b>막대 색은 검증 결과. 진한 빨강은 보정 후에도 유의, 연한 빨강은 일부 조건에서만 유의, 회색은 근거 부족</span></figcaption>
+              <figcaption><span class="ko"><b>그림 2-2-2. 고객군별 문자 효과 격차</b>막대 색은 검증 결과. 진한 빨강은 보정 후에도 유의, 연한 빨강은 일부 조건에서만 유의, 회색은 근거 부족</span><span class="en"><b>Figure 2-2-2. SMS-effect gap by customer segment</b>Bar color shows the validation result: dark red is significant after multiple-comparison correction, light red is significant only under some conditions, gray lacks evidence</span></figcaption>
             </figure>
           </div>
         </dd>
-        <dt><span class="ko">다음 액션</span></dt>
+        <dt><span class="ko">다음 액션</span><span class="en">Next steps</span></dt>
         <dd>
           <ul class="ko">
             <li><b>검증 실험</b>: 다음 캠페인에서 점수 상위 30%와 나머지 70% 안에서 각각 발송·미발송을 무작위로 나눠, 상위 30%의 차이가 새 고객에게서도 나오는지 확인</li>
             <li><b>층화 무작위 배정</b>: 보정 후에도 유의했던 세 고객군을 층화 변수로 두고, 사전에 정한 가설로 검증</li>
-          </ul>
+          </ul><ul class="en"><li><b>Follow-up experiment</b>: In the next campaign, randomly split send and no-send within both the top 30% and the remaining 70% by score, to check whether the top-30% gap holds for new customers</li> <li><b>Stratified randomization</b>: Use the three segments that stayed significant after multiple-comparison correction as strata and test them against pre-specified hypotheses</li></ul>
 
         </dd>
-        <dt><span class="ko">한계</span></dt>
+        <dt><span class="ko">한계</span><span class="en">Limitations</span></dt>
         <dd>
           <ul class="ko">
             <li>한 소매사의 캠페인 1회 결과라, 위 검증 실험으로 재현성부터 확인해야 함</li>
             <li>발송일이 비공개여서 피처가 캠페인 이전 정보라는 점은 데이터 설명에 근거한 가정</li>
             <li>비용·마진 데이터를 확보하면 점수 구간별 기대 수익으로 최적 발송 규모를 정할 수 있음</li>
-          </ul>
+          </ul><ul class="en"><li>This is one campaign from one retailer, so reproducibility needs to be checked first with the follow-up experiment above</li> <li>The send date is not disclosed, so treating the features as pre-campaign information is an assumption based on the data description</li> <li>With cost and margin data, the best send volume could be set by expected profit per score band</li></ul>
 
         </dd>
       </dl>
@@ -886,32 +889,32 @@ footer a{color:var(--t2)}
 
   <!-- =================== 03 수요 발굴·소비자 인사이트 =================== -->
   <section class="panel" id="context" role="tabpanel" aria-labelledby="t-context" hidden>
-    <h2><span class="en-eyebrow">03</span><span class="ko">수요 발굴·소비자 인사이트</span></h2>
-    <div class="lead chapter-intro"><p class="ci-label"><span class="ko">챕터 요약</span></p><p class="ci-head"><span class="ko">구매 기록만으로는 보이지 않는 이유를, 흩어진 자료와 소비자가 남긴 글에서 찾았습니다.</span></p><p class="ci-body"><span class="ko">전통시장 과제에서는 SKT 이동·체류 데이터와 공공 자료를 결합해 830개 시장을 4유형으로 나눴습니다. 행정동 단위 자료만으로는 효과를 판정할 수 없어, 시범 구역에서 직접 수집할 판정 지표까지 함께 제안했습니다. 가전제품 VOC 분석에서는 기능 평가 대신 후기 속 사용 장면을 따라가, 제품이 어디서 어떻게 쓰이는지 찾았습니다. 패션 유튜브 댓글 분석에서는 시청자가 남긴 반응을 토픽별로 나눠 연구 자료로 정리했습니다.</span></p><nav class="ci-jump" aria-label="Projects in this chapter"><a href="#p3-1"><b>3-1</b><span class="ko">전통시장 이동·체류 수요 유형화와 활성화 방안</span><i aria-hidden="true">↓</i></a><a href="#p3-2"><b>3-2</b><span class="ko">가전제품 VOC 분석</span><i aria-hidden="true">↓</i></a><a href="#p3-3"><b>3-3</b><span class="ko">패션 유튜브 댓글 반응 분석</span><i aria-hidden="true">↓</i></a></nav></div>
+    <h2><span class="en-eyebrow">03</span><span class="ko">시장·소비자 반응</span><span class="en">Markets &amp; Consumer Voice</span></h2>
+    <div class="lead chapter-intro"><p class="ci-label"><span class="ko">챕터 요약</span><span class="en">Chapter summary</span></p><p class="ci-head"><span class="ko">구매 기록만으로는 보이지 않는 이유를, 흩어진 자료와 소비자가 남긴 글에서 찾았습니다.</span><span class="en">I looked for reasons that purchase records alone can't show, in scattered data and in what consumers write.</span></p><p class="ci-body"><span class="ko">전통시장 과제에서는 SKT 이동·체류 데이터와 공공 자료를 결합해 830개 시장을 4유형으로 나눴습니다. 행정동 단위 자료만으로는 효과를 판정할 수 없어, 시범 구역에서 직접 수집할 판정 지표까지 제안했습니다. 가전제품 VOC 분석에서는 기능 평가 대신 후기 속 사용 장면을 따라가, 제품이 어디서 어떻게 쓰이는지 찾았습니다. 패션 유튜브 댓글 분석에서는 시청자가 남긴 반응을 토픽별로 나눠 연구 자료로 정리했습니다.</span><span class="en">For the traditional market project, we combined SKT movement and stay data with public data and split 830 markets into 4 types. District-level data alone could not judge the effect, so we also proposed metrics to collect directly in pilot areas. In the home appliance VOC analysis, we followed usage scenes in reviews rather than feature ratings to find where and how products are used. In the fashion YouTube comment analysis, I grouped viewer reactions by topic and organized them as research material.</span></p><nav class="ci-jump" aria-label="Projects in this chapter"><a href="#p3-1"><b>3-1</b><span class="ko">전통시장 이동·체류 수요 유형화와 활성화 방안</span><span class="en">Traditional Market Typology by Movement and Stay Demand, with Revitalization Plans</span><i aria-hidden="true">↓</i></a><a href="#p3-2"><b>3-2</b><span class="ko">가전제품 VOC 분석</span><span class="en">Home Appliance VOC Analysis</span><i aria-hidden="true">↓</i></a><a href="#p3-3"><b>3-3</b><span class="ko">패션 유튜브 댓글 반응 분석</span><span class="en">Fashion YouTube Comment Analysis</span><i aria-hidden="true">↓</i></a></nav></div>
 
     <article class="proj" id="p3-1">
-      <h3><span class="no">3-1</span><span class="ko">전통시장 이동·체류 수요 유형화와 활성화 방안</span></h3>
-      <p class="meta"><span class="ko">2024 빅콘테스트 · 2024.06~2024.07 · 2인 팀 · SKT 이동(OD)·체류(STAY) 데이터, 공공 시장·인구 자료</span></p>
+      <h3><span class="no">3-1</span><span class="ko">전통시장 이동·체류 수요 유형화와 활성화 방안</span><span class="en">Traditional Market Typology by Movement and Stay Demand, with Revitalization Plans</span></h3>
+      <p class="meta"><span class="ko">2024 빅콘테스트 · 2024.06~2024.07 · 2인 팀 · SKT 이동(OD)·체류(STAY) 데이터, 공공 시장·인구 자료</span><span class="en">2024 BigContest · 2024.06–2024.07 · Team of 2 · SKT movement (OD) and stay (STAY) data, public market and population data</span></p>
       <p class="links"><span class="chip">Python</span><span class="chip">GeoPandas</span><span class="chip"><span class="nw">scikit-learn</span></span><span class="chip">SciPy</span> <a class="gh" href="https://github.com/hyun8838/bc-market-analysis" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><code>hyun8838/bc-market-analysis</code><span class="gh-arrow" aria-hidden="true">↗</span></a></p>
-      <p class="tldr ko">시장마다 찾아오는 이유가 달라 방안 하나로는 맞지 않는다고 보고, 전국 전통시장을 수요 유형으로 나눠 유형별 시범 방안과 현장 판정 지표를 제안</p>
+      <p class="tldr ko">시장마다 찾아오는 이유가 달라 방안 하나로는 맞지 않는다고 보고, 전국 전통시장을 수요 유형으로 나눠 유형별 시범 방안과 현장 판정 지표를 제안</p><p class="tldr en">Markets draw people for different reasons, so one plan would not fit them all. We grouped traditional markets nationwide by demand type and proposed a pilot plan and on-site metrics for each type</p>
 
       <div class="stats three">
-        <div class="stat"><b>830&nbsp;→&nbsp;4</b><span class="ko">전국 전통시장을 이동·체류 수요로 나눈 유형 수</span></div>
-        <div class="stat"><b>78% 이상</b><span class="ko">주거 귀가형 신림: 네 동 모두 도착 중 귀가 목적 (전국 55.7%)</span></div>
-        <div class="stat"><b>40.7%</b><span class="ko">쇼핑 밀집형 국제시장권: 도착 중 쇼핑·여가 목적 (전국 5.9%)</span></div>
+        <div class="stat"><b>830&nbsp;→&nbsp;4</b><span class="ko">전국 전통시장을 이동·체류 수요로 나눈 유형 수</span><span class="en">Types of traditional markets nationwide, grouped by movement and stay demand</span></div>
+        <div class="stat"><b class="ko">78% 이상</b><b class="en">78%+</b><span class="ko">주거 귀가형 신림: 네 동 모두 도착 중 귀가 목적 (전국 55.7%)</span><span class="en">Residential homecoming type, Sillim: share of arrivals for going home, all four dongs (national 55.7%)</span></div>
+        <div class="stat"><b>40.7%</b><span class="ko">쇼핑 밀집형 국제시장권: 도착 중 쇼핑·여가 목적 (전국 5.9%)</span><span class="en">Shopping cluster type, Gukje Market area: share of arrivals for shopping and leisure (national 5.9%)</span></div>
       </div>
       <dl class="steps">
-        <dt><span class="ko">문제</span></dt>
+        <dt><span class="ko">문제</span><span class="en">Problem</span></dt>
         <dd>
-          <p class="ko">시장마다 찾아오는 사람과 이유, 위치와 접근성이 달라 방안 하나로는 맞지 않음</p>
+          <p class="ko">시장마다 찾아오는 사람과 이유, 위치와 접근성이 달라 방안 하나로는 맞지 않음</p><p class="en">Markets differ in who comes, why they come, where the market is, and how easy it is to reach, so one plan does not fit them all</p>
 
         </dd>
-        <dt><span class="ko">전제</span></dt>
+        <dt><span class="ko">전제</span><span class="en">Premise</span></dt>
         <dd>
-          <p class="ko">이동·체류 목적, 도착 시간, 접근성, 인근 시장과의 관계로 시장을 묶으면, 유형별로 맞는 방안을 낼 수 있다고 봄</p>
+          <p class="ko">이동·체류 목적, 도착 시간, 접근성, 인근 시장과의 관계로 시장을 묶으면, 유형별로 맞는 방안을 낼 수 있다고 봄</p><p class="en">Grouping markets by purpose of movement and stay, arrival time, accessibility, and relationship with nearby markets would make it possible to propose a plan that fits each type</p>
 
         </dd>
-        <dt><span class="ko">방법</span></dt>
+        <dt><span class="ko">방법</span><span class="en">Method</span></dt>
         <dd>
           <ul class="ko">
             <li><b>자료 통합</b>: 여러 기관에 흩어진 시장·점포, 주차장·버스정류장·도시철도역·대규모점포 위치, 주민등록인구 자료를 하나의 테이블로 통합하고 OD·STAY와 행정동 코드로 연결</li>
@@ -919,218 +922,218 @@ footer a{color:var(--t2)}
             <li><b>지표 산출</b>: OD 이동 지표, 주민 연령 구성, 시장과 배후지의 코사인 유사도를 계산</li>
             <li><b>1차 분류</b>: 변수 묶음 5개(이동·체류, 시장 정보, 접근시간, 배후지, 인근 시장 관계)를 묶음별로 PCA로 요약하고, 주성분 30개로 K-Means를 돌려 외곽형 204곳과 도심형 626곳으로 분류(K=2, 실루엣 계수 0.285)</li>
             <li><b>2차 분류</b>: 도심형에는 관광형과 생활형 성격이 섞여 있다고 보고, 아키타입 분석으로 원형 3개를 찾아 시장마다 비중이 가장 큰 원형에 배정</li>
-          </ul>
+          </ul><ul class="en"><li><b>Data integration</b>: Merged market and store data, locations of parking lots, bus stops, urban rail stations, and large retail stores, and resident population data, scattered across several agencies, into one table linked to OD and STAY by administrative district code</li> <li><b>Observation period</b>: 38 days between 2023.09.01 and 2023.10.15, excluding holidays (26 weekdays, 12 weekend days)</li> <li><b>Metrics</b>: Calculated OD movement metrics, resident age composition, and cosine similarity between each market and its catchment area</li> <li><b>First-stage grouping</b>: Summarized 5 variable groups (movement and stay, market information, access time, catchment, relationship with nearby markets) with PCA per group, then ran K-Means on 30 principal components to split markets into 204 outskirts and 626 urban markets (K=2, silhouette 0.285)</li> <li><b>Second-stage grouping</b>: The urban group mixed tourist and everyday traits, so archetypal analysis found 3 archetypes and each market went to the archetype with its largest weight</li></ul>
 
-          <p class="abbr ko"><b>* OD</b>: Origin–Destination, 출발지-도착지 이동 데이터 · <b>STAY</b>: 지역별 체류 인구 데이터 · <b>아키타입 분석</b>: 데이터의 극단적 원형 몇 개를 찾고 각 관측을 원형의 조합으로 표현하는 방법</p>
+          <p class="abbr ko"><b>* OD</b>: Origin–Destination, 출발지-도착지 이동 데이터 · <b>STAY</b>: 지역별 체류 인구 데이터 · <b>아키타입 분석</b>: 데이터의 극단적 원형 몇 개를 찾고 각 관측을 원형의 조합으로 표현하는 방법</p><p class="abbr en"><b>* OD</b>: Origin–Destination, movement data from origin to destination · <b>STAY</b>: population staying in each area · <b>Archetypal analysis</b>: a method that finds a few extreme prototypes in the data and expresses each observation as a mix of them</p>
 
         </dd>
-        <dt><span class="ko">수행 역할</span></dt>
+        <dt><span class="ko">수행 역할</span><span class="en">My role</span></dt>
         <dd>
           <ul class="ko">
             <li><b>담당</b>: 시장 설비·버스정류장·공영주차장·대규모점포 자료 수집, OD·연령 구성·배후지 유사도 지표 산출, 유형 분류, 신림·국제시장권 사례 해석과 활성화 방안</li>
             <li><b>공동 작업</b>: 시장 분석 테이블 통합</li>
-          </ul>
+          </ul><ul class="en"><li><b>My part</b>: Collecting market facility, bus stop, public parking, and large retail store data; calculating OD, age composition, and catchment similarity metrics; building the typology; interpreting the Sillim and Gukje Market area cases and the revitalization plans</li> <li><b>Shared work</b>: Merging the market analysis table</li></ul>
         </dd>
-        <dt><span class="ko">결과</span></dt>
+        <dt><span class="ko">결과</span><span class="en">Results</span></dt>
         <dd>
           <div class="scroll">
           <table class="tbl">
-            <thead><tr><th><span class="ko">유형</span></th><th class="num"><span class="ko">시장 수</span></th><th><span class="ko">대표 시장</span></th><th><span class="ko">유형 근거 (대표 시장)</span></th><th><span class="ko">시간·여건 근거 (대표 시장)</span></th></tr></thead>
+            <thead><tr><th><span class="ko">유형</span><span class="en">Type</span></th><th class="num"><span class="ko">시장 수</span><span class="en">Markets</span></th><th><span class="ko">대표 시장</span><span class="en">Example market</span></th><th><span class="ko">유형 근거 (대표 시장)</span><span class="en">Type evidence (example market)</span></th><th><span class="ko">시간·여건 근거 (대표 시장)</span><span class="en">Time and setting evidence (example market)</span></th></tr></thead>
             <tbody>
-              <tr><td><span class="ko">외곽형</span></td><td class="num">204</td><td><span class="ko">구룡포시장</span></td><td><span class="ko">도착의 35.6%가 여행 목적 (전국 8.2%)</span></td><td><span class="ko">주말 일평균 도착이 평일의 2.33배 (전국 1.03배)</span></td></tr>
-              <tr><td><span class="ko">독립 근린형</span></td><td class="num">255</td><td><span class="ko">중마시장</span></td><td><span class="ko">인근 세 동 쇼핑 이동의 84.7%가 중마동행 (전국 16.3%)</span></td><td><span class="ko">평일 쇼핑 도착의 63.1%가 14~16시 (전국 30.4%)</span></td></tr>
-              <tr><td><span class="ko">주거 귀가형</span></td><td class="num">266</td><td><span class="ko">신림 시장권</span></td><td><span class="ko">네 동 모두 귀가가 도착의 78% 이상 (전국 55.7%)</span></td><td><span class="ko">평일 귀가 도착 중 19~23시 비중이 네 동 모두 33.0% 이상 (전국 30.8%)</span></td></tr>
-              <tr><td><span class="ko">쇼핑 밀집형</span></td><td class="num">105</td><td><span class="ko">국제시장권</span></td><td><span class="ko">도착의 40.7%가 쇼핑·여가 목적 (전국 5.9%)</span></td><td><span class="ko">반경 2km 안 시장 19곳 (전국 평균 3.9곳)</span></td></tr>
+              <tr><td><span class="ko">외곽형</span><span class="en">Outskirts</span></td><td class="num">204</td><td><span class="ko">구룡포시장</span><span class="en">Guryongpo Market</span></td><td><span class="ko">도착의 35.6%가 여행 목적 (전국 8.2%)</span><span class="en">35.6% of arrivals are for travel (national 8.2%)</span></td><td><span class="ko">주말 일평균 도착이 평일의 2.33배 (전국 1.03배)</span><span class="en">Weekend daily arrivals are 2.33× weekday (national 1.03×)</span></td></tr>
+              <tr><td><span class="ko">독립 근린형</span><span class="en">Standalone neighborhood</span></td><td class="num">255</td><td><span class="ko">중마시장</span><span class="en">Jungma Market</span></td><td><span class="ko">인근 세 동 쇼핑 이동의 84.7%가 중마동행 (전국 16.3%)</span><span class="en">84.7% of shopping trips from three nearby dongs go to Jungma-dong (national 16.3%)</span></td><td><span class="ko">평일 쇼핑 도착의 63.1%가 14~16시 (전국 30.4%)</span><span class="en">63.1% of weekday shopping arrivals fall between 14:00 and 16:00 (national 30.4%)</span></td></tr>
+              <tr><td><span class="ko">주거 귀가형</span><span class="en">Residential homecoming</span></td><td class="num">266</td><td><span class="ko">신림 시장권</span><span class="en">Sillim market area</span></td><td><span class="ko">네 동 모두 귀가가 도착의 78% 이상 (전국 55.7%)</span><span class="en">In all four dongs, going home makes up 78% or more of arrivals (national 55.7%)</span></td><td><span class="ko">평일 귀가 도착 중 19~23시 비중이 네 동 모두 33.0% 이상 (전국 30.8%)</span><span class="en">In all four dongs, 19:00–23:00 makes up 33.0% or more of weekday homecoming arrivals (national 30.8%)</span></td></tr>
+              <tr><td><span class="ko">쇼핑 밀집형</span><span class="en">Shopping cluster</span></td><td class="num">105</td><td><span class="ko">국제시장권</span><span class="en">Gukje Market area</span></td><td><span class="ko">도착의 40.7%가 쇼핑·여가 목적 (전국 5.9%)</span><span class="en">40.7% of arrivals are for shopping and leisure (national 5.9%)</span></td><td><span class="ko">반경 2km 안 시장 19곳 (전국 평균 3.9곳)</span><span class="en">19 markets within a 2 km radius (national average 3.9)</span></td></tr>
             </tbody>
           </table>
           </div>
-          <p class="note ko">유형별 대표 경향이며, 같은 유형 안에서도 시장마다 차이가 있음</p>
+          <p class="note ko">유형별 대표 경향이며, 같은 유형 안에서도 시장마다 차이가 있음</p><p class="note en">These are typical patterns for each type; markets of the same type still differ</p>
 
           <div class="figs">
             <figure>
               <a class="zoom" href="assets/fig/mk-pca.png"><img src="assets/fig/mk-pca.png" alt="" loading="lazy" width="2688" height="1256"></a>
-              <figcaption><span class="ko"><b>그림 3-1-1. 830개 시장의 4유형 분포 (PCA 2차원·3차원)</b>점 색은 유형, 동그라미는 대표 시장. 누적 분산은 2차원 47.0%, 3차원 57.7%</span></figcaption>
+              <figcaption><span class="ko"><b>그림 3-1-1. 830개 시장의 4유형 분포 (PCA 2차원·3차원)</b>점 색은 유형, 동그라미는 대표 시장. 누적 분산은 2차원 47.0%, 3차원 57.7%</span><span class="en"><b>Figure 3-1-1. 4-type distribution of 830 markets (PCA, 2D and 3D)</b>Dot color is type; circles mark example markets. Cumulative variance is 47.0% in 2D and 57.7% in 3D</span></figcaption>
             </figure>
             <figure>
               <a class="zoom" href="assets/fig/mk-sillim.png"><img src="assets/fig/mk-sillim.png" alt="" loading="lazy" width="1949" height="698"></a>
-              <figcaption><span class="ko"><b>그림 3-1-2. 신림 시장권 네 동의 귀가 목적 도착(OD)·체류(STAY)</b>회색 막대는 전국 평균. 네 동 모두 도착과 체류의 78% 이상이 귀가 목적</span></figcaption>
+              <figcaption><span class="ko"><b>그림 3-1-2. 신림 시장권 네 동의 귀가 목적 도착(OD)·체류(STAY)</b>회색 막대는 전국 평균. 네 동 모두 도착과 체류의 78% 이상이 귀가 목적</span><span class="en"><b>Figure 3-1-2. Homecoming arrivals (OD) and stays (STAY) in the four Sillim dongs</b>Gray bars are national averages. In all four dongs, 78% or more of arrivals and stays are for going home</span></figcaption>
             </figure>
             <figure>
               <a class="zoom" href="assets/fig/mk-gukje.png"><img src="assets/fig/mk-gukje.png" alt="" loading="lazy" width="2231" height="1260"></a>
-              <figcaption><span class="ko"><b>그림 3-1-3. 국제시장 반경 2km 안 시장 19곳과 쇼핑 이동</b>빨강은 국제시장, 주황은 약 0.5km 안 공동 시범 대상 7곳. 쇼핑 이동의 41.1%가 2km 안에서 출발(전국 25.1%)</span></figcaption>
+              <figcaption><span class="ko"><b>그림 3-1-3. 국제시장 반경 2km 안 시장 19곳과 쇼핑 이동</b>빨강은 국제시장, 주황은 약 0.5km 안 공동 시범 대상 7곳. 쇼핑 이동의 41.1%가 2km 안에서 출발(전국 25.1%)</span><span class="en"><b>Figure 3-1-3. 19 markets within 2 km of Gukje Market, and shopping trips</b>Red is Gukje Market; orange marks the 7 joint-pilot markets within about 0.5 km. 41.1% of shopping trips start within 2 km (national 25.1%)</span></figcaption>
             </figure>
           </div>
         </dd>
-        <dt><span class="ko">다음 액션</span></dt>
+        <dt><span class="ko">다음 액션</span><span class="en">Next steps</span></dt>
         <dd>
           <ul class="ko">
             <li><b>구룡포</b>: 장이 서지 않는 주말 11~16시에 문 여는 점포를 여행객에게 안내. 영업 점포 수와 점포 매출로 판정</li>
             <li><b>중마</b>: 평일 14~16시 인근 주민에게 장보기 품목과 영업 점포를 안내. 시범 시간대 방문객 수와 매출로 판정</li>
             <li><b>신림 시장권</b>: 평일 저녁 귀가 주민을 위한 장보기 품목 판매를 관악신사시장부터 시범 검토. 시범 시간대 구매 건수와 매출로 판정</li>
             <li><b>국제시장권</b>: 인접 8개 시장의 공동 지도·쿠폰과 동선 안내를 시범 운영. 2개 시장 이상에서 쿠폰을 쓴 비율로 판정</li>
-          </ul>
+          </ul><ul class="en"><li><b>Guryongpo</b>: On weekends without a market day, tell travelers which stores are open from 11:00 to 16:00. Judge by the number of open stores and store sales</li> <li><b>Jungma</b>: On weekdays from 14:00 to 16:00, tell nearby residents about grocery items and open stores. Judge by visitors and sales during the pilot hours</li> <li><b>Sillim market area</b>: Consider a pilot of grocery sales for residents coming home on weekday evenings, starting with Gwanak Sinsa Market. Judge by purchases and sales during the pilot hours</li> <li><b>Gukje Market area</b>: Pilot a shared map, coupons, and route guidance across 8 adjacent markets. Judge by the share of coupons used at 2 or more markets</li></ul>
 
-          <p class="note ko">OD·STAY는 행정동 단위라 운영 전후 자료만으로는 시장 방문 효과를 판정하기 어려워, 판정 지표는 시범 구역에서 직접 수집하도록 제안</p>
+          <p class="note ko">OD·STAY는 행정동 단위라 운영 전후 자료만으로는 시장 방문 효과를 판정하기 어려워, 판정 지표는 시범 구역에서 직접 수집하도록 제안</p><p class="note en">OD and STAY are at the administrative district level, so before-and-after data alone can hardly judge the effect on market visits. We proposed collecting the metrics directly in the pilot areas</p>
 
         </dd>
-        <dt><span class="ko">한계</span></dt>
+        <dt><span class="ko">한계</span><span class="en">Limitations</span></dt>
         <dd>
           <ul class="ko">
             <li>관측 단위가 행정동이라 한 동을 공유하는 시장(광복동 시장 4곳 등)은 구분되지 않고, 실제 입장·구매도 관측되지 않음. 시범 운영에서 현장 지표를 수집하면 이 공백을 메울 수 있음</li>
-            <li>5km Huff 기대점유가 없는 121곳은 결측 표시 후 중앙값으로 대입. 대입 방식을 바꾸면 외곽형이 204곳에서 206곳으로 바뀌므로, 경계에 있는 시장은 시범 대상을 고를 때 따로 검토해야 함</li>
-          </ul>
+            <li>5km Huff 기대점유가 없는 121곳은 결측 표시 후 중앙값으로 대체. 대체 방식을 바꾸면 외곽형이 204곳에서 206곳으로 바뀌므로, 경계에 있는 시장은 시범 대상을 고를 때 따로 검토해야 함</li>
+          </ul><ul class="en"><li>The unit of observation is the administrative district, so markets that share a district (such as the 4 markets in Gwangbok-dong) cannot be told apart, and actual entries and purchases are not observed. Collecting on-site metrics during pilots can fill this gap</li> <li>The 121 markets with no 5 km Huff expected share were flagged as missing and filled with the median. A different imputation moves the outskirts count from 204 to 206, so markets near the boundary need a separate look when choosing pilot sites</li></ul>
 
-          <p class="abbr ko"><b>* Huff 모형</b>: 거리와 매력도로 상권별 방문 확률<span class="nw">(기대점유)을</span> 추정하는 모형</p>
+          <p class="abbr ko"><b>* Huff 모형</b>: 거리와 매력도로 상권별 방문 확률<span class="nw">(기대점유)을</span> 추정하는 모형</p><p class="abbr en"><b>* Huff model</b>: a model that estimates the probability of visiting each trade area <span class="nw">(expected share)</span> from distance and attractiveness</p>
 
         </dd>
       </dl>
     </article>
 
     <article class="proj" id="p3-2">
-      <h3><span class="no">3-2</span><span class="ko">가전제품 VOC 분석</span></h3>
-      <p class="meta"><span class="ko">고려대 생활과학연구소 의뢰 · LG전자 과제 · 2024.11~2025.02 · 연구실 4인 팀</span></p>
+      <h3><span class="no">3-2</span><span class="ko">가전제품 VOC 분석</span><span class="en">Home Appliance VOC Analysis</span></h3>
+      <p class="meta"><span class="ko">고려대 생활과학연구소 의뢰 · LG전자 과제 · 2024.11~2025.02 · 연구실 4인 팀</span><span class="en">Commissioned by the Center for Human Ecology Research, Korea University · LG Electronics project · 2024.11–2025.02 · Lab team of 4</span></p>
       <p class="links"><span class="chip">Python</span><span class="chip">Selenium</span><span class="chip">KoNLPy</span><span class="chip">NetworkX</span> <a class="gh" href="https://github.com/hyun8838/lg-voc-analysis" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><code>hyun8838/lg-voc-analysis</code><span class="gh-arrow" aria-hidden="true">↗</span></a></p>
-      <p class="tldr ko">소비자 후기에서 기능 평가 대신 '어디서 어떻게 쓰는지'를 찾아, 소형 제품의 사용 장면을 제품·메시지 검토 단서로 제시</p>
+      <p class="tldr ko">소비자 후기에서 기능 평가 대신 '어디서 어떻게 쓰는지'를 찾아, 소형 제품의 사용 장면을 제품·메시지 검토 단서로 제시</p><p class="tldr en">Looked in consumer reviews for where and how products are used rather than feature ratings, and presented usage scenes of small products as leads for product and messaging review</p>
 
       <div class="stats three">
-        <div class="stat"><b>17위&nbsp;→&nbsp;1위</b><span class="ko">의류관리기 '미니' 연관어 순위 (2022&nbsp;→&nbsp;2023·2024)</span></div>
-        <div class="stat"><b>3년 연속</b><span class="ko">무선청소기 '핸디'가 연관어 상위 20위에 든 기간</span></div>
-        <div class="stat"><b>5,044 / 5,909</b><span class="ko">홍보·중복 글 등을 뺀 뒤 분석한 후기 (원본 22,024 / 24,014건)</span></div>
+        <div class="stat"><b class="ko">17위&nbsp;→&nbsp;1위</b><b class="en">17th&nbsp;→&nbsp;1st</b><span class="ko">의류관리기 '미니' 연관어 순위 (2022&nbsp;→&nbsp;2023·2024)</span><span class="en">Rank of 'mini' among associated words for garment care cabinets (2022&nbsp;→&nbsp;2023·2024)</span></div>
+        <div class="stat"><b class="ko">3년 연속</b><b class="en">3 years running</b><span class="ko">무선청소기 '핸디'가 연관어 상위 20위에 든 기간</span><span class="en">Years 'handy' stayed in the top 20 associated words for cordless vacuums</span></div>
+        <div class="stat"><b>5,044 / 5,909</b><span class="ko">홍보·중복 글 등을 뺀 뒤 분석한 후기 (원본 22,024 / 24,014건)</span><span class="en">Posts analyzed after removing promotional and duplicate posts (raw 22,024 / 24,014)</span></div>
       </div>
       <dl class="steps">
-        <dt><span class="ko">문제</span></dt>
+        <dt><span class="ko">문제</span><span class="en">Problem</span></dt>
         <dd>
-          <p class="ko">고려대 생활과학연구소의 의뢰로 의류관리기·무선스틱청소기 후기에서 키워드 변화와 사용 맥락을 함께 확인하는 과제를 수행. 기능 평가만으로는 제품이 어디서 어떻게 쓰이는지 알 수 없어, 기능 어휘와 함께 나오는 사용 장면을 분석 질문으로 둠</p>
+          <p class="ko">고려대 생활과학연구소의 의뢰로 의류관리기·무선스틱청소기 후기에서 키워드 변화와 사용 맥락을 함께 확인하는 과제를 수행. 기능 평가만으로는 제품이 어디서 어떻게 쓰이는지 알 수 없어, 기능 어휘와 함께 나오는 사용 장면을 분석 질문으로 둠</p><p class="en">At the request of the Center for Human Ecology Research, Korea University, we examined keyword changes and usage context in posts about garment care cabinets and cordless stick vacuums. Feature ratings alone cannot show where and how a product is used, so the analysis question was the usage scenes that appear alongside feature words</p>
 
         </dd>
-        <dt><span class="ko">가설</span></dt>
+        <dt><span class="ko">가설</span><span class="en">Hypothesis</span></dt>
         <dd>
-          <p class="ko">순위가 크게 오르거나 해마다 상위에 남는 키워드, 그중에서도 예상 밖의 키워드에서 새 사용 장면이 드러난다고 봄. 빈도 순위는 수집량과 검색어의 영향을 받으므로, 연관어와 게시글에서 같은 맥락이 반복되는지로 확인</p>
+          <p class="ko">순위가 크게 오르거나 해마다 상위에 남는 키워드, 그중에서도 예상 밖의 키워드에서 새 사용 장면이 드러난다고 봄. 빈도 순위는 수집량과 검색어의 영향을 받으므로, 연관어와 게시글에서 같은 맥락이 반복되는지로 확인</p><p class="en">New usage scenes would show up in keywords that rise sharply or stay near the top every year, especially unexpected ones. Frequency rankings depend on collection volume and search terms, so we checked whether the same context repeats in associated words and posts</p>
 
         </dd>
-        <dt><span class="ko">방법</span></dt>
+        <dt><span class="ko">방법</span><span class="en">Method</span></dt>
         <dd>
           <ul class="ko">
             <li><b>수집·정제</b>: 2022~2024년 네이버 블로그·카페, 티스토리, 유튜브 자막을 모으고 홍보·질문·판매 글, 300자 이하 글, 중복 글을 팀과 같은 기준으로 제외. 의류관리기 22,024건&nbsp;→&nbsp;5,044건, 무선청소기 24,014건&nbsp;→&nbsp;5,909건</li>
             <li><b>순위 변화</b>: 연관어 상위 20위의 3개년 변화로 후보를 제시하고, 의뢰자와 논의해 선정한 '미니'·'핸디'는 연관어와 게시글을 함께 읽어 맥락을 확인</li>
             <li><b>브랜드 네트워크</b>: 브랜드별 연관어 상위 50개로 네트워크를 만들고, 다른 두 브랜드에 없고 최근 비중이 늘어난 어휘를 특징 어휘로 정의</li>
-          </ul>
+          </ul><ul class="en"><li><b>Collection and cleaning</b>: Collected 2022–2024 Naver blogs and cafés, Tistory posts, and YouTube subtitles, and removed promotional, question, and sales posts, posts of 300 characters or fewer, and duplicates using the team's shared criteria. Garment care cabinets 22,024&nbsp;→&nbsp;5,044, cordless vacuums 24,014&nbsp;→&nbsp;5,909</li> <li><b>Rank changes</b>: Proposed candidates from 3-year changes in the top 20 associated words; for 'mini' and 'handy', chosen with the client, read associated words and posts together to confirm the context</li> <li><b>Brand network</b>: Built a network from each brand's top 50 associated words and defined signature words as words absent from the other two brands whose recent share rose</li></ul>
 
         </dd>
-        <dt><span class="ko">수행 역할</span></dt>
+        <dt><span class="ko">수행 역할</span><span class="en">My role</span></dt>
         <dd>
           <ul class="ko">
             <li><b>담당</b>: 티스토리 글·유튜브 자막 수집, 빈도·3개년 변화·연관어 분석, 브랜드 연관어 네트워크 산출과 해석</li>
             <li><b>공동 작업</b>: 자료 통합과 전처리</li>
-          </ul>
+          </ul><ul class="en"><li><b>My part</b>: Collecting Tistory posts and YouTube subtitles; frequency, 3-year change, and associated-word analysis; building and interpreting the brand associated-word network</li> <li><b>Shared work</b>: Data merging and preprocessing</li></ul>
         </dd>
-        <dt><span class="ko">결과</span></dt>
+        <dt><span class="ko">결과</span><span class="en">Results</span></dt>
         <dd>
           <ul class="ko">
             <li><b>'미니'</b>: 작은 주거 공간, 대형 제품의 크기·비용 부담, 접이식 보관, 여행 휴대 맥락이 반복됨</li>
             <li><b>'핸디'</b>: 3년 연속 상위 20위에 들었고, '미니·소형·원룸·가볍다'와 함께 원룸 사용과 차량 내부 청소 장면이 나타남</li>
             <li><b>브랜드</b>: LG는 필터·먼지 비우기 같은 관리 경험, 삼성은 먼지봉투 교체와 디자인, 다이슨은 무게와 흡입력으로 구분됨</li>
-          </ul>
+          </ul><ul class="en"><li><b>'Mini'</b>: Recurring contexts were small living spaces, the size and cost of large products, foldable storage, and taking it on trips</li> <li><b>'Handy'</b>: In the top 20 for 3 years in a row; appeared with 'mini, small, studio, light' in scenes of studio-apartment use and cleaning car interiors</li> <li><b>Brands</b>: LG stood out for upkeep such as filters and emptying dust, Samsung for dust bag replacement and design, and Dyson for weight and suction</li></ul>
 
           <div class="figs">
             <figure>
               <a class="zoom" href="assets/fig/voc-mini.png"><img src="assets/fig/voc-mini.png" alt="" loading="lazy" width="1494" height="820"></a>
-              <figcaption><span class="ko"><b>그림 3-2-1. 의류관리기 연관어 상위 20위, 2022~2024</b>보라색 칸이 '미니'와 '시트'. '미니'가 17위에서 2023·2024년 1위로 상승</span></figcaption>
+              <figcaption><span class="ko"><b>그림 3-2-1. 의류관리기 연관어 상위 20위, 2022~2024</b>보라색 칸이 '미니'와 '시트'. '미니'가 17위에서 2023·2024년 1위로 상승</span><span class="en"><b>Figure 3-2-1. Top 20 associated words for garment care cabinets, 2022–2024</b>Purple cells are 'mini' and 'sheet'. 'Mini' rose from 17th to 1st in 2023 and 2024</span></figcaption>
             </figure>
             <figure>
               <a class="zoom" href="assets/fig/voc-handy.png"><img src="assets/fig/voc-handy.png" alt="" loading="lazy" width="1486" height="816"></a>
-              <figcaption><span class="ko"><b>그림 3-2-2. 무선청소기 연관어 상위 20위, 2022~2024</b>초록 칸이 '핸디'. 3년 연속 상위 20위</span></figcaption>
+              <figcaption><span class="ko"><b>그림 3-2-2. 무선청소기 연관어 상위 20위, 2022~2024</b>초록 칸이 '핸디'. 3년 연속 상위 20위</span><span class="en"><b>Figure 3-2-2. Top 20 associated words for cordless vacuums, 2022–2024</b>Green cells are 'handy', in the top 20 for 3 years in a row</span></figcaption>
             </figure>
             <figure>
               <a class="zoom" href="assets/fig/voc-network.png"><img src="assets/fig/voc-network.png" alt="" loading="lazy" width="2345" height="2028"></a>
-              <figcaption><span class="ko"><b>그림 3-2-3. 브랜드별 연관어 상위 50개 네트워크</b>파랑은 삼성, 빨강은 LG, 초록은 다이슨. 한 브랜드에만 이어진 바깥쪽 어휘 중 최근 비중이 늘어난 것이 특징 어휘</span></figcaption>
+              <figcaption><span class="ko"><b>그림 3-2-3. 브랜드별 연관어 상위 50개 네트워크</b>파랑은 삼성, 빨강은 LG, 초록은 다이슨. 한 브랜드에만 이어진 바깥쪽 어휘 중 최근 비중이 늘어난 것이 특징 어휘</span><span class="en"><b>Figure 3-2-3. Network of each brand's top 50 associated words</b>Blue is Samsung, red is LG, green is Dyson. Signature words are outer words linked to only one brand whose recent share rose</span></figcaption>
             </figure>
           </div>
         </dd>
-        <dt><span class="ko">활용 제안</span></dt>
+        <dt><span class="ko">활용 제안</span><span class="en">Suggested use</span></dt>
         <dd>
-          <p class="ko">소형 의류관리기는 크기·접이식 보관·휴대성을, 핸디형 청소기는 원룸·차량 청소 장면을 제품과 메시지 검토 단서로 제시. 브랜드 특징 어휘는 광고 문구 후보 소재로 제시</p>
+          <p class="ko">소형 의류관리기는 크기·접이식 보관·휴대성을, 핸디형 청소기는 원룸·차량 청소 장면을 제품과 메시지 검토 단서로 제시. 브랜드 특징 어휘는 광고 문구 후보 소재로 제시</p><p class="en">Presented size, foldable storage, and portability for small garment care cabinets, and studio and car cleaning scenes for handheld vacuums, as leads for product and messaging review. Presented brand signature words as candidate material for ad copy</p>
 
         </dd>
-        <dt><span class="ko">한계</span></dt>
+        <dt><span class="ko">한계</span><span class="en">Limitations</span></dt>
         <dd>
           <ul class="ko">
             <li>검색어로 수집·정제한 후기라, 결과는 후기를 남긴 소비자의 사용 맥락으로 한정</li>
             <li>전체 소비자 분포를 보려면 설문이나 판매 데이터와 교차 확인이 필요</li>
-          </ul>
+          </ul><ul class="en"><li>Posts were collected and cleaned by search term, so the results are limited to the usage context of consumers who wrote posts</li> <li>Seeing the distribution across all consumers would need a cross-check with surveys or sales data</li></ul>
 
         </dd>
       </dl>
     </article>
 
     <article class="proj" id="p3-3">
-      <h3><span class="no">3-3</span><span class="ko">패션 유튜브 댓글 반응 분석</span></h3>
-      <p class="meta"><span class="ko">개인 연구 의뢰 · 2025.07~2025.09 · 인기 패션 유튜브 20개 채널 댓글 (수집 367,475건, 분석 42,256건)</span></p>
-      <p class="links"><span class="chip">Python</span><span class="chip">YouTube Data API</span><span class="chip">KoNLPy</span><span class="chip"><span class="nw">scikit-learn</span></span><span class="chip">BERTopic</span> <a href="https://doi.org/10.6115/her.2026.008" target="_blank" rel="noopener">논문 보기 ↗</a></p>
-      <p class="tldr ko">시청자가 패션 영상에 남기는 반응을 빈도만으로 보지 않고 토픽별로 나눠, 무엇에 얼마나 반응하는지 연구 자료로 제공</p>
+      <h3><span class="no">3-3</span><span class="ko">패션 유튜브 댓글 반응 분석</span><span class="en">Fashion YouTube Comment Analysis</span></h3>
+      <p class="meta"><span class="ko">개인 연구 의뢰 · 2025.07~2025.09 · 인기 패션 유튜브 20개 채널 댓글 (수집 367,475건, 분석 42,256건)</span><span class="en">Personal research commission · 2025.07–2025.09 · Comments on 20 popular fashion YouTube channels (367,475 collected, 42,256 analyzed)</span></p>
+      <p class="links"><span class="chip">Python</span><span class="chip">YouTube Data API</span><span class="chip">KoNLPy</span><span class="chip"><span class="nw">scikit-learn</span></span><span class="chip">BERTopic</span> <a href="https://doi.org/10.6115/her.2026.008" target="_blank" rel="noopener"><span class="ko">논문 보기</span><span class="en">Paper</span> ↗</a></p>
+      <p class="tldr ko">시청자가 패션 영상에 남기는 반응을 빈도만으로 보지 않고 토픽별로 나눠, 무엇에 얼마나 반응하는지 연구 자료로 제공</p><p class="tldr en">Instead of looking only at frequency, grouped viewers' reactions to fashion videos by topic and provided research material on what they react to and how much</p>
 
       <div class="stats three">
-        <div class="stat"><b>42,256</b><span class="ko">중복·짧은 글·패션 무관 영상을 뺀 뒤 분석한 댓글 (수집 367,475건)</span></div>
-        <div class="stat"><b>12,475</b><span class="ko">가장 큰 토픽 '사이즈 및 할인 후기'의 댓글 수 (배정 댓글의 58.3%)</span></div>
-        <div class="stat"><b>8개</b><span class="ko">Human Ecology Research(2026) 논문에 수록된 토픽</span></div>
+        <div class="stat"><b>42,256</b><span class="ko">중복·짧은 글·패션 무관 영상을 뺀 뒤 분석한 댓글 (수집 367,475건)</span><span class="en">Comments analyzed after removing duplicates, short posts, and non-fashion videos (367,475 collected)</span></div>
+        <div class="stat"><b>12,475</b><span class="ko">가장 큰 토픽 '사이즈 및 할인 후기'의 댓글 수 (배정 댓글의 58.3%)</span><span class="en">Comments in the largest topic, 'size and discount reviews' (58.3% of assigned comments)</span></div>
+        <div class="stat"><b class="ko">8개</b><b class="en">8</b><span class="ko">Human Ecology Research(2026) 논문에 수록된 토픽</span><span class="en">Topics included in a 2026 paper in <i>Human Ecology Research</i></span></div>
       </div>
       <dl class="steps">
-        <dt><span class="ko">문제</span></dt>
+        <dt><span class="ko">문제</span><span class="en">Problem</span></dt>
         <dd>
-          <p class="ko">LG전자 VOC 과제 이후, 인기 패션 유튜브의 시청자 반응을 파악하는 댓글 분석을 별도로 의뢰받음. 자주 나온 단어만으로는 '좋다·예쁘다'가 무엇에 대한 반응인지 알 수 없어, 반응의 종류와 규모를 토픽별로 나누는 것을 분석 질문으로 둠</p>
+          <p class="ko">LG전자 VOC 과제 이후, 인기 패션 유튜브의 시청자 반응을 파악하는 댓글 분석을 별도로 의뢰받음. 자주 나온 단어만으로는 '좋다·예쁘다'가 무엇에 대한 반응인지 알 수 없어, 반응의 종류와 규모를 토픽별로 나누는 것을 분석 질문으로 둠</p><p class="en">After the LG Electronics VOC project, I was separately commissioned to analyze comments on popular fashion YouTube channels to understand viewer reactions. Frequent words alone could not show what 'good' or 'pretty' referred to, so the analysis question was to split the kinds and size of reactions by topic</p>
         </dd>
-        <dt><span class="ko">방법</span></dt>
+        <dt><span class="ko">방법</span><span class="en">Method</span></dt>
         <dd>
           <ul class="ko">
             <li><b>채널 선정</b>: 2025년 6월 Playboard의 인기·구독자·조회수 순위에 오른 후보를 영상으로 직접 확인해, 패션 중심의 20개 채널로 확정</li>
             <li><b>수집·정제</b>: YouTube Data API로 댓글과 대댓글을 수집하고, 한글·영문·숫자로 된 댓글만 남긴 뒤 중복, 무의미한 글, 5자 이하 댓글, 패션과 무관한 영상을 제외. 367,475건&nbsp;→&nbsp;42,256건</li>
             <li><b>빈도·공출현</b>: KoNLPy Okt로 명사·동사·형용사를 추출해 단어 빈도와 TF-IDF를 구하고, 한 댓글 안에서 명사와 동사·형용사가 함께 나온 횟수를 집계</li>
             <li><b>토픽 모델링</b>: 댓글이 평균 74자로 짧아 문장 임베딩을 쓰는 BERTopic을 선택. 응집도·토픽 다양성과 대표어의 해석 가능성을 함께 보고 8개 토픽으로 정리</li>
-          </ul>
-          <p class="abbr ko"><b>* BERTopic</b>: 문장 임베딩을 군집으로 묶고 군집마다 대표어를 뽑는 토픽 모델링 방법 · <b>응집도</b>: 한 토픽의 대표어들이 함께 쓰이는 정도 · <b>토픽 다양성</b>: 토픽끼리 대표어가 겹치지 않는 정도</p>
+          </ul><ul class="en"><li><b>Channel selection</b>: Watched the videos of candidates ranked on Playboard's popularity, subscriber, and view charts in June 2025, and settled on 20 fashion-focused channels</li> <li><b>Collection and cleaning</b>: Collected comments and replies with the YouTube Data API, kept only comments made of Korean, English, and numbers, then removed duplicates, meaningless posts, comments of 5 characters or fewer, and non-fashion videos. 367,475&nbsp;→&nbsp;42,256</li> <li><b>Frequency and co-occurrence</b>: Extracted nouns, verbs, and adjectives with KoNLPy Okt, computed word frequency and TF-IDF, and counted how often nouns appeared with verbs or adjectives in the same comment</li> <li><b>Topic modeling</b>: Comments averaged 74 characters, so I chose BERTopic, which uses sentence embeddings. Settled on 8 topics by weighing coherence, topic diversity, and how interpretable the top words were</li></ul>
+          <p class="abbr ko"><b>* BERTopic</b>: 문장 임베딩을 군집으로 묶고 군집마다 대표어를 뽑는 토픽 모델링 방법 · <b>응집도</b>: 한 토픽의 대표어들이 함께 쓰이는 정도 · <b>토픽 다양성</b>: 토픽끼리 대표어가 겹치지 않는 정도</p><p class="abbr en"><b>* BERTopic</b>: a topic modeling method that clusters sentence embeddings and picks top words for each cluster · <b>Coherence</b>: how often a topic's top words are used together · <b>Topic diversity</b>: how little the top words overlap across topics</p>
         </dd>
-        <dt><span class="ko">결과</span></dt>
+        <dt><span class="ko">결과</span><span class="en">Results</span></dt>
         <dd>
           <ul class="ko">
             <li><b>빈도</b>: '좋다·예쁘다·감사하다·추천' 같은 긍정 감성어가 압도적이나 '없다·않다·고민·아니다'도 나타남. 패션 제품 단어는 '가방·제품·자켓·사이즈'가 많음</li>
             <li><b>감정어와 함께 나온 명사</b>: 가방·제품·추천·코디·가격·스타일·디자인 등. 패션 제품의 전반적 속성에 관심이 있고 사용 목적이 큰 것으로 해석</li>
-            <li><b>토픽</b>: 시청자가 사이즈·할인·착용 경험 같은 실용 정보를 찾고, 색상·소재 조합으로 스타일링을 감상하며, 계절에 맞는 착용 정보와 다음 시즌 대비 아이템에 반응하는 것으로 해석. 사이즈·할인, 색상·소재, 브랜드 추천, 계절 착용에 관한 반응은 구매와 관련된 행동으로 봄</li>
-          </ul>
+            <li><b>토픽</b>: 시청자가 사이즈·할인·착용 경험 같은 실용 정보를 찾고, 색상·소재 조합으로 스타일링을 감상하며, 계절에 맞는 착용 정보와 다음 시즌 대비 아이템에 반응하는 것으로 해석. 사이즈·할인, 색상·소재, 브랜드 추천, 계절 착용에 관한 반응은 구매와 관련된 반응으로 해석</li>
+          </ul><ul class="en"><li><b>Frequency</b>: Positive words such as 'good, pretty, thanks, recommend' dominate, but 'don't have, not, unsure, isn't' also appear. Fashion product words are mostly 'bag, product, jacket, size'</li> <li><b>Nouns that appear with emotion words</b>: bag, product, recommendation, outfit, price, style, design, and others. Interpreted as interest in general fashion product attributes with a strong practical purpose</li> <li><b>Topics</b>: Interpreted as viewers looking for practical information such as size, discounts, and wearing experience; enjoying styling through color and material combinations; and reacting to seasonal wear and items for the coming season. Reactions on size and discounts, color and material, brand recommendations, and seasonal wear were read as possibly purchase-related reactions</li></ul>
           <div class="scroll">
           <table class="tbl">
-            <thead><tr><th class="num">Topic</th><th><span class="ko">토픽명</span></th><th><span class="ko">사용자 반응</span></th><th class="num"><span class="ko">댓글 수</span></th><th class="num"><span class="ko">배정 댓글 대비</span></th></tr></thead>
+            <thead><tr><th class="num">Topic</th><th><span class="ko">토픽명</span><span class="en">Topic</span></th><th><span class="ko">사용자 반응</span><span class="en">User reaction</span></th><th class="num"><span class="ko">댓글 수</span><span class="en">Comments</span></th><th class="num"><span class="ko">배정 댓글 대비</span><span class="en">Share of assigned</span></th></tr></thead>
             <tbody>
-              <tr><td class="num">0</td><td><span class="ko">사이즈 및 할인 후기</span></td><td><span class="ko">착용 경험 공유, 실용 정보 전달</span></td><td class="num">12,475</td><td class="num">58.3%</td></tr>
-              <tr><td class="num">1</td><td><span class="ko">색상과 코디</span></td><td><span class="ko">색 조합 중심 스타일 감상</span></td><td class="num">3,219</td><td class="num">15.0%</td></tr>
-              <tr><td class="num">2</td><td><span class="ko">가방 브랜드 및 실용성</span></td><td><span class="ko">브랜드 추천과 사용 경험 표현</span></td><td class="num">2,535</td><td class="num">11.9%</td></tr>
-              <tr><td class="num">3</td><td><span class="ko">유튜버 팬 반응</span></td><td><span class="ko">특정 유튜버 중심의 감성적 표현</span></td><td class="num">1,202</td><td class="num">5.6%</td></tr>
-              <tr><td class="num">4</td><td><span class="ko">여름/가을 착용감</span></td><td><span class="ko">계절감과 착용감 중심 표현</span></td><td class="num">870</td><td class="num">4.1%</td></tr>
-              <tr><td class="num">5</td><td><span class="ko">겨울 아우터 평가</span></td><td><span class="ko">보온성, 계절 대비 아이템 선호 반응</span></td><td class="num">823</td><td class="num">3.8%</td></tr>
-              <tr><td class="num">6</td><td><span class="ko">브랜드 인식</span></td><td><span class="ko">특정 브랜드 인식과 태도 반응</span></td><td class="num">141</td><td class="num">0.7%</td></tr>
-              <tr><td class="num">7</td><td><span class="ko">명품 비판 인식</span></td><td><span class="ko">원가, 사치품, 윤리, 노동 관련 부정적 의견</span></td><td class="num">126</td><td class="num">0.6%</td></tr>
+              <tr><td class="num">0</td><td><span class="ko">사이즈 및 할인 후기</span><span class="en">Size and discount reviews</span></td><td><span class="ko">착용 경험 공유, 실용 정보 전달</span><span class="en">Sharing wearing experience, passing on practical information</span></td><td class="num">12,475</td><td class="num">58.3%</td></tr>
+              <tr><td class="num">1</td><td><span class="ko">색상과 코디</span><span class="en">Color and outfits</span></td><td><span class="ko">색 조합 중심 스타일 감상</span><span class="en">Style appreciation centered on color combinations</span></td><td class="num">3,219</td><td class="num">15.0%</td></tr>
+              <tr><td class="num">2</td><td><span class="ko">가방 브랜드 및 실용성</span><span class="en">Bag brands and practicality</span></td><td><span class="ko">브랜드 추천과 사용 경험 표현</span><span class="en">Brand recommendations and usage experience</span></td><td class="num">2,535</td><td class="num">11.9%</td></tr>
+              <tr><td class="num">3</td><td><span class="ko">유튜버 팬 반응</span><span class="en">YouTuber fan reactions</span></td><td><span class="ko">특정 유튜버 중심의 감성적 표현</span><span class="en">Emotional expressions centered on specific YouTubers</span></td><td class="num">1,202</td><td class="num">5.6%</td></tr>
+              <tr><td class="num">4</td><td><span class="ko">여름/가을 착용감</span><span class="en">Summer/fall wear</span></td><td><span class="ko">계절감과 착용감 중심 표현</span><span class="en">Expressions about seasonality and comfort</span></td><td class="num">870</td><td class="num">4.1%</td></tr>
+              <tr><td class="num">5</td><td><span class="ko">겨울 아우터 평가</span><span class="en">Winter outerwear reviews</span></td><td><span class="ko">보온성, 계절 대비 아이템 선호 반응</span><span class="en">Warmth, and preference for items ahead of the season</span></td><td class="num">823</td><td class="num">3.8%</td></tr>
+              <tr><td class="num">6</td><td><span class="ko">브랜드 인식</span><span class="en">Brand perception</span></td><td><span class="ko">특정 브랜드 인식과 태도 반응</span><span class="en">Perceptions of and attitudes toward specific brands</span></td><td class="num">141</td><td class="num">0.7%</td></tr>
+              <tr><td class="num">7</td><td><span class="ko">명품 비판 인식</span><span class="en">Critical views of luxury</span></td><td><span class="ko">원가, 사치품, 윤리, 노동 관련 부정적 의견</span><span class="en">Negative opinions on production cost, luxury goods, ethics, and labor</span></td><td class="num">126</td><td class="num">0.6%</td></tr>
             </tbody>
           </table>
           </div>
-          <p class="note ko">토픽명·사용자 반응·댓글 수는 논문 표 6, 위 해석은 논문 111·116쪽(손미영, 2026). 비율은 토픽이 배정된 댓글 21,391건 기준으로 계산</p>
+          <p class="note ko">토픽명·사용자 반응·댓글 수는 논문 표 6, 위 해석은 논문 111·116쪽(손미영, 2026). 비율은 토픽이 배정된 댓글 21,391건 기준으로 계산</p><p class="note en">Topic names, user reactions, and comment counts are from Table 6 of the paper; the interpretation above is from pp. 111 and 116 (Son, 2026). Shares are based on the 21,391 comments assigned to a topic</p>
           <div class="figs">
             <figure>
               <a class="zoom" href="assets/fig/yt-topics.png"><img src="assets/fig/yt-topics.png" alt="" loading="lazy" width="904" height="396"></a>
-              <figcaption><span class="ko"><b>그림 3-3-1. 토픽별 대표어</b>막대는 토픽을 대표하는 정도(c-TF-IDF 점수). Topic 0~7은 위 표의 번호와 같음</span></figcaption>
+              <figcaption><span class="ko"><b>그림 3-3-1. 토픽별 대표어</b>막대는 토픽을 대표하는 정도(c-TF-IDF 점수). Topic 0~7은 위 표의 번호와 같음</span><span class="en"><b>Figure 3-3-1. Top words by topic</b>Bars show how strongly each word represents its topic (c-TF-IDF score). Topics 0–7 match the numbers in the table above</span></figcaption>
             </figure>
           </div>
         </dd>
-        <dt><span class="ko">활용</span></dt>
+        <dt><span class="ko">활용</span><span class="en">Use</span></dt>
         <dd>
-          <p class="ko">댓글 빈도·토픽 모델링 결과가 손미영(2026), 「인기 패션 유튜브 채널에 대한 탐색적 연구: 사용자 반응, 영상 및 유튜버 특성, 이용 동기, 감정적 피로를 중심으로」, Human Ecology Research 64(1), 103–119에 수록</p>
+          <p class="ko">댓글 빈도·토픽 모델링 결과가 손미영(2026), 「인기 패션 유튜브 채널에 대한 탐색적 연구: 사용자 반응, 영상 및 유튜버 특성, 이용 동기, 감정적 피로를 중심으로」, Human Ecology Research 64(1), 103–119에 수록</p><p class="en">The comment frequency and topic modeling results were included in Son, M. Y. (2026), 「인기 패션 유튜브 채널에 대한 탐색적 연구: 사용자 반응, 영상 및 유튜버 특성, 이용 동기, 감정적 피로를 중심으로」 [An exploratory study of popular fashion YouTube channels], Human Ecology Research 64(1), 103–119</p>
         </dd>
-        <dt><span class="ko">한계</span></dt>
+        <dt><span class="ko">한계</span><span class="en">Limitations</span></dt>
         <dd>
           <ul class="ko">
             <li>전체의 49.4%는 어느 토픽에도 배정되지 않아, 비율은 배정된 댓글 안에서만 해석</li>
-            <li>댓글이 매우 짧고 단어 중심의 분석이라 동사의 주체와 의미 연결을 파악하기 어려움</li>
+            <li>댓글이 매우 짧고 분석이 단어 중심이라 동사의 주체와 의미 연결을 파악하기 어려움</li>
             <li>공출현은 표현이 함께 나온 정도이며 만족도나 구매 의향을 측정한 것은 아님</li>
             <li>인기 채널에 댓글을 남긴 시청자의 특정 시점 반응이라, 전체 시청자로 일반화하기 어려움</li>
-          </ul>
+          </ul><ul class="en"><li>49.4% of all comments were not assigned to any topic, so shares are read only within assigned comments</li> <li>The comments are very short and the analysis is word-based, so it is hard to tell who a verb refers to and how meanings connect</li> <li>Co-occurrence only shows how often expressions appear together; it does not measure satisfaction or purchase intent</li> <li>These are reactions at one point in time from viewers who commented on popular channels, so they are hard to generalize to all viewers</li></ul>
         </dd>
       </dl>
     </article>
@@ -1138,138 +1141,138 @@ footer a{color:var(--t2)}
 
   <!-- =================== 04 데이터 검증 =================== -->
   <section class="panel" id="data" role="tabpanel" aria-labelledby="t-data" hidden>
-    <h2><span class="en-eyebrow">04</span><span class="ko">데이터 검증</span></h2>
-    <div class="lead chapter-intro"><p class="ci-label"><span class="ko">챕터 요약</span></p><p class="ci-head"><span class="ko">시청 기록이 숫자가 되는 과정을 원시 로그부터 따라가며, 그 숫자를 믿을 수 있는지 확인했습니다.</span></p><p class="ci-body"><span class="ko">닐슨 과제에서는 시청기록 편집규칙을 문서대로 직접 구현해 공식 집계와 기록 단위로 맞춰 봤고, KT 과제에서는 규칙을 단계별로 구현해 처리 결과와 시청 시간을 비교했습니다. 규칙 문서에 빠진 정보가 많아, 차이가 집계 오류인지 해석 차이인지 가르는 일이 핵심이었습니다. 결과는 불일치 유형과 보완 권고, 처리 순서 변경안으로 정리했습니다.</span></p><nav class="ci-jump" aria-label="Projects in this chapter"><a href="#p4-1"><b>4-1</b><span class="ko">닐슨 코리아 시청기록 편집규칙 검증 연구</span><i aria-hidden="true">↓</i></a><a href="#p4-2"><b>4-2</b><span class="ko">KT 시청기록 편집규칙 검토</span><i aria-hidden="true">↓</i></a></nav></div>
+    <h2><span class="en-eyebrow">04</span><span class="ko">데이터 검증</span><span class="en">Data Quality</span></h2>
+    <div class="lead chapter-intro"><p class="ci-label"><span class="ko">챕터 요약</span><span class="en">Chapter summary</span></p><p class="ci-head"><span class="ko">시청 기록이 숫자가 되는 과정을 원본 로그부터 따라가며, 그 숫자를 믿을 수 있는지 확인했습니다.</span><span class="en">We traced how viewing records become numbers, starting from the raw logs, and checked whether those numbers can be trusted.</span></p><p class="ci-body"><span class="ko">닐슨 과제에서는 시청기록 편집규칙을 문서대로 직접 구현해 공식 집계와 기록 단위로 맞춰 봤고, KT 과제에서는 규칙을 단계별로 구현해 처리 결과와 시청 시간을 비교했습니다. 규칙 문서에 빠진 정보가 많아, 차이가 집계 오류인지 해석 차이인지 가려야 했습니다. 결과는 불일치 유형과 보완 권고, 처리 순서 변경안으로 정리했습니다.</span><span class="en">In the Nielsen project, we implemented the viewing-record editing rules ourselves, exactly as documented, and matched the output against official figures record by record. In the KT project, we implemented the rules step by step and compared the processed output and viewing duration. The rule documents left out a lot, so we had to tell whether each difference was an aggregation error or a difference in interpretation. The results became mismatch types, recommendations, and a revised processing order.</span></p><nav class="ci-jump" aria-label="Projects in this chapter"><a href="#p4-1"><b>4-1</b><span class="ko">닐슨 코리아 시청기록 편집규칙 검증 연구</span><span class="en">Nielsen Korea Viewing-Record Editing Rule Validation Study</span><i aria-hidden="true">↓</i></a><a href="#p4-2"><b>4-2</b><span class="ko">KT 시청기록 편집규칙 검토</span><span class="en">KT Viewing-Record Editing Rule Review</span><i aria-hidden="true">↓</i></a></nav></div>
 
     <article class="proj" id="p4-1">
-      <h3><span class="no">4-1</span><span class="ko">닐슨 코리아 시청기록 편집규칙 검증 연구</span></h3>
-      <p class="meta"><span class="ko">산학협력 · 정부 주관 연구실 과제 · 2024.09~2024.12 · 3인 팀 팀장 · 7일치 원시 시청 로그 (대외비)</span></p>
-      <p class="links"><span class="chip">R</span><span class="chip">stringr</span><span class="chip">lubridate</span><span class="chip">dplyr</span> <span class="note ko">원시 로그와 코드는 대외비라 방법과 결과 요약만 공개</span> <a href="https://lavish-dog-7b5.notion.site/e11e31433afa8366a1b581173d7df2aa" target="_blank" rel="noopener">Notion ↗</a></p>
-      <p class="tldr ko">공식 집계만으로는 원시 로그가 어떻게 처리됐는지 알 수 없어, 편집규칙을 문서대로 독립 구현해 공식 집계와 기록 단위로 대조</p>
+      <h3><span class="no">4-1</span><span class="ko">닐슨 코리아 시청기록 편집규칙 검증 연구</span><span class="en">Nielsen Korea Viewing-Record Editing Rule Validation Study</span></h3>
+      <p class="meta"><span class="ko">산학협력 · 정부 주관 연구실 과제 · 2024.09~2024.12 · 3인 팀 팀장 · 7일치 원본 시청 로그 (대외비)</span><span class="en">Industry–academia · Government-led lab project · 2024.09–2024.12 · Team of 3, team lead · 7 days of raw viewing logs (confidential)</span></p>
+      <p class="links"><span class="chip">R</span><span class="chip">stringr</span><span class="chip">lubridate</span><span class="chip">dplyr</span> <span class="note ko">원본 로그와 코드는 대외비라 방법과 결과 요약만 공개</span><span class="note en">The raw logs and code are confidential, so only the method and a summary of results are shown</span> <a href="https://lavish-dog-7b5.notion.site/e11e31433afa8366a1b581173d7df2aa" target="_blank" rel="noopener">Notion ↗</a></p>
+      <p class="tldr ko">공식 집계만으로는 원본 로그가 어떻게 처리됐는지 알 수 없어, 편집규칙을 문서대로 독립 구현해 공식 집계와 기록 단위로 대조</p><p class="tldr en">Official figures alone cannot show how the raw logs were processed, so we implemented the editing rules independently, as documented, and compared the output with official figures record by record</p>
 
       <div class="stats three">
-        <div class="stat"><b>5</b><span class="ko">분류한 불일치 유형 (존재 여부 2 · 시청 시각 2 · 채널 1)</span></div>
-        <div class="stat"><b>4</b><span class="ko">정부 제출 보고서에 담은 보완 권고</span></div>
-        <div class="stat"><b>7일치</b><span class="ko">기록 단위로 대조한 원시 시청 로그 (대외비)</span></div>
+        <div class="stat"><b>5</b><span class="ko">분류한 불일치 유형 (존재 여부 2 · 시청 시각 2 · 채널 1)</span><span class="en">Mismatch types classified (presence 2 · timestamps 2 · channel 1)</span></div>
+        <div class="stat"><b>4</b><span class="ko">정부 제출 보고서에 담은 보완 권고</span><span class="en">Recommendations included in the report submitted to the government</span></div>
+        <div class="stat"><b class="ko">7일치</b><b class="en">7 days</b><span class="ko">기록 단위로 대조한 원본 시청 로그 (대외비)</span><span class="en">Raw viewing logs compared record by record (confidential)</span></div>
       </div>
       <dl class="steps">
-        <dt><span class="ko">문제</span></dt>
+        <dt><span class="ko">문제</span><span class="en">Problem</span></dt>
         <dd>
-          <p class="ko">패널 가구의 원시 시청 로그는 편집규칙을 거쳐 공식 집계가 되지만, 최종 집계만으로는 그 과정에서 기록이 빠지거나 다르게 처리됐는지 알 수 없음. 규칙 문서에는 시청 유형 구분, 특정 채널 상태 로그의 발생 맥락, 과거 채널 정보가 부족해, 그대로 비교하면 차이가 집계 오류인지 해석 차이인지 구분할 수 없었음</p>
+          <p class="ko">패널 가구의 원본 시청 로그는 편집규칙을 거쳐 공식 집계가 되지만, 최종 집계만으로는 그 과정에서 로그가 빠지거나 다르게 처리됐는지 알 수 없음. 규칙 문서에는 시청 유형 구분, 특정 채널 상태 로그의 발생 맥락, 과거 채널 정보가 부족해, 그대로 비교하면 차이가 집계 오류인지 해석 차이인지 구분할 수 없었음</p><p class="en">Panel households' raw viewing logs go through editing rules to become official figures, but the final figures alone cannot show whether logs were dropped or handled differently along the way. The rule documents lacked how viewing types are told apart, the context in which certain channel-status logs occur, and past channel information, so a direct comparison could not separate an aggregation error from a difference in interpretation</p>
 
         </dd>
-        <dt><span class="ko">검증 질문</span></dt>
+        <dt><span class="ko">검증 질문</span><span class="en">Validation question</span></dt>
         <dd>
-          <p class="ko">같은 원시 로그에 편집규칙을 적용했을 때, 연구진이 독립 구현한 결과와 공식 집계는 기록의 존재 여부, 시청 시각, 채널에서 일치하는가?</p>
+          <p class="ko">같은 원본 로그에 편집규칙을 적용했을 때, 연구진이 독립 구현한 결과와 공식 집계는 기록의 존재 여부, 시청 시각, 채널에서 일치하는가?</p><p class="en">When the editing rules are applied to the same raw logs, do the research team's independent implementation and the official figures agree on record presence, viewing timestamps, and channel?</p>
 
         </dd>
-        <dt><span class="ko">방법</span></dt>
+        <dt><span class="ko">방법</span><span class="en">Method</span></dt>
         <dd>
           <ul class="ko">
-            <li><b>로그 정형화</b>: 비정형 원시 로그를 기록 단위 정형 테이블로 바꾸는 작업에 참여</li>
-            <li><b>독립 구현</b>: 내부 집계 알고리즘에는 접근할 수 없어 규칙 문서에 따른 구현 결과를 대조 기준으로 두고, 규칙별 해석·구현·시험을 팀원별로 나누고, 담당 규칙을 구현한 뒤 전체 코드를 통합해 검증</li>
+            <li><b>로그 정형화</b>: 비정형 원본 로그를 기록 단위 정형 테이블로 바꾸는 작업에 참여</li>
+            <li><b>독립 구현</b>: 내부 집계 알고리즘에는 접근할 수 없어 규칙 문서에 따른 구현 결과를 대조 기준으로 두고, 규칙별 해석·구현·테스트을 팀원별로 나눈 뒤 담당 규칙을 구현하고 전체 코드를 통합해 검증</li>
             <li><b>단계별 대조</b>: 최종 기록만으로는 차이가 생긴 단계를 알 수 없어, 가구 적격 판정(가구 기록을 집계에 넣을지 정하는 단계)도 함께 비교</li>
             <li><b>판정 원칙</b>: 차이가 나오면 한쪽 오류로 단정하지 않고, 해석이 어려운 사례는 모아서 닐슨 측에 확인. 필요한 정보가 없는 규칙 1종은 검증에서 제외</li>
-          </ul>
+          </ul><ul class="en"><li><b>Log structuring</b>: Took part in turning the unstructured raw logs into a record-level structured table</li> <li><b>Independent implementation</b>: With no access to the internal aggregation algorithm, we used the output of an implementation that follows the rule documents as the reference. Interpretation, implementation, and testing were split by rule among team members; I implemented my assigned rules, then the full code was merged and validated</li> <li><b>Step-by-step comparison</b>: The final records alone cannot show at which step a difference arises, so we also compared household eligibility (the step that decides whether a household's records go into the figures)</li> <li><b>Judgment principle</b>: When a difference appeared, we did not assume either side was wrong; hard-to-interpret cases were collected and checked with Nielsen. 1 rule lacking the needed information was left out of the validation</li></ul>
 
         </dd>
-        <dt><span class="ko">수행 역할</span></dt>
+        <dt><span class="ko">수행 역할</span><span class="en">My role</span></dt>
         <dd>
           <ul class="ko">
-            <li><b>담당</b>: 맡은 편집규칙의 해석·구현·시험, 규칙 분담과 전체 코드 통합 검증</li>
+            <li><b>담당</b>: 맡은 편집규칙의 해석·구현·테스트, 규칙 분담과 전체 코드 통합 검증</li>
             <li><b>공동 작업</b>: 로그 정형화, 불일치 5개 유형 분류, 보완 권고 정리</li>
-          </ul>
+          </ul><ul class="en"><li><b>My part</b>: Interpreting, implementing, and testing my assigned editing rules; dividing the rules among the team and validating the merged code</li> <li><b>Shared work</b>: Log structuring, classifying the 5 mismatch types, drafting the recommendations</li></ul>
         </dd>
-        <dt><span class="ko">결과</span></dt>
+        <dt><span class="ko">결과</span><span class="en">Results</span></dt>
         <dd>
           <div class="scroll">
           <table class="tbl">
-            <thead><tr><th><span class="ko">불일치 범주</span></th><th class="num"><span class="ko">세부 유형</span></th><th><span class="ko">확인한 차이</span></th></tr></thead>
+            <thead><tr><th><span class="ko">불일치 범주</span><span class="en">Mismatch category</span></th><th class="num"><span class="ko">세부 유형</span><span class="en">Subtype</span></th><th><span class="ko">확인한 차이</span><span class="en">Differences found</span></th></tr></thead>
             <tbody>
-              <tr><td><span class="ko">존재 여부</span></td><td class="num">2</td><td><span class="ko">한쪽에만 남은 기록. 규칙 문서와 다르게 처리된 사례를 찾고 적격 판정과 입력 경로를 검토</span></td></tr>
-              <tr><td><span class="ko">시청 시각</span></td><td class="num">2</td><td><span class="ko">시작·종료 시각 차이. 다중 기기 기록이 섞였을 가능성을 대표 사례로 검토</span></td></tr>
-              <tr><td><span class="ko">채널</span></td><td class="num">1</td><td><span class="ko">시청 시간은 같지만 채널 코드가 다른 기록</span></td></tr>
+              <tr><td><span class="ko">존재 여부</span><span class="en">Record presence</span></td><td class="num">2</td><td><span class="ko">한쪽에만 남은 기록. 규칙 문서와 다르게 처리된 사례를 찾고 적격 판정과 입력 경로를 검토</span><span class="en">Records left on only one side. Found cases handled differently from the rule documents and reviewed eligibility and input paths</span></td></tr>
+              <tr><td><span class="ko">시청 시각</span><span class="en">Viewing timestamps</span></td><td class="num">2</td><td><span class="ko">시작·종료 시각 차이. 다중 기기 기록이 섞였을 가능성을 대표 사례로 검토</span><span class="en">Differences in start and end times. Reviewed representative cases for possible mixing of records from multiple devices</span></td></tr>
+              <tr><td><span class="ko">채널</span><span class="en">Channel</span></td><td class="num">1</td><td><span class="ko">시청 시간은 같지만 채널 코드가 다른 기록</span><span class="en">Records with the same viewing duration but different channel codes</span></td></tr>
             </tbody>
           </table>
           </div>
         </dd>
-        <dt><span class="ko">보완 권고</span></dt>
+        <dt><span class="ko">보완 권고</span><span class="en">Recommendations</span></dt>
         <dd>
           <ul class="ko">
             <li><b>시청 유형 구분</b>: 서로 다른 시청 상황을 구별할 정보 확보와 처리 기준 보완</li>
             <li><b>채널 정보 이력</b>: 채널 정보의 과거 버전 보관과 변경 시점 기록</li>
             <li><b>유효 기록 제외 점검</b>: 유효한 기록이 빠지는 원인 점검과 변환 전후 대조 절차 도입</li>
             <li><b>채널 상태 로그</b>: 발생 맥락을 구별하는 라벨링과 처리 기준 보완</li>
-          </ul>
+          </ul><ul class="en"><li><b>Viewing type distinction</b>: Secure information to tell different viewing situations apart and refine the processing criteria</li> <li><b>Channel information history</b>: Keep past versions of channel information and record when it changes</li> <li><b>Checks on dropped valid records</b>: Look into why valid records drop out and add a before-and-after comparison of each conversion</li> <li><b>Channel-status logs</b>: Label the context in which they occur and refine the processing criteria</li></ul>
 
         </dd>
-        <dt><span class="ko">한계</span></dt>
+        <dt><span class="ko">한계</span><span class="en">Limitations</span></dt>
         <dd>
           <ul class="ko">
             <li>필요한 정보가 제공되지 않은 규칙 1종은 검증 범위에서 제외</li>
             <li>과거 채널 정보가 없는 일부 사례는 채널 매핑을 확정하지 못함</li>
             <li>두 항목 모두 보완 권고(채널 정보 이력 보관 등)가 반영되면 추가로 검증할 수 있음</li>
-          </ul>
+          </ul><ul class="en"><li>1 rule without the required information was left out of the validation scope</li> <li>Channel mapping could not be confirmed for some cases that lacked past channel information</li> <li>Both can be validated further once the recommendations (such as keeping channel information history) are adopted</li></ul>
 
         </dd>
       </dl>
     </article>
 
     <article class="proj" id="p4-2">
-      <h3><span class="no">4-2</span><span class="ko">KT 시청기록 편집규칙 검토</span></h3>
-      <p class="meta"><span class="ko">산학협력 · 정부 주관 연구실 과제 · 2024.06~2024.08 · 4인 팀 · IPTV 시청 로그 (대외비)</span></p>
-      <p class="links"><span class="chip">R</span><span class="chip">dplyr</span><span class="chip">ggplot2</span> <span class="note ko">시청 로그와 편집규칙은 대외비라 방법과 결과 요약만 공개</span> <a href="https://lavish-dog-7b5.notion.site/KT-65ee31433afa83628fb6017f65612502" target="_blank" rel="noopener">Notion ↗</a></p>
-      <p class="tldr ko">규칙을 적용하는 순서에 따라 집계가 달라질 수 있어, 편집규칙을 단계별로 독립 구현해 KT 처리 결과와 대조하고 처리 순서 변경안을 제안</p>
+      <h3><span class="no">4-2</span><span class="ko">KT 시청기록 편집규칙 검토</span><span class="en">KT Viewing-Record Editing Rule Review</span></h3>
+      <p class="meta"><span class="ko">산학협력 · 정부 주관 연구실 과제 · 2024.06~2024.08 · 4인 팀 · IPTV 시청 로그 (대외비)</span><span class="en">Industry–academia · Government-led lab project · 2024.06–2024.08 · Team of 4 · IPTV viewing logs (confidential)</span></p>
+      <p class="links"><span class="chip">R</span><span class="chip">dplyr</span><span class="chip">ggplot2</span> <span class="note ko">시청 로그와 편집규칙은 대외비라 방법과 결과 요약만 공개</span><span class="note en">The viewing logs and editing rules are confidential, so only the method and a summary of results are shown</span> <a href="https://lavish-dog-7b5.notion.site/KT-65ee31433afa83628fb6017f65612502" target="_blank" rel="noopener">Notion ↗</a></p>
+      <p class="tldr ko">규칙을 적용하는 순서에 따라 집계가 달라질 수 있어, 편집규칙을 단계별로 독립 구현해 KT 처리 결과와 대조하고 처리 순서 변경안을 제안</p><p class="tldr en">Aggregates can change with the order in which rules are applied, so we implemented the editing rules independently, step by step, compared them with KT's processed output, and proposed a revised processing order</p>
 
       <div class="stats three">
-        <div class="stat"><b>3</b><span class="ko">분류한 불일치 유형</span></div>
-        <div class="stat"><b>2</b><span class="ko">처리 순서 변경안에 반영한 유형 (적용 순서 · 비정상 종료 보정)</span></div>
-        <div class="stat"><b>1</b><span class="ko">처리 기준 수립을 권고한 유형 (일반 채널 간 동시 시청)</span></div>
+        <div class="stat"><b>3</b><span class="ko">분류한 불일치 유형</span><span class="en">Mismatch types classified</span></div>
+        <div class="stat"><b>2</b><span class="ko">처리 순서 변경안에 반영한 유형 (적용 순서 · 비정상 종료 보정)</span><span class="en">Types reflected in the revised processing order (application order · abnormal-termination correction)</span></div>
+        <div class="stat"><b>1</b><span class="ko">처리 기준 수립을 권고한 유형 (일반 채널 간 동시 시청)</span><span class="en">Type for which we recommended a processing criterion (simultaneous viewing across regular channels)</span></div>
       </div>
 
       <dl class="steps">
-        <dt><span class="ko">문제</span></dt>
+        <dt><span class="ko">문제</span><span class="en">Problem</span></dt>
         <dd>
-          <p class="ko">IPTV 시청기록은 여러 편집 단계를 거쳐 집계되므로 규칙의 적용 순서에 따라 결과가 달라질 수 있음. 최종 결과만으로는 어느 단계에서 차이가 생기는지 알 수 없어, 처리 단계별로 대조해야 했음</p>
+          <p class="ko">IPTV 시청기록은 여러 편집 단계를 거쳐 집계되므로 규칙의 적용 순서에 따라 결과가 달라질 수 있음. 최종 결과만으로는 어느 단계에서 차이가 생기는지 알 수 없어, 처리 단계별로 대조해야 했음</p><p class="en">IPTV viewing records go through several editing steps before aggregation, so results can differ with the order in which the rules are applied. The final output alone cannot show at which step a difference arises, so each processing step had to be compared</p>
         </dd>
-        <dt><span class="ko">방법</span></dt>
+        <dt><span class="ko">방법</span><span class="en">Method</span></dt>
         <dd>
           <ul class="ko">
             <li><b>로그 정형화</b>: 시청 로그를 정리해 분석용 테이블 생성</li>
             <li><b>독립 구현</b>: 담당 단계의 편집규칙을 R로 독립 구현하고, 누락 사례 보정 로직 작성</li>
-            <li><b>시청 시간 비교</b>: 원시 로그, KT 처리 결과, 순서 변경안 적용 결과를 날짜별·가입자별 시청 시간으로 비교</li>
-          </ul>
+            <li><b>시청 시간 비교</b>: 원본 로그, KT 처리 결과, 순서 변경안 적용 결과를 날짜별·가입자별 시청 시간으로 비교</li>
+          </ul><ul class="en"><li><b>Log structuring</b>: Cleaned the viewing logs into analysis tables</li> <li><b>Independent implementation</b>: Implemented the editing rules for my assigned steps independently in R and wrote logic to correct missed cases</li> <li><b>Viewing duration comparison</b>: Compared raw logs, KT's processed output, and output under the revised order by daily and per-subscriber viewing duration</li></ul>
         </dd>
-        <dt><span class="ko">수행 역할</span></dt>
+        <dt><span class="ko">수행 역할</span><span class="en">My role</span></dt>
         <dd>
           <ul class="ko">
             <li><b>담당</b>: 맡은 단계의 편집규칙 독립 구현과 누락 사례 보정 로직 작성, 시청 시간 비교, 처리 순서 변경안 제안과 코드 검증</li>
             <li><b>공동 작업</b>: 로그 정형화, 불일치 3개 유형 분류</li>
-          </ul>
+          </ul><ul class="en"><li><b>My part</b>: Independent implementation of the editing rules for my steps and correction logic for missed cases, viewing duration comparison, proposing the revised processing order and validating it in code</li> <li><b>Shared work</b>: Log structuring, classifying the 3 mismatch types</li></ul>
         </dd>
-        <dt><span class="ko">결과</span></dt>
+        <dt><span class="ko">결과</span><span class="en">Results</span></dt>
         <dd>
           <div class="scroll">
           <table class="tbl">
-            <thead><tr><th><span class="ko">불일치 유형</span></th><th><span class="ko">검토 결과</span></th></tr></thead>
+            <thead><tr><th><span class="ko">불일치 유형</span><span class="en">Mismatch type</span></th><th><span class="ko">검토 결과</span><span class="en">Review result</span></th></tr></thead>
             <tbody>
-              <tr><td><span class="ko">규칙 적용 순서 문제</span></td><td><span class="ko">일부 연속 시청 패턴에서 처리 결과 차이를 확인하고 순서 변경안에 반영</span></td></tr>
-              <tr><td><span class="ko">비정상 종료 보정 누락</span></td><td><span class="ko">보정이 적용되지 않는 사례를 검토하고 같은 순서 변경안에 반영</span></td></tr>
-              <tr><td><span class="ko">일반 채널 간 동시 시청 기준 미확정</span></td><td><span class="ko">제공된 규칙에 명확한 조치가 없어 처리 기준 수립 권고</span></td></tr>
+              <tr><td><span class="ko">규칙 적용 순서 문제</span><span class="en">Rule application order</span></td><td><span class="ko">일부 연속 시청 패턴에서 처리 결과 차이를 확인하고 순서 변경안에 반영</span><span class="en">Found differences in processed output for some continuous-viewing patterns and reflected them in the revised order</span></td></tr>
+              <tr><td><span class="ko">비정상 종료 보정 누락</span><span class="en">Missed abnormal-termination correction</span></td><td><span class="ko">보정이 적용되지 않는 사례를 검토하고 같은 순서 변경안에 반영</span><span class="en">Reviewed cases where the correction was not applied and reflected them in the same revised order</span></td></tr>
+              <tr><td><span class="ko">일반 채널 간 동시 시청 기준 미확정</span><span class="en">No criterion for simultaneous viewing across regular channels</span></td><td><span class="ko">제공된 규칙에 명확한 조치가 없어 처리 기준 수립 권고</span><span class="en">The provided rules had no clear action, so we recommended setting a processing criterion</span></td></tr>
             </tbody>
           </table>
           </div>
         </dd>
-        <dt><span class="ko">제안</span></dt>
+        <dt><span class="ko">제안</span><span class="en">Proposal</span></dt>
         <dd>
-          <p class="ko">연속 시청 제한과 비정상 종료 보정을 함께 반영한 처리 순서 변경안을 제안하고 코드로 검증해 보고서에 반영</p>
+          <p class="ko">연속 시청 제한과 비정상 종료 보정을 함께 반영한 처리 순서 변경안을 제안하고 코드로 검증해 보고서에 반영</p><p class="en">Proposed a processing order that applies both the continuous-viewing limit and abnormal-termination correction, validated it in code, and included it in the report</p>
         </dd>
-        <dt><span class="ko">한계</span></dt>
+        <dt><span class="ko">한계</span><span class="en">Limitations</span></dt>
         <dd>
           <ul class="ko">
             <li>일반 채널끼리 겹치는 시청기록의 처리 기준은 제공된 규칙만으로 확정할 수 없음</li>
             <li>제공받은 기간의 로그와 규칙을 검토했으며, 다른 기간·자료에서도 같은 차이가 생기는지는 확인하지 않음</li>
-          </ul>
+          </ul><ul class="en"><li>The processing criterion for overlapping viewing records across regular channels cannot be settled from the provided rules alone</li> <li>We reviewed the logs and rules for the provided period only and did not check whether the same differences occur in other periods or data</li></ul>
         </dd>
       </dl>
 
@@ -1279,32 +1282,32 @@ footer a{color:var(--t2)}
 
   <!-- =================== 05 운영 파이프라인·챗봇 =================== -->
   <section class="panel" id="build" role="tabpanel" aria-labelledby="t-build" hidden>
-    <h2><span class="en-eyebrow">05</span><span class="ko">운영 파이프라인·챗봇</span></h2>
-    <div class="lead chapter-intro"><p class="ci-label"><span class="ko">챕터 요약</span></p><p class="ci-head"><span class="ko">새 데이터와 질문이 들어왔을 때 예측과 답변까지 이어지는 흐름을 구현했습니다.</span></p><p class="ci-body"><span class="ko">MLOps 대시보드에서는 새 거래와 마케팅비가 들어올 때 지표 계산, 예측, 재학습이 이어지는 구조를 만들었습니다. 실제 DB 대신 시뮬레이터로 유입을 재현해, 분포가 달라지면 모델이 자동으로 다시 학습되는 것을 확인했습니다. RAG 챗봇에서는 비슷한 문장이 여러 기기 설명서에 반복되는 문제를 풀기 위해, 질문을 사용자 기기의 설명서 근거에 연결했습니다.</span></p><nav class="ci-jump" aria-label="Projects in this chapter"><a href="#p5-1"><b>5-1</b><span class="ko">MLOps 기반 이커머스 고객·마케팅 모니터링 대시보드</span><i aria-hidden="true">↓</i></a><a href="#p5-2"><b>5-2</b><span class="ko">갤럭시 기기별 사용설명서 RAG 챗봇</span><i aria-hidden="true">↓</i></a></nav></div>
+    <h2><span class="en-eyebrow">05</span><span class="ko">파이프라인·RAG</span><span class="en">Pipelines &amp; RAG</span></h2>
+    <div class="lead chapter-intro"><p class="ci-label"><span class="ko">챕터 요약</span><span class="en">Chapter summary</span></p><p class="ci-head"><span class="ko">새 데이터와 질문이 들어왔을 때 예측과 답변까지 이어지는 흐름을 구현했습니다.</span><span class="en">I built workflows that carry new data and questions through to predictions and answers.</span></p><p class="ci-body"><span class="ko">MLOps 대시보드에서는 새 거래와 마케팅비가 들어올 때 지표 계산, 예측, 재학습이 이어지는 구조를 만들었습니다. 실제 DB 대신 시뮬레이터로 유입을 재현해, 분포가 달라지면 모델이 자동으로 다시 학습되는 것을 확인했습니다. RAG 챗봇에서는 비슷한 문장이 여러 기기 설명서에 반복되는 문제를 풀기 위해, 질문을 사용자 기기의 설명서 근거에 연결했습니다.</span><span class="en">In the MLOps dashboard, we built a setup where metric calculation, prediction, and retraining follow when new transactions and marketing spend come in. A simulator reproduced the inflow in place of a real database, and we confirmed that the model retrains automatically when the distribution shifts. In the RAG chatbot, I tied each question to evidence in the user's own device manual, because similar sentences repeat across the manuals of many devices.</span></p><nav class="ci-jump" aria-label="Projects in this chapter"><a href="#p5-1"><b>5-1</b><span class="ko">MLOps 기반 이커머스 고객·마케팅 모니터링 대시보드</span><span class="en">MLOps-Based E-commerce Customer &amp; Marketing Monitoring Dashboard</span><i aria-hidden="true">↓</i></a><a href="#p5-2"><b>5-2</b><span class="ko">갤럭시 기기별 사용설명서 RAG 챗봇</span><span class="en">Galaxy Device-Specific User Manual RAG Chatbot</span><i aria-hidden="true">↓</i></a></nav></div>
 
     <article class="proj" id="p5-1">
-      <h3><span class="no">5-1</span><span class="ko">MLOps 기반 이커머스 고객·마케팅 모니터링 대시보드</span></h3>
-      <p class="meta"><span class="ko">대학원 수업 6인 팀 · 2024.04~2024.06 · DACON 공개 이커머스 데이터</span></p>
+      <h3><span class="no">5-1</span><span class="ko">MLOps 기반 이커머스 고객·마케팅 모니터링 대시보드</span><span class="en">MLOps-Based E-commerce Customer &amp; Marketing Monitoring Dashboard</span></h3>
+      <p class="meta"><span class="ko">대학원 수업 6인 팀 · 2024.04~2024.06 · DACON 공개 이커머스 데이터</span><span class="en">Graduate course, team of 6 · 2024.04–2024.06 · DACON public e-commerce data</span></p>
       <p class="links"><span class="chip">Python</span><span class="chip">Dash</span><span class="chip">Plotly</span><span class="chip">SQLite</span><span class="chip">LightGBM</span> <a class="gh" href="https://github.com/hyun8838/ecommerce-mlops-dashboard" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><code>hyun8838/ecommerce-mlops-dashboard</code><span class="gh-arrow" aria-hidden="true">↗</span></a></p>
-      <p class="tldr ko">이커머스 관리자의 실시간 고객·마케팅 모니터링을 위해, 데이터 유입부터 예측·재학습까지 자동으로 잇는 MLOps Level 1 대시보드 구현</p>
+      <p class="tldr ko">실시간으로 들어오는 거래를 시뮬레이터로 재현하고, 고객·마케팅 지표와 예측이 이에 맞춰 자동으로 갱신·재학습되는 MLOps Level 1 대시보드 구현</p><p class="tldr en">Built an MLOps Level 1 dashboard where a simulator streams transactions in real time and metrics, forecasts, and retraining update automatically</p>
 
       <div class="stats three">
-        <div class="stat"><b>550.5 vs 853.4</b><span class="ko">검증 58일 1일 앞 예측 MAE (LightGBM vs 전일 값, 시연 화면 기록값)</span></div>
-        <div class="stat"><b>58.2%</b><span class="ko">2일 이하만 관측된 고객. 짧은 관측 기간의 CLV 극단값을 보정한 이유</span></div>
-        <div class="stat"><b>초당 15건</b><span class="ko">남겨 둔 20% 거래로 재현한 실시간 유입</span></div>
+        <div class="stat"><b>550.5 vs 853.4</b><span class="ko">검증 58일 1일 앞 예측 MAE (LightGBM vs 전일 값, 시연 화면 기록값)</span><span class="en">One-day-ahead forecast MAE over 58 validation days (LightGBM vs previous-day value; recorded on the demo screen)</span></div>
+        <div class="stat"><b>58.2%</b><span class="ko">2일 이하만 관측된 고객. 짧은 관측 기간의 CLV 극단값을 보정한 이유</span><span class="en">Customers observed for 2 days or less, the reason CLV outliers from short observation were corrected</span></div>
+        <div class="stat"><b class="ko">초당 15건</b><b class="en">15/sec</b><span class="ko">남겨 둔 20% 거래로 재현한 실시간 유입</span><span class="en">Real-time inflow replayed from the held-out 20% of transactions</span></div>
       </div>
       <dl class="steps">
-        <dt><span class="ko">문제</span></dt>
+        <dt><span class="ko">문제</span><span class="en">Problem</span></dt>
         <dd>
-          <p class="ko">거래가 쌓이면 고객군, 이탈 위험, CLV와 예측 결과도 바뀌지만 정적 보고서와 한 번 만든 모델에는 반영되지 않음. 사람이 매번 반영하면 작업이 반복되고, 조회할 때마다 재학습하면 화면이 느려짐</p>
+          <p class="ko">거래가 쌓이면 고객군, 이탈 위험, CLV와 예측 결과도 바뀌지만 정적 보고서와 한 번 만든 모델에는 반영되지 않음. 사람이 매번 반영하면 작업이 반복되고, 조회할 때마다 재학습하면 화면이 느려짐</p><p class="en">As transactions pile up, customer segments, churn risk, CLV, and predictions change, but static reports and a one-off model do not pick that up. Updating by hand means repeated work, and retraining on every view slows the screen</p>
 
         </dd>
-        <dt><span class="ko">목표</span></dt>
+        <dt><span class="ko">목표</span><span class="en">Goal</span></dt>
         <dd>
-          <p class="ko">새 데이터가 들어오면 계산, 예측, 재학습이 이어지는 MLOps Level 1 구조 구현</p>
+          <p class="ko">새 데이터가 들어오면 계산, 예측, 재학습이 이어지는 MLOps Level 1 구조 구현</p><p class="en">Build an MLOps Level 1 setup in which calculation, prediction, and retraining follow when new data arrives</p>
 
         </dd>
-        <dt><span class="ko">방법</span></dt>
+        <dt><span class="ko">방법</span><span class="en">Method</span></dt>
         <dd>
           <ul class="ko">
             <li><b>유입 재현</b>: 실제 DB에 연결할 수 없어, 학습에 쓰지 않은 20% 거래(초당 15건)와 일별 마케팅비(2초에 하루치)를 SQLite에 넣는 시뮬레이터 구현</li>
@@ -1312,191 +1315,191 @@ footer a{color:var(--t2)}
             <li><b>재학습 조건</b>: 유입된 마케팅비 분포가 기준 분포와 달라져 <span class="nw">Jensen-Shannon</span> 거리가 0.1을 넘으면 LightGBM을 백그라운드에서 재학습해 다음 버전으로 교체</li>
             <li><b>마케팅비 예측</b>: 일별로 변하는 온라인 비용만 LightGBM(1·2·3·7·14일 전 값, 7·14일 평균과 변동폭, 요일)으로 예측하고, 주 단위로 고정된 오프라인 비용은 최근 값을 사용</li>
             <li><b>CLV 보정</b>: 최종 고객 1,468명 중 854명이 2일 이하만 관측돼, 구매율을 연 단위로 늘리면 CLV가 지나치게 커지므로, 짧은 관측 기간의 극단값을 보정</li>
-          </ul>
+          </ul><ul class="en"><li><b>Inflow simulation</b>: With no access to a real database, built a simulator that writes the 20% of transactions not used for training (15 per second) and daily marketing spend (one day every 2 seconds) into SQLite</li> <li><b>Response speed</b>: A 100-second timer recalculates only open pages. The model is trained once at app start, and updates only run predictions</li> <li><b>Retraining condition</b>: When the incoming marketing spend distribution drifts from the reference and the <span class="nw">Jensen-Shannon</span> distance exceeds 0.1, LightGBM retrains in the background and replaces the current version</li> <li><b>Marketing spend forecast</b>: Forecast only the online cost, which changes daily, with LightGBM (values from 1, 2, 3, 7, and 14 days earlier, 7- and 14-day means and ranges, day of week); used the latest value for the offline cost, which is fixed weekly</li> <li><b>CLV correction</b>: 854 of the final 1,468 customers were observed for 2 days or less, and annualizing their purchase rate inflates CLV, so outliers from short observation periods were corrected</li></ul>
 
-          <p class="abbr ko"><b>* JS 거리</b>: Jensen-Shannon distance, 두 분포가 얼마나 다른지를 0~1로 나타내는 값</p>
+          <p class="abbr ko"><b>* JS 거리</b>: Jensen-Shannon distance, 두 분포가 얼마나 다른지를 0~1로 나타내는 값</p><p class="abbr en"><b>* JS distance</b>: Jensen-Shannon distance, a 0–1 measure of how different two distributions are</p>
 
         </dd>
-        <dt><span class="ko">수행 역할</span></dt>
+        <dt><span class="ko">수행 역할</span><span class="en">My role</span></dt>
         <dd>
           <ul class="ko">
             <li><b>담당</b>: 유입 시뮬레이터, 마케팅비 예측, CLV 계산과 보정, 재학습 구조</li>
             <li><b>공동 작업</b>: 데이터 선정과 테이블 통합</li>
-          </ul>
+          </ul><ul class="en"><li><b>My part</b>: Inflow simulator, marketing spend forecast, CLV calculation and correction, retraining setup</li> <li><b>Shared work</b>: Data selection and table merging</li></ul>
         </dd>
-        <dt><span class="ko">결과</span></dt>
+        <dt><span class="ko">결과</span><span class="en">Results</span></dt>
         <dd>
-          <p class="ko">팀은 거래 순차 유입, 마케팅 데이터 검증(필수 열, 결측, 날짜, 비용 값을 확인하고 위반 시 계산을 멈추고 위반 항목 표시), 모델 버전 저장, 재학습 트리거, 학습 이력 기록까지 구현. 마케팅비 분포를 인위적으로 키우면 재학습과 버전 교체가 자동으로 일어남을 확인</p>
+          <p class="ko">팀은 거래 순차 유입, 마케팅 데이터 검증(필수 열, 결측, 날짜, 비용 값을 확인하고 위반 시 계산을 멈추고 위반 항목 표시), 모델 버전 저장, 재학습 트리거, 학습 이력 기록까지 구현. 마케팅비 분포를 인위적으로 키우면 재학습과 버전 교체가 자동으로 일어남을 확인</p><p class="en">The team built sequential transaction inflow, marketing data validation (checking required columns, missing values, dates, and cost values, and stopping the calculation and showing the violations when a check fails), model version storage, retraining triggers, and training history logs. Artificially inflating the marketing spend distribution triggered retraining and version replacement automatically</p>
 
           <div class="figs">
             <figure>
               <a class="zoom" href="assets/fig/ml-marketing.png"><img src="assets/fig/ml-marketing.png" alt="" loading="lazy" width="1600" height="850"></a>
-              <figcaption><span class="ko"><b>그림 5-1-1. 마케팅 화면: 검증 MAE와 비용 추이·14일 예측</b>위쪽 카드에서 LightGBM과 전일 값 예측의 오차를 비교하고, 아래 그래프 오른쪽 끝 점선이 향후 14일 예측</span></figcaption>
+              <figcaption><span class="ko"><b>그림 5-1-1. 마케팅 화면: 검증 MAE와 비용 추이·14일 예측</b>위쪽 카드에서 LightGBM과 전일 값 예측의 오차를 비교하고, 아래 그래프 오른쪽 끝 점선이 향후 14일 예측</span><span class="en"><b>Figure 5-1-1. Marketing view: validation MAE, cost trend, and 14-day forecast</b>The top cards compare LightGBM error with the previous-day baseline; the dashed line at the right end of the chart below is the next 14-day forecast</span></figcaption>
             </figure>
             <figure>
               <a class="zoom" href="assets/fig/ml-home.png"><img src="assets/fig/ml-home.png" alt="" loading="lazy" width="1600" height="715"></a>
-              <figcaption><span class="ko"><b>그림 5-1-2. 홈 화면 (팀 결과물)</b>RFM 기반 5개 고객 세그먼트의 고객 수와 매출 (시작 시점 1,288명)</span></figcaption>
+              <figcaption><span class="ko"><b>그림 5-1-2. 홈 화면 (팀 결과물)</b>RFM 기반 5개 고객 세그먼트의 고객 수와 매출 (시작 시점 1,288명)</span><span class="en"><b>Figure 5-1-2. Home view (team output)</b>Customer counts and revenue for 5 RFM-based customer segments (1,288 customers at start)</span></figcaption>
             </figure>
           </div>
-          <p class="note ko">검증 MAE는 저장된 시연 화면의 기록값이며, 현재 환경에서 다시 측정한 값은 아님. 재학습 확인도 인위적으로 키운 입력으로 진행</p>
+          <p class="note ko">검증 MAE는 저장된 시연 화면의 기록값이며, 현재 환경에서 다시 측정한 값은 아님. 재학습 확인도 인위적으로 키운 입력으로 진행</p><p class="note en">Validation MAE is the value recorded on a saved demo screen, not remeasured in the current environment. Retraining was also checked with artificially inflated input</p>
 
         </dd>
-        <dt><span class="ko">한계</span></dt>
+        <dt><span class="ko">한계</span><span class="en">Limitations</span></dt>
         <dd>
           <ul class="ko">
             <li>실제 DB 대신 시뮬레이터로 유입을 재현</li>
             <li>실제 데이터의 JS 거리는 1년 끝까지 0.085로 기준(0.1)에 못 미쳤고 운영 구간이 73일이어서, 재학습 모델이 더 나은지는 확인하지 못함</li>
             <li>다음 단계로 기존 모델보다 나을 때만 교체하는 성능 확인 단계, 실제 유입원 연계, CI/CD 기반 Level 2 확장을 제안</li>
-          </ul>
+          </ul><ul class="en"><li>A simulator reproduced the inflow in place of a real database</li> <li>On real data, the JS distance reached only 0.085 by the end of the year, below the 0.1 threshold, and the operating window was 73 days, so it was not confirmed whether the retrained model performs better</li> <li>Proposed next steps: a performance check that replaces the model only when it beats the current one, connection to real data sources, and a CI/CD-based Level 2</li></ul>
 
         </dd>
       </dl>
     </article>
 
     <article class="proj" id="p5-2">
-      <h3><span class="no">5-2</span><span class="ko">갤럭시 기기별 사용설명서 RAG 챗봇</span></h3>
-      <p class="meta"><span class="ko">개인 프로젝트 · 2026.09~2026.10</span></p>
+      <h3><span class="no">5-2</span><span class="ko">갤럭시 기기별 사용설명서 RAG 챗봇</span><span class="en">Galaxy Device-Specific User Manual RAG Chatbot</span></h3>
+      <p class="meta"><span class="ko">개인 프로젝트 · 2026.09~2026.10</span><span class="en">Personal project · 2026.09–2026.10</span></p>
       <p class="links"><span class="chip">Python</span><span class="chip">LangChain</span><span class="chip">Chroma</span><span class="chip">RAGAS</span><span class="chip">Streamlit</span><span class="chip">MCP</span> <a class="gh" href="https://github.com/hyun8838/samsung-mobile-rag" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><code>hyun8838/samsung-mobile-rag</code><span class="gh-arrow" aria-hidden="true">↗</span></a></p>
-      <p class="tldr ko">여러 기기가 설명서를 함께 써 다른 기기의 답이 섞일 수 있어, 질문을 사용자 기기의 설명서 근거에 연결하는 상담 챗봇을 구현</p>
+      <p class="tldr ko">여러 기기가 설명서를 함께 써 다른 기기의 답이 섞일 수 있어, 질문을 사용자 기기의 설명서 근거에 연결하는 상담 챗봇을 구현</p><p class="tldr en">Several devices share manuals, so answers about other devices can creep in. I built a support chatbot that ties each question to evidence in the user's own device manual</p>
 
       <div class="stats three">
-        <div class="stat"><b>84.0%&nbsp;→&nbsp;0%</b><span class="ko">top5 중 다른 모델 설명서 비율 (품목 필터만&nbsp;→&nbsp;기기 필터)</span></div>
-        <div class="stat"><b>0.637&nbsp;→&nbsp;0.909</b><span class="ko">검색 R@5, BM25&nbsp;→&nbsp;최종 구성 (판정한 후보 안의 정답 기준)</span></div>
-        <div class="stat"><b>0.861</b><span class="ko">답변의 필수 사실 포함률 (154문항, LLM 판정)</span></div>
+        <div class="stat"><b>84.0%&nbsp;→&nbsp;0%</b><span class="ko">top5 중 다른 모델 설명서 비율 (품목 필터만&nbsp;→&nbsp;기기 필터)</span><span class="en">Other models' manuals in the top 5 (category filter only&nbsp;→&nbsp;device filter)</span></div>
+        <div class="stat"><b>0.637&nbsp;→&nbsp;0.909</b><span class="ko">검색 R@5, BM25&nbsp;→&nbsp;최종 구성 (판정한 후보 안의 정답 기준)</span><span class="en">Retrieval R@5, BM25&nbsp;→&nbsp;final setup (based on gold chunks among judged candidates)</span></div>
+        <div class="stat"><b>0.861</b><span class="ko">답변의 필수 사실 포함률 (154문항, LLM 판정)</span><span class="en">Required facts included in answers (154 questions, LLM-judged)</span></div>
       </div>
       <dl class="steps">
-        <dt><span class="ko">문제</span></dt>
-        <dd><p class="ko">여러 기기가 함께 쓰는 설명서가 있고 기기마다 비슷한 문장이 반복돼, 검색 결과가 그럴듯해도 다른 기기의 내용일 수 있음</p></dd>
-        <dt><span class="ko">방법</span></dt>
+        <dt><span class="ko">문제</span><span class="en">Problem</span></dt>
+        <dd><p class="ko">여러 기기가 함께 쓰는 설명서가 있고 기기마다 비슷한 문장이 반복돼, 검색 결과가 그럴듯해도 다른 기기의 내용일 수 있음</p><p class="en">Some manuals are shared by several devices and similar sentences repeat across devices, so a search result can look right and still describe another device</p></dd>
+        <dt><span class="ko">방법</span><span class="en">Method</span></dt>
         <dd>
           <ul class="ko">
             <li><b>데이터</b>: 삼성 공식 사용설명서 56개와 자가수리 가이드 64개를 쪽·절 단위로 나누고, 모델코드 201개를 같은 설명서 기준 103개 묶음으로 정리</li>
             <li><b>평가 세트</b>: 설명서로 답할 수 있는 질문, 답이 없는 질문, 무관한 질문 등 289개를 구성하고, 정답 청크는 LLM 2개가 따로 판정한 뒤(κ 0.94) 갈린 27쌍만 사람이 판정</li>
             <li><b>검색 비교</b>: BM25 1개와 임베딩 3종 × 4방식(dense·hybrid·기성 리랭커·FT 리랭커) 12개, 모두 13개 구성을 질문 150개의 RAGAS 기준 R@5로 비교. FT 리랭커 수치는 해당 질문을 학습에서 뺀 OOF 모델로 측정</li>
             <li><b>구현</b>: LangChain·Chroma로 기기 필터를 검색 단계 안에 넣고 FT 리랭커로 상위 5개 근거를 골라 답을 생성. Streamlit 화면과, 같은 검색을 다른 AI 앱에서 쓰는 MCP 서버로 구현</li>
-          </ul>
+          </ul><ul class="en"><li><b>Data</b>: Split 56 official Samsung user manuals and 64 self-repair guides by page and section, and grouped 201 model codes into 103 sets by shared manual</li> <li><b>Evaluation set</b>: Built 289 questions, including ones the manual can answer, ones with no answer, and unrelated ones. Two LLMs judged the gold chunks separately (κ 0.94), and a person judged only the 27 pairs where they disagreed</li> <li><b>Retrieval comparison</b>: Compared 13 setups (1 BM25, plus 12 from 3 embeddings × 4 methods: dense, hybrid, off-the-shelf reranker, FT reranker) by RAGAS-based R@5 on 150 questions. FT reranker scores were measured with OOF models trained without the question</li> <li><b>Implementation</b>: Used LangChain and Chroma to put the device filter inside the retrieval step, picked the top 5 pieces of evidence with the FT reranker, and generated answers from them. Built a Streamlit interface and an MCP server that lets other AI apps use the same retrieval</li></ul>
 
         </dd>
-        <dt><span class="ko">결과</span></dt>
+        <dt><span class="ko">결과</span><span class="en">Results</span></dt>
         <dd>
           <div class="scroll">
           <table class="tbl">
-            <thead><tr><th><span class="ko">검색 구성 (13개 중 일부)</span></th><th class="num">R@1</th><th class="num">R@3</th><th class="num">R@5</th><th class="num">MRR@10</th></tr></thead>
+            <thead><tr><th><span class="ko">검색 구성 (13개 중 일부)</span><span class="en">Retrieval setup (some of 13)</span></th><th class="num">R@1</th><th class="num">R@3</th><th class="num">R@5</th><th class="num">MRR@10</th></tr></thead>
             <tbody>
               <tr><td>BM25</td><td class="num">0.324</td><td class="num">0.552</td><td class="num">0.637</td><td class="num">0.563</td></tr>
               <tr><td>arctic-ko dense</td><td class="num">0.442</td><td class="num">0.751</td><td class="num">0.863</td><td class="num">0.751</td></tr>
-              <tr><td><span class="ko">arctic-ko + 기성 리랭커</span></td><td class="num">0.512</td><td class="num">0.777</td><td class="num">0.874</td><td class="num">0.801</td></tr>
-              <tr><td><span class="ko">KURE-v1 + FT 리랭커</span></td><td class="num">0.565</td><td class="num">0.813</td><td class="num">0.879</td><td class="num">0.866</td></tr>
-              <tr><td><b><span class="ko">arctic-ko + FT 리랭커 (최종)</span></b></td><td class="num"><b>0.612</b></td><td class="num"><b>0.830</b></td><td class="num"><b>0.909</b></td><td class="num"><b>0.892</b></td></tr>
+              <tr><td><span class="ko">arctic-ko + 기성 리랭커</span><span class="en">arctic-ko + off-the-shelf reranker</span></td><td class="num">0.512</td><td class="num">0.777</td><td class="num">0.874</td><td class="num">0.801</td></tr>
+              <tr><td><span class="ko">KURE-v1 + FT 리랭커</span><span class="en">KURE-v1 + FT reranker</span></td><td class="num">0.565</td><td class="num">0.813</td><td class="num">0.879</td><td class="num">0.866</td></tr>
+              <tr><td><b><span class="ko">arctic-ko + FT 리랭커 (최종)</span><span class="en">arctic-ko + FT reranker (final)</span></b></td><td class="num"><b>0.612</b></td><td class="num"><b>0.830</b></td><td class="num"><b>0.909</b></td><td class="num"><b>0.892</b></td></tr>
             </tbody>
           </table>
           </div>
-          <p class="note ko">최종 구성이 네 지표에서 1위. 2위와의 R@5 차이는 +0.030 [−0.011, +0.071]로 통계적으로 유의한 차이는 아님</p>
+          <p class="note ko">최종 구성이 네 지표에서 1위. 2위와의 R@5 차이는 +0.030 [−0.011, +0.071]로 통계적으로 유의한 차이는 아님</p><p class="note en">The final setup ranked first on all four metrics. Its R@5 lead over second place is +0.030 [−0.011, +0.071], not statistically significant</p>
           <ul class="ko">
             <li>기기 필터를 검색 단계 안에 넣으면 다른 모델 설명서가 top5에서 사라짐. 후보를 먼저 뽑고 나중에 거르는 기본 설정은 R@5가 0.514에 그침</li>
             <li>설명서에 없는 내용<span class="nw">(예: 수리비)은</span> 그렇다고 밝히고, 삼성 공식 웹사이트 검색 결과를 출처와 함께 따로 보여 주도록 구현</li>
             <li>답변 평가(154문항): 필수 사실 포함률 0.861 [0.816, 0.904], 설명서로 답할 질문을 웹으로 잘못 넘긴 경우 14건. 사람이 확인한 답 40개 중 설명서에 없는 주장이 든 답은 0개</li>
-          </ul>
+          </ul><ul class="en"><li>Putting the device filter inside the retrieval step removed other models' manuals from the top 5. The default setup, which retrieves candidates first and filters afterward, reached only 0.514 R@5</li> <li>For content not in the manual <span class="nw">(e.g., repair costs),</span> the chatbot says so and shows results from Samsung's official website separately, with sources</li> <li>Answer evaluation (154 questions): required-fact inclusion 0.861 [0.816, 0.904]; 14 questions the manual could answer were wrongly sent to web search. Of 40 answers checked by a person, 0 contained claims not in the manual</li></ul>
           <div class="figs">
             <figure>
               <a class="zoom" href="assets/fig/rag-answer.png"><img src="assets/fig/rag-answer.png" alt="" loading="lazy" width="1600" height="1125"></a>
-              <figcaption><span class="ko"><b>그림 5-2-1. 설명서 답변 화면</b>왼쪽에서 기기를 고르면 그 기기 설명서에서 근거를 찾고, 답에 근거 번호와 설명서 쪽 번호를 표시</span></figcaption>
+              <figcaption><span class="ko"><b>그림 5-2-1. 설명서 답변 화면</b>왼쪽에서 기기를 고르면 그 기기 설명서에서 근거를 찾고, 답에 근거 번호와 설명서 쪽 번호를 표시</span><span class="en"><b>Figure 5-2-1. Manual answer screen</b>Picking a device on the left searches that device's manual for evidence; answers show evidence numbers and manual page numbers</span></figcaption>
             </figure>
             <figure>
               <a class="zoom" href="assets/fig/rag-web.png"><img src="assets/fig/rag-web.png" alt="" loading="lazy" width="1600" height="1125"></a>
-              <figcaption><span class="ko"><b>그림 5-2-2. 설명서 밖 질문 화면</b>수리비처럼 설명서에 없는 내용은 그렇다고 밝히고, 공식 웹사이트 검색 결과를 출처와 함께 따로 표시</span></figcaption>
+              <figcaption><span class="ko"><b>그림 5-2-2. 설명서 밖 질문 화면</b>수리비처럼 설명서에 없는 내용은 그렇다고 밝히고, 공식 웹사이트 검색 결과를 출처와 함께 따로 표시</span><span class="en"><b>Figure 5-2-2. Out-of-manual question screen</b>For content not in the manual, such as repair costs, the chatbot says so and shows official website results separately, with sources</span></figcaption>
             </figure>
           </div>
 
         </dd>
-        <dt><span class="ko">한계</span></dt>
+        <dt><span class="ko">한계</span><span class="en">Limitations</span></dt>
         <dd><ul class="ko">
-            <li>R@5 0.909는 판정한 후보 안의 정답을 기준으로 한 값이라 실제보다 높을 수 있고(대략 보정하면 0.641), 구성 간 순위 비교로 한정</li>
+            <li>R@5 0.909는 판정한 후보 안의 정답을 기준으로 한 값이라 실제보다 높을 수 있고(판정하지 않은 후보까지 반영해 보정하면 약 0.641), 구성 간 순위 비교에만 사용</li>
             <li>사람 판정자는 1명</li>
             <li>웹 검색으로 넘긴 뒤의 답변 품질은 평가하지 않음</li>
-          </ul></dd>
+          </ul><ul class="en"><li>R@5 0.909 is based on gold chunks among judged candidates, so it may be higher than the true value (about 0.641 after adjusting for unjudged candidates); it is used only to rank setups against each other</li> <li>One human judge</li> <li>Answer quality after handoff to web search was not evaluated</li></ul></dd>
       </dl>
-      <p class="abbr ko"><b>* R@5</b>: 질문별 정답 청크(설명서를 나눈 조각) 중 상위 5개 안에 든 비율의 평균 · <b>BM25</b>: 단어가 얼마나 겹치는지로 찾는 검색 · <b>dense</b>: 문장의 의미를 벡터로 바꿔 찾는 검색 · <b>리랭커</b>: 찾은 후보의 순서를 다시 매기는 모델(FT는 직접 추가 학습) · <b>OOF</b>: Out-of-Fold, 해당 질문을 학습에서 뺀 모델로 낸 예측</p>
+      <p class="abbr ko"><b>* R@5</b>: 질문별 정답 청크(설명서를 나눈 조각) 중 상위 5개 안에 든 비율의 평균 · <b>BM25</b>: 단어가 얼마나 겹치는지로 찾는 검색 · <b>dense</b>: 문장의 의미를 벡터로 바꿔 찾는 검색 · <b>리랭커</b>: 찾은 후보의 순서를 다시 매기는 모델(FT는 직접 추가 학습) · <b>OOF</b>: Out-of-Fold, 해당 질문을 학습에서 뺀 모델로 낸 예측</p><p class="abbr en"><b>* R@5</b>: average share of each question's gold chunks (pieces of a manual) that appear in the top 5 · <b>BM25</b>: retrieval by word overlap · <b>dense</b>: retrieval by turning sentence meaning into vectors · <b>Reranker</b>: a model that reorders retrieved candidates (FT: further fine-tuned myself) · <b>OOF</b>: Out-of-Fold, predictions from a model trained without the question</p>
 
     </article>
   </section>
 
   <!-- =================== 06 연구·방법론 =================== -->
   <section class="panel" id="papers" role="tabpanel" aria-labelledby="t-papers" hidden>
-    <h2><span class="en-eyebrow">06</span><span class="ko">연구·방법론</span></h2>
-    <div class="lead chapter-intro"><p class="ci-label"><span class="ko">챕터 요약</span></p><p class="ci-head"><span class="ko">대학원에서 배운 방법론을 텍스트 연구로 넓혀, 글 속에 담긴 관점의 차이를 읽고자 했습니다.</span></p><p class="ci-body"><span class="ko">졸업논문에서는 다층 토픽 모델링에 3단계 최대우도 추정을 적용해, 글쓴이의 성향이 문서의 테마에 미치는 영향을 분류 오류까지 보정해 추정했습니다. 한·일 ESG 연구에서는 두 나라 홈페이지의 분량 차이가 결론을 왜곡하지 않도록 문서별 언급 밀도로 비교했고, 두 검정이 모두 유의할 때만 차이로 인정했습니다.</span></p><nav class="ci-jump" aria-label="Projects in this chapter"><a href="#p6-1"><b>6-1</b><span class="ko">A Three-Step Maximum Likelihood Approach to the Multilevel Topic Model</span><i aria-hidden="true">↓</i></a><a href="#p6-2"><b>6-2</b><span class="ko">A Comparative Analysis of ESG Concepts in Home Economics Departments in Korea and Japan: Text Mining of Department Websites</span><i aria-hidden="true">↓</i></a></nav></div>
+    <h2><span class="en-eyebrow">06</span><span class="ko">연구·방법론</span><span class="en">Research</span></h2>
+    <div class="lead chapter-intro"><p class="ci-label"><span class="ko">챕터 요약</span><span class="en">Chapter summary</span></p><p class="ci-head"><span class="ko">대학원에서 배운 방법론을 텍스트 연구로 넓혀, 글 속에 담긴 관점의 차이를 읽고자 했습니다.</span><span class="en">I applied the methods I learned in graduate school to text research, reading how perspectives differ in what people write.</span></p><p class="ci-body"><span class="ko">졸업논문에서는 다층 토픽 모델링에 3단계 최대우도 추정을 적용해, 분류 오류를 보정하면서 글쓴이의 성향이 문서의 테마에 미치는 영향을 추정했습니다. 한·일 ESG 연구에서는 두 나라 홈페이지의 분량 차이가 결론을 왜곡하지 않도록 문서별 언급 밀도로 비교했고, 두 검정이 모두 유의할 때만 차이로 인정했습니다.</span><span class="en">In my thesis, I applied three-step maximum likelihood estimation to multilevel topic modeling to estimate how an author's leaning affects a document's themes while correcting for classification error. In the Korea–Japan ESG study, I compared mention density per document so that differences in website volume between the two countries would not distort the conclusions, and counted a difference only when both tests were significant.</span></p><nav class="ci-jump" aria-label="Projects in this chapter"><a href="#p6-1"><b>6-1</b><span class="ko">A Three-Step Maximum Likelihood Approach to the Multilevel Topic Model</span><span class="en">A Three-Step Maximum Likelihood Approach to the Multilevel Topic Model</span><i aria-hidden="true">↓</i></a><a href="#p6-2"><b>6-2</b><span class="ko">A Comparative Analysis of ESG Concepts in Home Economics Departments in Korea and Japan: Text Mining of Department Websites</span><span class="en">A Comparative Analysis of ESG Concepts in Home Economics Departments in Korea and Japan: Text Mining of Department Websites</span><i aria-hidden="true">↓</i></a></nav></div>
 
     <article class="proj" id="p6-1">
       <h3><span class="no">6-1</span>A Three-Step Maximum Likelihood Approach to the Multilevel Topic Model</h3>
-      <p class="h3-sub ko">세 단계 최대우도 접근법을 활용한 다층 토픽 모델링</p>
-      <p class="meta"><span class="ko">석사 졸업논문 · 고려대학교 대학원 통계학과 · 2025.08 · 2025 한국통계학회 하계학술논문발표회 학생세션 발표</span></p>
-      <p class="links"><span class="chip">R</span><span class="chip">C++</span> <a href="https://dcollection.korea.ac.kr/srch/srchDetail/000000304376" target="_blank" rel="noopener">논문 보기 (고려대 dCollection) ↗</a></p>
+      <p class="h3-sub ko">세 단계 최대우도 접근법을 활용한 다층 토픽 모델링</p><p class="h3-sub en">A Three-Step Maximum Likelihood Approach to the Multilevel Topic Model</p>
+      <p class="meta"><span class="ko">석사 졸업논문 · 고려대학교 대학원 통계학과 · 2025.08 · 2025 한국통계학회 하계학술논문발표회 학생세션 발표</span><span class="en">Master's thesis · Korea University Graduate School, Department of Statistics · 2025.08 · Presented at a student session, 2025 Korean Statistical Society Summer Conference</span></p>
+      <p class="links"><span class="chip">R</span><span class="chip">C++</span> <a href="https://dcollection.korea.ac.kr/srch/srchDetail/000000304376" target="_blank" rel="noopener"><span class="ko">논문 보기 (고려대 dCollection)</span><span class="en">Thesis (Korea University dCollection)</span> ↗</a></p>
       <dl class="steps">
-        <dt><span class="ko">문제</span></dt>
+        <dt><span class="ko">문제</span><span class="en">Problem</span></dt>
         <dd>
-          <p class="ko">글쓴이의 성향 같은 공변량이 문서의 테마에 미치는 영향을 볼 때, 한 번에 추정하는 방식은 공변량을 바꿀 때마다 잠재 구조까지 흔들려 해석이 어려움. 단계를 나누면 문서를 테마에 배정할 때 생기는 분류 오류를 보정해야 함</p>
+          <p class="ko">글쓴이의 성향 같은 공변량이 문서의 테마에 미치는 영향을 볼 때, 한 번에 추정하는 방식은 공변량을 바꿀 때마다 잠재 구조까지 흔들려 해석이 어려움. 단계를 나누면 문서를 테마에 배정할 때 생기는 분류 오류를 보정해야 함</p><p class="en">When estimating how a covariate such as an author's leaning affects document themes, one-step estimation shifts the latent structure every time the covariate changes, which makes interpretation hard. Splitting the estimation into steps means the classification error from assigning documents to themes has to be corrected</p>
         </dd>
-        <dt><span class="ko">방법</span></dt>
+        <dt><span class="ko">방법</span><span class="en">Method</span></dt>
         <dd>
           <ul class="ko">
             <li><b>1단계</b>: 공변량 없이 다층 토픽 모델링을 적용해 잠재 테마와 토픽의 구조를 추정</li>
             <li><b>2단계</b>: 사후확률로 문서를 테마에 배정하고, 이때 생기는 분류 오류 행렬을 계산</li>
             <li><b>3단계</b>: 분류 오류를 보정항으로 반영해 공변량이 테마에 미치는 영향을 추정</li>
             <li><b>구현</b>: 추정 방법을 R로 구현하고 파라미터 추정 단계는 C++로 작성</li>
-          </ul>
+          </ul><ul class="en"><li><b>Step 1</b>: Fit a multilevel topic model without covariates to estimate the structure of latent themes and topics</li> <li><b>Step 2</b>: Assign documents to themes by posterior probability and compute the resulting classification error matrix</li> <li><b>Step 3</b>: Estimate the covariate effect on themes with the classification error as a correction term</li> <li><b>Implementation</b>: Implemented the estimation method in R, with the parameter estimation step written in C++</li></ul>
         </dd>
-        <dt><span class="ko">적용</span></dt>
+        <dt><span class="ko">적용</span><span class="en">Application</span></dt>
         <dd>
-          <p class="ko">CMU 2008 정치 블로그 코퍼스에서 블로그의 정치 성향을 공변량으로 두고, 성향에 따라 테마 비율이 어떻게 달라지는지 분석. 한 번에 추정하는 일단계 접근법과 비교</p>
+          <p class="ko">CMU 2008 정치 블로그 코퍼스에서 블로그의 정치 성향을 공변량으로 두고, 성향에 따라 테마 비율이 어떻게 달라지는지 분석. 한 번에 추정하는 1단계 접근법과 비교</p><p class="en">On the CMU 2008 political blog corpus, used each blog's political leaning as the covariate and analyzed how theme proportions change with leaning. The results were compared with the one-step approach.</p>
         </dd>
-        <dt><span class="ko">결과</span></dt>
+        <dt><span class="ko">결과</span><span class="en">Results</span></dt>
         <dd>
           <ul class="ko">
-            <li>진보 성향 블로그가 두 테마를 더 많이 다루는 경향이 모든 추정 방식에서 유의함(p ≤ .004)</li>
-            <li>분류 오류를 보정하면 경제·금융·의료 정책 테마의 영향은 커지고(1.151&nbsp;→&nbsp;1.421), 외교·군사 테마는 조금 낮아지지만(1.637&nbsp;→&nbsp;1.591) 유의함은 유지됨</li>
-          </ul>
+            <li>진보 성향 블로그에서 두 테마가 나타날 오즈가 높았고, 모든 추정 방식에서 유의함(p ≤ .004)</li>
+            <li>분류 오류를 보정하면 경제·금융·의료 정책 테마의 오즈비는 커지고(1.151&nbsp;→&nbsp;1.421), 외교·군사 테마는 조금 낮아지지만(1.637&nbsp;→&nbsp;1.591) 유의함은 유지됨</li>
+          </ul><ul class="en"><li>Liberal blogs had higher odds of the two themes, significant under every estimation method (p ≤ .004)</li> <li>Correcting classification error raised the odds ratio for the economy, finance, and health policy theme (1.151&nbsp;→&nbsp;1.421) and slightly lowered it for foreign policy and military (1.637&nbsp;→&nbsp;1.591), which stayed significant</li></ul>
           <div class="scroll">
           <table class="tbl">
-            <thead><tr><th><span class="ko">테마 (기준: 테마 1 선거 운동)</span></th><th class="num"><span class="ko">일단계</span></th><th class="num"><span class="ko">3단계 (최빈 배정)</span></th><th class="num"><span class="ko">3단계 (비례 배정)</span></th></tr></thead>
+            <thead><tr><th><span class="ko">테마 (기준: 테마 1 선거 운동)</span><span class="en">Theme (reference: Theme 1, election campaign)</span></th><th class="num"><span class="ko">1단계</span><span class="en">One-step</span></th><th class="num"><span class="ko">3단계 (최빈 배정)</span><span class="en">Three-step (modal assignment)</span></th><th class="num"><span class="ko">3단계 (비례 배정)</span><span class="en">Three-step (proportional assignment)</span></th></tr></thead>
             <tbody>
-              <tr><td><span class="ko">테마 2: 경제·금융·의료 정책</span></td><td class="num">1.151 (1.045, 1.268)</td><td class="num">1.421 (1.247, 1.620)</td><td class="num">1.421 (1.246, 1.621)</td></tr>
-              <tr><td><span class="ko">테마 3: 외교·군사</span></td><td class="num">1.637 (1.406, 1.905)</td><td class="num">1.591 (1.357, 1.865)</td><td class="num">1.593 (1.358, 1.869)</td></tr>
+              <tr><td><span class="ko">테마 2: 경제·금융·의료 정책</span><span class="en">Theme 2: economy, finance, health policy</span></td><td class="num">1.151 (1.045, 1.268)</td><td class="num">1.421 (1.247, 1.620)</td><td class="num">1.421 (1.246, 1.621)</td></tr>
+              <tr><td><span class="ko">테마 3: 외교·군사</span><span class="en">Theme 3: foreign policy, military</span></td><td class="num">1.637 (1.406, 1.905)</td><td class="num">1.591 (1.357, 1.865)</td><td class="num">1.593 (1.358, 1.869)</td></tr>
             </tbody>
           </table>
           </div>
-          <p class="note ko">값은 보수 성향 대비 진보 성향 블로그의 오즈비(95% 신뢰구간), 학위논문 표 4.5</p>
+          <p class="note ko">값은 보수 성향 대비 진보 성향 블로그의 오즈비(95% 신뢰구간), 학위논문 표 4.5</p><p class="note en">Values are odds ratios (95% CI) for liberal vs conservative blogs; thesis Table 4.5</p>
         </dd>
-        <dt><span class="ko">한계</span></dt>
+        <dt><span class="ko">한계</span><span class="en">Limitations</span></dt>
         <dd><ul class="ko">
             <li>실증 범위가 제한돼 토픽 경계가 모호하거나 자료가 적으면 효과가 줄 수 있음</li>
             <li>공변량 효과를 고정 기울기로 두어 문서·집단별 차이는 반영하지 못함</li>
-          </ul></dd>
-        <dt><span class="ko">발표</span></dt>
+          </ul><ul class="en"><li>The empirical scope is limited, so the effect may shrink when topic boundaries are blurry or data is scarce</li> <li>The covariate effect is a fixed slope, so differences across documents or groups are not captured</li></ul></dd>
+        <dt><span class="ko">발표</span><span class="en">Presentation</span></dt>
         <dd>
           <div class="scroll">
           <table class="tbl">
             <tbody>
-              <tr><th><span class="ko">학회</span></th><td><span class="ko">2025년도 한국통계학회 하계학술논문발표회</span></td></tr>
-              <tr><th><span class="ko">일시·장소</span></th><td><span class="ko">2025.06.20(금) 15:15 · 경주 The-K호텔 거문고C홀</span></td></tr>
-              <tr><th><span class="ko">세션</span></th><td><span class="ko">학생세션 III (좌장: 김무섭, 계명대)</span></td></tr>
-              <tr><th><span class="ko">발표 제목</span></th><td>Multilevel Topic Model with the Three-Step&nbsp;Approach</td></tr>
-              <tr><th><span class="ko">저자</span></th><td><span class="ko">전현일(발표, 고려대), 정환(고려대)</span></td></tr>
+              <tr><th><span class="ko">학회</span><span class="en">Conference</span></th><td><span class="ko">2025년도 한국통계학회 하계학술논문발표회</span><span class="en">2025 Korean Statistical Society Summer Conference</span></td></tr>
+              <tr><th><span class="ko">일시·장소</span><span class="en">Date &amp; venue</span></th><td><span class="ko">2025.06.20(금) 15:15 · 경주 The-K호텔 거문고C홀</span><span class="en">2025.06.20 (Fri) 15:15 · Geomungo Hall C, The-K Hotel Gyeongju</span></td></tr>
+              <tr><th><span class="ko">세션</span><span class="en">Session</span></th><td><span class="ko">학생세션 III (좌장: 김무섭, 계명대)</span><span class="en">Student Session III (Chair: Moosup Kim, Keimyung University)</span></td></tr>
+              <tr><th><span class="ko">발표 제목</span><span class="en">Title</span></th><td>Multilevel Topic Model with the Three-Step&nbsp;Approach</td></tr>
+              <tr><th><span class="ko">저자</span><span class="en">Authors</span></th><td><span class="ko">전현일(발표, 고려대), 정환(고려대)</span><span class="en">Hyunil Jeon (presenter, Korea University), Hwan Chung (Korea University)</span></td></tr>
             </tbody>
           </table>
           </div>
-          <p class="abbr ko"><b>* 다층 토픽 모델링(MTM)</b>: 문서의 테마와 단어의 토픽을 두 층으로 나눠, 한 문서 안의 토픽이 서로 얽힌 관계까지 설명하는 토픽 모델링 방법 · <b>공변량</b>: 문서의 테마에 영향을 줄 수 있는 문서 수준의 정보(예: 블로그의 정치 성향)</p>
+          <p class="abbr ko"><b>* 다층 토픽 모델링(MTM)</b>: 문서의 테마와 단어의 토픽을 두 층으로 나눠, 한 문서 안의 토픽이 서로 얽힌 관계까지 설명하는 토픽 모델링 방법 · <b>공변량</b>: 문서의 테마에 영향을 줄 수 있는 문서 수준의 정보(예: 블로그의 정치 성향)</p><p class="abbr en"><b>* Multilevel topic model (MTM)</b>: a topic modeling method that splits document themes and word topics into two layers and explains how the topics within a document relate to each other · <b>Covariate</b>: document-level information that can affect a document's theme (e.g., a blog's political leaning)</p>
 
         </dd>
-        <dt><span class="ko">현장</span></dt>
+        <dt><span class="ko">현장</span><span class="en">Photos</span></dt>
         <dd>
           <div class="photo3">
             <figure>
                 <a class="zoom" href="assets/fig/kss2025-talk.jpg"><img src="assets/fig/kss2025-talk.jpg" alt="졸업논문 발표 현장" loading="lazy" width="1600" height="1064"></a>
-                <figcaption><span class="ko"><b>그림 6-1-1. 졸업논문 발표</b>2025년도 한국통계학회 하계학술논문발표회에서 졸업논문을 발표하는 모습</span></figcaption>
+                <figcaption><span class="ko"><b>그림 6-1-1. 졸업논문 발표</b>2025년도 한국통계학회 하계학술논문발표회에서 졸업논문을 발표하는 모습</span><span class="en"><b>Figure 6-1-1. Thesis presentation</b>Presenting the thesis at the 2025 Korean Statistical Society Summer Conference</span></figcaption>
               </figure>
             <figure>
                 <a class="zoom" href="assets/fig/kss2025-session-a.jpg"><img src="assets/fig/kss2025-session-a.jpg" alt="" loading="lazy" width="1600" height="1064"></a>
-                <figcaption><span class="ko"><b>그림 6-1-2. 분과 세션 발표장</b>사진 출처: <a href="https://kss.or.kr/board/gallery/article/265104" target="_blank" rel="noopener">한국통계학회 갤러리</a></span></figcaption>
+                <figcaption><span class="ko"><b>그림 6-1-2. 분과 세션 발표장</b>사진 출처: <a href="https://kss.or.kr/board/gallery/article/265104" target="_blank" rel="noopener">한국통계학회 갤러리</a></span><span class="en"><b>Figure 6-1-2. Session room</b>Photo: <a href="https://kss.or.kr/board/gallery/article/265104" target="_blank" rel="noopener">Korean Statistical Society gallery</a></span></figcaption>
               </figure>
           </div>
         </dd>
@@ -1505,43 +1508,43 @@ footer a{color:var(--t2)}
 
     <article class="proj" id="p6-2">
       <h3><span class="no">6-2</span>A Comparative Analysis of ESG Concepts in Home Economics Departments in Korea and Japan: Text Mining of Department Websites</h3>
-      <p class="h3-sub ko">한국·일본 가정학 계열 학과의 ESG 개념 비교 분석: 학과 홈페이지 텍스트 마이닝</p>
-      <p class="meta"><span class="ko">ICES 2026 국제학술대회 · 제2저자 · 2026.04~2026.08</span></p>
+      <p class="h3-sub ko">한국·일본 가정학 계열 학과의 ESG 개념 비교 분석: 학과 홈페이지 텍스트 마이닝</p><p class="h3-sub en">A Comparative Analysis of ESG Concepts in Home Economics Departments in Korea and Japan: Text Mining of Department Websites</p>
+      <p class="meta"><span class="ko">ICES 2026 국제학술대회 · 제2저자 · 2026.04~2026.08</span><span class="en">ICES 2026 International Conference · Second author · 2026.04–2026.08</span></p>
 
       <p class="links"><span class="chip">Python</span><span class="chip"><span class="nw">gpt-4o-mini</span></span><span class="chip">kss</span> <a class="gh" href="https://github.com/hyun8838/korea-japan-esg-analysis" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><code>hyun8838/korea-japan-esg-analysis</code><span class="gh-arrow" aria-hidden="true">↗</span></a></p>
       <dl class="steps">
-        <dt><span class="ko">문제</span></dt>
-        <dd><p class="ko">가정학 계열 학과 홈페이지가 ESG를 어떻게 서술하는지 한·일이 어디서 다른지 비교. 두 나라는 페이지 수와 길이가 달라 언급 수를 그대로 합치면 작은 차이도 크게 보임</p></dd>
-        <dt><span class="ko">방법</span></dt>
+        <dt><span class="ko">문제</span><span class="en">Problem</span></dt>
+        <dd><p class="ko">가정학 계열 학과 홈페이지가 ESG를 어떻게 서술하는지, 한·일이 어디서 다른지 비교. 두 나라는 페이지 수와 길이가 달라 언급 수를 그대로 합치면 작은 차이도 크게 보임</p><p class="en">Compared how home economics department websites describe ESG and where Korea and Japan differ. The two countries differ in page count and length, so adding up raw mentions makes small differences look large</p></dd>
+        <dt><span class="ko">방법</span><span class="en">Method</span></dt>
         <dd>
           <ul class="ko">
-            <li><b>수집·분류</b>: 한국 18개교 78개 학과, 일본 18개교 82개 학과의 홈페이지 2,942쪽을 10개 페이지 유형으로 분류(<span class="nw">gpt-4o-mini</span> <span class="nw">few-shot</span>). 50.7%를 수동 검증했고, 수동 라벨 364건과 모델의 일치도는 κ 0.713</li>
+            <li><b>수집·분류</b>: 한국 18개교 78개 학과, 일본 18개교 82개 학과의 홈페이지 2,942쪽을 10개 페이지 유형으로 분류(<span class="nw">gpt-4o-mini</span>, 유사 예시 검색 <span class="nw">few-shot</span>). 약 절반은 직접 확인해 유형을 확정했고, 직접 라벨한 364건으로 <span class="nw">leave-one-out</span> 검증한 일치도는 κ 0.713</li>
             <li><b>비교 단위</b>: 언급 수 대신 문서별 ESG 언급 밀도로 비교</li>
             <li><b>판정</b>: <span class="nw">Mann-Whitney</span> U와 순열검정을 함께 적용해 FDR로 보정하고, 두 검정이 모두 유의하며 ESG 범주는 원문 맥락까지 맞을 때만 실질 차이로 판정</li>
-          </ul>
+          </ul><ul class="en"><li><b>Collection and classification</b>: Classified 2,942 pages from 78 departments at 18 Korean universities and 82 departments at 18 Japanese universities into 10 page types (<span class="nw">gpt-4o-mini</span> with retrieved <span class="nw">few-shot</span> examples). About half of the pages had their type checked and set by hand; <span class="nw">leave-one-out</span> agreement with 364 pages I labeled was κ 0.713</li> <li><b>Unit of comparison</b>: ESG mention density per document instead of raw mention counts</li> <li><b>Judgment</b>: Applied <span class="nw">Mann-Whitney</span> U and permutation tests together with FDR correction, and counted a confirmed difference only when both tests were significant and, for ESG categories, the original context also matched</li></ul>
         </dd>
-        <dt><span class="ko">수행 역할</span></dt>
+        <dt><span class="ko">수행 역할</span><span class="en">My role</span></dt>
         <dd>
           <ul class="ko">
             <li><b>담당</b>: 최종 대학 선정, 크롤링, 페이지 유형 분류, 전처리, 데이터 분석, 결과 해석</li>
-          </ul>
+          </ul><ul class="en"><li><b>My part</b>: Final university selection, crawling, page type classification, preprocessing, data analysis, interpretation of results</li></ul>
         </dd>
-        <dt><span class="ko">결과</span></dt>
+        <dt><span class="ko">결과</span><span class="en">Results</span></dt>
         <dd>
           <ul class="ko">
-            <li><b>ESG 범주</b>: 사회 범주의 밀도는 한국이 1.57배로 실질 차이. 환경은 유의하나 대학 일반 표현이 섞여 확정하지 않았고, 거버넌스는 양국 사전 차이로 실질 차이로 보지 않음</li>
+            <li><b>ESG 범주</b>: 사회 범주의 밀도는 한국이 1.57배로 실질 차이. 환경은 유의하나 대학 일반 표현이 섞여 확정하지 않았고, 거버넌스는 양국 사전 차이 때문에 실질 차이로 보지 않음</li>
             <li><b>학과</b>: 가정교육은 한국(1.77배), 식품영양은 일본(한국이 0.56배)의 밀도가 높음</li>
             <li><b>페이지 유형</b>: 학과소개는 한국(1.33배), 교수·연구는 일본(한국이 0.65배)의 밀도가 높음</li>
-          </ul>
+          </ul><ul class="en"><li><b>ESG categories</b>: Social category density was 1.57× higher in Korea, a confirmed difference. Environment was significant but mixed with general university wording, so it was not confirmed; governance was not treated as a confirmed difference because the two countries' dictionaries differ</li> <li><b>Departments</b>: Density was higher in Korea for home economics education (1.77×) and in Japan for food and nutrition (Korea 0.56×)</li> <li><b>Page types</b>: Density was higher in Korea for department introductions (1.33×) and in Japan for faculty and research pages (Korea 0.65×)</li></ul>
         </dd>
-        <dt><span class="ko">한계</span></dt>
+        <dt><span class="ko">한계</span><span class="en">Limitations</span></dt>
         <dd><ul class="ko">
             <li>같은 대학·학과의 페이지가 문구를 공유할 수 있으나 군집성은 모형화하지 않음</li>
             <li>정답 라벨은 분석자 1인이 작성</li>
             <li>다음 단계로 음이항 회귀 재추정과 2인 이상 라벨을 제안</li>
-          </ul></dd>
+          </ul><ul class="en"><li>Pages from the same university or department may share wording, but this clustering was not modeled</li> <li>Gold labels were written by one analyst</li> <li>Proposed next steps: re-estimation with negative binomial regression and labels from two or more people</li></ul></dd>
       </dl>
-      <p class="abbr ko"><b>* κ</b>: Cohen's kappa, 우연 일치를 뺀 판정 일치도 · <b>FDR</b>: False Discovery Rate, 여러 번 검정할 때 거짓 양성 비율을 통제하는 보정</p>
+      <p class="abbr ko"><b>* κ</b>: Cohen's kappa, 우연 일치를 뺀 판정 일치도 · <b>FDR</b>: False Discovery Rate, 여러 번 검정할 때 거짓 양성 비율을 통제하는 보정</p><p class="abbr en"><b>* κ</b>: Cohen's kappa, agreement adjusted for chance · <b>FDR</b>: False Discovery Rate, a correction that controls the share of false positives across multiple tests</p>
 
     </article>
 
@@ -1552,7 +1555,7 @@ footer a{color:var(--t2)}
 </div>
 
 <footer>
-  <span>전현일 Hyunil Jeon · Data Analyst Portfolio · <span class="ko">최종 수정 2026.11</span></span>
+  <span>전현일 Hyunil Jeon · Data Analyst Portfolio · <span class="ko">최종 수정 2026.11</span><span class="en">Last updated 2026.11</span></span>
   <a href="https://github.com/hyun8838">github.com/hyun8838</a>
 </footer>
 
@@ -1565,7 +1568,7 @@ footer a{color:var(--t2)}
   <div class="lb-bar">
     <p class="lb-cap" id="lbCap"></p>
     <div class="lb-actions">
-      <button type="button" id="lbClose"><span class="ko">닫기</span></button>
+      <button type="button" id="lbClose"><span class="ko">닫기</span><span class="en">Close</span></button>
     </div>
   </div>
 </dialog>
@@ -1590,7 +1593,7 @@ var PORTFOLIO_PAGES=13;
     document.title=l==='en'?'Hyunil Jeon · Data Analyst Portfolio':'전현일 · Data Analyst Portfolio';
   }
   langBtns.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.setLang);store('lang',b.dataset.setLang);});});
-  setLang('ko');
+  setLang(root.getAttribute('data-lang')==='en'?'en':'ko');
 
   /* 테마 */
   function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;}
@@ -1674,7 +1677,7 @@ var PORTFOLIO_PAGES=13;
     function link(j,cls,ko,en){
       var t=tabs[j], a=document.createElement('a');
       a.className=cls; a.href='#'+t.getAttribute('aria-controls');
-      a.innerHTML='<small><span class="ko">'+ko+'</span> · '+t.querySelector('small').textContent+'</small><strong>'+t.querySelector('.ko').outerHTML+'</strong>';
+      a.innerHTML='<small><span class="ko">'+ko+'</span><span class="en">'+en+'</span> · '+t.querySelector('small').textContent+'</small><strong>'+t.querySelector('.ko').outerHTML+t.querySelector('.en').outerHTML+'</strong>';
       nav.appendChild(a);
     }
     if(i>0) link(i-1,'prev','← 이전 장','← Previous');
