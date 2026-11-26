@@ -224,6 +224,7 @@ h2 .en-eyebrow{display:block;margin-bottom:4px;font-size:13px;line-height:1.5;fo
 /* 수치 카드 */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .stats.three{grid-template-columns:repeat(3,1fr)}
+.stats.two{grid-template-columns:repeat(2,1fr)}
 .stat{background:var(--soft);border-radius:16px;padding:20px;color:inherit;display:block}
 .stat b{display:block;font-size:28px;font-weight:600;line-height:1.2;color:var(--h)}
 .stat span{display:block;margin-top:8px;font-size:14px;line-height:1.55;color:var(--t2)}
@@ -377,7 +378,7 @@ footer a{color:var(--t2)}
   .photo3{grid-template-columns:1fr}
   .tbl tbody th{width:88px}
   .skills{grid-template-columns:1fr}
-  .stats,.stats.three{grid-template-columns:1fr 1fr}
+  .stats,.stats.three,.stats.two{grid-template-columns:1fr 1fr}
   .figs{grid-template-columns:1fr}
   .steps{grid-template-columns:minmax(0,1fr)}
   .h3-sub{margin-left:0;font-size:14px}
@@ -389,7 +390,7 @@ footer a{color:var(--t2)}
 }
 @media (max-width:520px){
   .frame{padding:12px 16px 40px}
-  .stats,.stats.three{grid-template-columns:1fr}
+  .stats,.stats.three,.stats.two{grid-template-columns:1fr}
   .tab{flex-basis:104px;padding:12px 8px;font-size:14px}
   .chapter-nav{grid-template-columns:1fr}
   .chapter-nav a.next{grid-column:1}
@@ -436,6 +437,7 @@ footer a{color:var(--t2)}
   .steps dd{border-top:1px solid var(--line-2);padding-top:16px}
   .figs{grid-template-columns:1fr 1fr}
   .stats.three{grid-template-columns:repeat(3,1fr)}
+  .stats.two{grid-template-columns:repeat(2,1fr)}
   figure,.tbl tr,.stat{break-inside:avoid}
   .proj{break-inside:auto}
   dialog{display:none!important}
@@ -577,7 +579,7 @@ footer a{color:var(--t2)}
         </div><a class="ref go-detail" href="#p6-2">6-2 →</a></div>
         <div class="row"><span class="when">2026.05~2026.07</span><div class="what">
           <p class="tags"><span class="tag type" data-kind="project"><span class="ko">프로젝트</span><span class="en">Project</span></span><span class="tag"><span class="ko">개인</span><span class="en">Personal</span></span></p>
-          <strong><span class="ko">X5 RetailHero SMS 발송 대상 선정 (uplift 모델링)</span><span class="en">X5 RetailHero: Choosing SMS Recipients (Uplift Modeling)</span></strong>
+          <strong><span class="ko">X5 RetailHero SMS 발송 대상 선정: Uplift 모델링을 중심으로</span><span class="en">X5 RetailHero: Choosing SMS Recipients (Uplift Modeling)</span></strong>
           <ul class="dots ko"><li>캠페인 고객 200,039명의 무작위 실험 데이터로 후보 28개를 nested CV로 비교</li><li>점수 상위 30%의 문자 효과 +7.37%p(전체의 약 2.2배), 새 고객 검증 실험 설계</li></ul><ul class="dots en"><li>Compared 28 candidate models with nested CV on randomized experiment data from 200,039 campaign customers</li><li>SMS effect in the top 30% by score: +7.37%p (about 2.2× the overall effect); proposed a follow-up experiment on new customers</li></ul>
 
           <p class="row-tools"><span class="chip">Python</span><span class="chip">XGBoost</span><span class="chip">LightGBM</span><span class="chip">scikit-uplift</span></p>
@@ -612,7 +614,7 @@ footer a{color:var(--t2)}
           </div><a class="ref go-detail" href="#p6-1">6-1 →</a></div>
           <div class="row"><span class="when">2024.11~2025.02</span><div class="what">
             <p class="tags"><span class="tag type" data-kind="industry"><span class="ko">산학협력</span><span class="en">Industry–academia</span></span><span class="tag"><span class="ko">LG전자</span><span class="en">LG Electronics</span></span><span class="tag"><span class="ko">4인 팀</span><span class="en">Team of 4</span></span></p>
-            <strong><span class="ko">가전제품 VOC 분석</span><span class="en">Home Appliance VOC Analysis</span></strong>
+            <strong><span class="ko">LG전자 의류관리기·무선청소기 VOC 분석</span><span class="en">Home Appliance VOC Analysis</span></strong>
             <span class="sub ko">고려대 생활과학연구소 의뢰</span><span class="sub en">Commissioned by the Center for Human Ecology Research, Korea University</span>
             <ul class="dots ko"><li>의류관리기 5,044건, 무선청소기 5,909건 후기를 연관어·네트워크로 분석</li><li>'미니' 연관어 순위 17위&nbsp;→&nbsp;1위 등 소형 제품의 사용 장면을 제품·메시지 검토 단서로 제시</li></ul><ul class="dots en"><li>Analyzed 5,044 garment care cabinet posts and 5,909 cordless vacuum posts with associated words and networks</li><li>Presented usage scenes of small products as leads for product and messaging review, such as 'mini' rising from 17th&nbsp;→&nbsp;1st among associated words</li></ul>
 
@@ -638,7 +640,7 @@ footer a{color:var(--t2)}
         </div><a class="ref go-detail" href="#p4-2">4-2 →</a></div>
           <div class="row"><span class="when">2024.06~2024.07</span><div class="what">
             <p class="tags"><span class="tag type" data-kind="contest"><span class="ko">공모전</span><span class="en">Competition</span></span><span class="tag"><span class="ko">2024 빅콘테스트</span><span class="en">2024 BigContest</span></span><span class="tag"><span class="ko">2인 팀</span><span class="en">Team of 2</span></span></p>
-            <strong><span class="ko">전통시장 이동·체류 수요 유형화</span><span class="en">Traditional Market Typology by Movement and Stay Demand</span></strong>
+            <strong><span class="ko">OD·STAY 데이터를 활용한 전통시장 유형별 활성화 방안</span><span class="en">Traditional Market Typology by Movement and Stay Demand</span></strong>
             <ul class="dots ko"><li>SKT 이동·체류 데이터와 공공 자료를 결합해 전국 830개 시장을 4유형으로 분류</li><li>유형별 시범 방안과 현장에서 수집할 판정 지표 제안</li></ul><ul class="dots en"><li>Combined SKT movement and stay data with public data to classify 830 markets nationwide into 4 types</li><li>Proposed a pilot plan for each type and on-site metrics to judge it</li></ul>
 
             <p class="row-tools"><span class="chip">Python</span><span class="chip">GeoPandas</span><span class="chip">scikit-learn</span></p>
@@ -698,7 +700,7 @@ footer a{color:var(--t2)}
   <!-- =================== 02 고객 행동·실험 분석 =================== -->
   <section class="panel" id="metrics" role="tabpanel" aria-labelledby="t-metrics" hidden>
     <h2><span class="en-eyebrow">02</span><span class="ko">고객 행동</span><span class="en">Customers</span></h2>
-    <div class="lead chapter-intro"><p class="ci-label"><span class="ko">챕터 요약</span><span class="en">Chapter summary</span></p><p class="ci-head"><span class="ko">90일 재구매율, 구매 확률처럼 익숙한 지표가 실제 고객 행동을 반영하는지부터 검증했습니다.</span><span class="en">I started by checking whether familiar metrics, such as the 90-day repurchase rate and purchase probability, reflect what customers actually do.</span></p><p class="ci-body"><span class="ko">이커머스 데이터에서는 재구매가 약하다는 신호가 측정 기간 탓인지 보려고, 365일을 모두 관측한 고객 10,551명으로 분모를 고정해 기간별 재구매율을 다시 계산했습니다. SMS 캠페인에서는 살 것 같은 고객 대신 문자를 받아야 사는 고객을 찾기 위해 무작위 실험 데이터로 uplift 모델을 만들었습니다. 두 결과를 바탕으로 다음에 진행할 A/B 테스트와 검증 실험을 제안했습니다.</span><span class="en">With the e-commerce data, I wanted to know whether the weak repurchase signal came from the measurement window, so I fixed the denominator to 10,551 customers observed for the full 365 days and recalculated repurchase rates by period. For the SMS campaign, I built an uplift model on randomized experiment data to find customers who buy because they get the text, not customers who would buy anyway. Based on both results, I proposed follow-up A/B tests and experiments.</span></p><nav class="ci-jump" aria-label="Projects in this chapter"><a href="#p2-1"><b>2-1</b><span class="ko">이커머스 행동 진단 대시보드</span><span class="en">E-commerce Behavior Diagnostic Dashboard</span><i aria-hidden="true">↓</i></a><a href="#p2-2"><b>2-2</b><span class="ko">X5 RetailHero SMS 발송 대상 선정 (uplift 모델링)</span><span class="en">X5 RetailHero: Choosing SMS Recipients (Uplift Modeling)</span><i aria-hidden="true">↓</i></a></nav></div>
+    <div class="lead chapter-intro"><p class="ci-label"><span class="ko">챕터 요약</span><span class="en">Chapter summary</span></p><p class="ci-head"><span class="ko">90일 재구매율, 구매 확률처럼 익숙한 지표가 실제 고객 행동을 반영하는지부터 검증했습니다.</span><span class="en">I started by checking whether familiar metrics, such as the 90-day repurchase rate and purchase probability, reflect what customers actually do.</span></p><p class="ci-body"><span class="ko">이커머스 데이터에서는 재구매가 약하다는 신호가 측정 기간 탓인지 보려고, 365일을 모두 관측한 고객 10,551명으로 분모를 고정해 기간별 재구매율을 다시 계산했습니다. SMS 캠페인에서는 살 것 같은 고객 대신 문자를 받아야 사는 고객을 찾기 위해 무작위 실험 데이터로 uplift 모델을 만들었습니다. 두 결과를 바탕으로 다음에 진행할 A/B 테스트와 검증 실험을 제안했습니다.</span><span class="en">With the e-commerce data, I wanted to know whether the weak repurchase signal came from the measurement window, so I fixed the denominator to 10,551 customers observed for the full 365 days and recalculated repurchase rates by period. For the SMS campaign, I built an uplift model on randomized experiment data to find customers who buy because they get the text, not customers who would buy anyway. Based on both results, I proposed follow-up A/B tests and experiments.</span></p><nav class="ci-jump" aria-label="Projects in this chapter"><a href="#p2-1"><b>2-1</b><span class="ko">이커머스 행동 진단 대시보드</span><span class="en">E-commerce Behavior Diagnostic Dashboard</span><i aria-hidden="true">↓</i></a><a href="#p2-2"><b>2-2</b><span class="ko">X5 RetailHero SMS 발송 대상 선정: Uplift 모델링을 중심으로</span><span class="en">X5 RetailHero: Choosing SMS Recipients (Uplift Modeling)</span><i aria-hidden="true">↓</i></a></nav></div>
 
     <article class="proj" id="p2-1">
       <h3><span class="no">2-1</span><span class="ko">이커머스 행동 진단 대시보드</span><span class="en">E-commerce Behavior Diagnostic Dashboard</span></h3>
@@ -799,7 +801,7 @@ footer a{color:var(--t2)}
     </article>
 
     <article class="proj" id="p2-2">
-      <h3><span class="no">2-2</span><span class="ko">X5 RetailHero SMS 발송 대상 선정 (uplift 모델링)</span><span class="en">X5 RetailHero: Choosing SMS Recipients (Uplift Modeling)</span></h3>
+      <h3><span class="no">2-2</span><span class="ko">X5 RetailHero SMS 발송 대상 선정: Uplift 모델링을 중심으로</span><span class="en">X5 RetailHero: Choosing SMS Recipients (Uplift Modeling)</span></h3>
       <p class="meta"><span class="ko">개인 프로젝트 · 2026.05~2026.07 · 마스킹된 실제 오프라인 리테일 데이터 (캠페인 고객 200,039명, 매장 구매 로그 45,786,568행, 2018.11.21~2019.03.18)</span><span class="en">Personal project · 2026.05–2026.07 · Masked real offline retail data (200,039 campaign customers, 45,786,568 rows of in-store purchase logs, 2018.11.21–2019.03.18)</span></p>
       <p class="links"><span class="chip">Python</span><span class="chip">XGBoost</span><span class="chip">LightGBM</span><span class="chip">Optuna</span><span class="chip"><span class="nw">scikit-uplift</span></span> <a class="gh" href="https://github.com/hyun8838/x5-uplift-modeling" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><code>hyun8838/x5-uplift-modeling</code><span class="gh-arrow" aria-hidden="true">↗</span></a></p>
       <p class="tldr ko">'살 것 같은 고객' 대신 '문자를 받아야 사는 고객'을 앞 순위에 두는 모델을 만들고, 이 결과가 새 고객에게서도 나오는지 확인할 실험을 설계</p><p class="tldr en">Built a model that ranks 'customers who buy because of the text' ahead of 'customers likely to buy', and proposed an experiment to check whether the result holds for new customers</p>
@@ -890,10 +892,10 @@ footer a{color:var(--t2)}
   <!-- =================== 03 수요 발굴·소비자 인사이트 =================== -->
   <section class="panel" id="context" role="tabpanel" aria-labelledby="t-context" hidden>
     <h2><span class="en-eyebrow">03</span><span class="ko">시장·소비자 반응</span><span class="en">Markets &amp; Consumer Voice</span></h2>
-    <div class="lead chapter-intro"><p class="ci-label"><span class="ko">챕터 요약</span><span class="en">Chapter summary</span></p><p class="ci-head"><span class="ko">구매 기록만으로는 보이지 않는 이유를, 흩어진 자료와 소비자가 남긴 글에서 찾았습니다.</span><span class="en">I looked for reasons that purchase records alone can't show, in scattered data and in what consumers write.</span></p><p class="ci-body"><span class="ko">전통시장 과제에서는 SKT 이동·체류 데이터와 공공 자료를 결합해 830개 시장을 4유형으로 나눴습니다. 행정동 단위 자료만으로는 효과를 판정할 수 없어, 시범 구역에서 직접 수집할 판정 지표까지 제안했습니다. 가전제품 VOC 분석에서는 기능 평가 대신 후기 속 사용 장면을 따라가, 제품이 어디서 어떻게 쓰이는지 찾았습니다. 패션 유튜브 댓글 분석에서는 시청자가 남긴 반응을 토픽별로 나눠 연구 자료로 정리했습니다.</span><span class="en">For the traditional market project, we combined SKT movement and stay data with public data and split 830 markets into 4 types. District-level data alone could not judge the effect, so we also proposed metrics to collect directly in pilot areas. In the home appliance VOC analysis, we followed usage scenes in reviews rather than feature ratings to find where and how products are used. In the fashion YouTube comment analysis, I grouped viewer reactions by topic and organized them as research material.</span></p><nav class="ci-jump" aria-label="Projects in this chapter"><a href="#p3-1"><b>3-1</b><span class="ko">전통시장 이동·체류 수요 유형화와 활성화 방안</span><span class="en">Traditional Market Typology by Movement and Stay Demand, with Revitalization Plans</span><i aria-hidden="true">↓</i></a><a href="#p3-2"><b>3-2</b><span class="ko">가전제품 VOC 분석</span><span class="en">Home Appliance VOC Analysis</span><i aria-hidden="true">↓</i></a><a href="#p3-3"><b>3-3</b><span class="ko">패션 유튜브 댓글 반응 분석</span><span class="en">Fashion YouTube Comment Analysis</span><i aria-hidden="true">↓</i></a></nav></div>
+    <div class="lead chapter-intro"><p class="ci-label"><span class="ko">챕터 요약</span><span class="en">Chapter summary</span></p><p class="ci-head"><span class="ko">구매 기록만으로는 보이지 않는 이유를, 흩어진 자료와 소비자가 남긴 글에서 찾았습니다.</span><span class="en">I looked for reasons that purchase records alone can't show, in scattered data and in what consumers write.</span></p><p class="ci-body"><span class="ko">전통시장 과제에서는 SKT 이동·체류 데이터와 공공 자료를 결합해 830개 시장을 4유형으로 나눴습니다. 행정동 단위 자료만으로는 효과를 판정할 수 없어, 시범 구역에서 직접 수집할 판정 지표까지 제안했습니다. 의류관리기·무선청소기 VOC 분석에서는 기능 평가 대신 후기 속 사용 장면을 따라가, 제품이 어디서 어떻게 쓰이는지 찾았습니다. 패션 유튜브 댓글 분석에서는 시청자가 남긴 반응을 토픽별로 나눠 연구 자료로 정리했습니다.</span><span class="en">For the traditional market project, we combined SKT movement and stay data with public data and split 830 markets into 4 types. District-level data alone could not judge the effect, so we also proposed metrics to collect directly in pilot areas. In the home appliance VOC analysis, we followed usage scenes in reviews rather than feature ratings to find where and how products are used. In the fashion YouTube comment analysis, I grouped viewer reactions by topic and organized them as research material.</span></p><nav class="ci-jump" aria-label="Projects in this chapter"><a href="#p3-1"><b>3-1</b><span class="ko">OD·STAY 데이터를 활용한 전통시장 유형별 활성화 방안</span><span class="en">Traditional Market Typology by Movement and Stay Demand, with Revitalization Plans</span><i aria-hidden="true">↓</i></a><a href="#p3-2"><b>3-2</b><span class="ko">LG전자 의류관리기·무선청소기 VOC 분석</span><span class="en">Home Appliance VOC Analysis</span><i aria-hidden="true">↓</i></a><a href="#p3-3"><b>3-3</b><span class="ko">패션 유튜브 댓글 반응 분석</span><span class="en">Fashion YouTube Comment Analysis</span><i aria-hidden="true">↓</i></a></nav></div>
 
     <article class="proj" id="p3-1">
-      <h3><span class="no">3-1</span><span class="ko">전통시장 이동·체류 수요 유형화와 활성화 방안</span><span class="en">Traditional Market Typology by Movement and Stay Demand, with Revitalization Plans</span></h3>
+      <h3><span class="no">3-1</span><span class="ko">OD·STAY 데이터를 활용한 전통시장 유형별 활성화 방안</span><span class="en">Traditional Market Typology by Movement and Stay Demand, with Revitalization Plans</span></h3>
       <p class="meta"><span class="ko">2024 빅콘테스트 · 2024.06~2024.07 · 2인 팀 · SKT 이동(OD)·체류(STAY) 데이터, 공공 시장·인구 자료</span><span class="en">2024 BigContest · 2024.06–2024.07 · Team of 2 · SKT movement (OD) and stay (STAY) data, public market and population data</span></p>
       <p class="links"><span class="chip">Python</span><span class="chip">GeoPandas</span><span class="chip"><span class="nw">scikit-learn</span></span><span class="chip">SciPy</span> <a class="gh" href="https://github.com/hyun8838/bc-market-analysis" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><code>hyun8838/bc-market-analysis</code><span class="gh-arrow" aria-hidden="true">↗</span></a></p>
       <p class="tldr ko">시장마다 찾아오는 이유가 달라 방안 하나로는 맞지 않는다고 보고, 전국 전통시장을 수요 유형으로 나눠 유형별 시범 방안과 현장 판정 지표를 제안</p><p class="tldr en">Markets draw people for different reasons, so one plan would not fit them all. We grouped traditional markets nationwide by demand type and proposed a pilot plan and on-site metrics for each type</p>
@@ -941,7 +943,7 @@ footer a{color:var(--t2)}
             <thead><tr><th><span class="ko">유형</span><span class="en">Type</span></th><th class="num"><span class="ko">시장 수</span><span class="en">Markets</span></th><th><span class="ko">대표 시장</span><span class="en">Example market</span></th><th><span class="ko">유형 근거 (대표 시장)</span><span class="en">Type evidence (example market)</span></th><th><span class="ko">시간·여건 근거 (대표 시장)</span><span class="en">Time and setting evidence (example market)</span></th></tr></thead>
             <tbody>
               <tr><td><span class="ko">외곽형</span><span class="en">Outskirts</span></td><td class="num">204</td><td><span class="ko">구룡포시장</span><span class="en">Guryongpo Market</span></td><td><span class="ko">도착의 35.6%가 여행 목적 (전국 8.2%)</span><span class="en">35.6% of arrivals are for travel (national 8.2%)</span></td><td><span class="ko">주말 일평균 도착이 평일의 2.33배 (전국 1.03배)</span><span class="en">Weekend daily arrivals are 2.33× weekday (national 1.03×)</span></td></tr>
-              <tr><td><span class="ko">독립 근린형</span><span class="en">Standalone neighborhood</span></td><td class="num">255</td><td><span class="ko">중마시장</span><span class="en">Jungma Market</span></td><td><span class="ko">인근 세 동 쇼핑 이동의 84.7%가 중마동행 (전국 16.3%)</span><span class="en">84.7% of shopping trips from three nearby dongs go to Jungma-dong (national 16.3%)</span></td><td><span class="ko">평일 쇼핑 도착의 63.1%가 14~16시 (전국 30.4%)</span><span class="en">63.1% of weekday shopping arrivals fall between 14:00 and 16:00 (national 30.4%)</span></td></tr>
+              <tr><td><span class="ko">독립 근린형</span><span class="en">Standalone neighborhood</span></td><td class="num">255</td><td><span class="ko">중마시장</span><span class="en">Jungma Market</span></td><td><span class="ko">인근 세 동 쇼핑 이동의 84.7%가 중마동행 (전국 16.3%)</span><span class="en">84.7% of shopping trips from three nearby dongs go to Jungma-dong (national 16.3%)</span></td><td><span class="ko">평일 쇼핑 도착의 63.1%가 14~16시 (전국 29.1%)</span><span class="en">63.1% of weekday shopping arrivals fall between 14:00 and 16:00 (national 29.1%)</span></td></tr>
               <tr><td><span class="ko">주거 귀가형</span><span class="en">Residential homecoming</span></td><td class="num">266</td><td><span class="ko">신림 시장권</span><span class="en">Sillim market area</span></td><td><span class="ko">네 동 모두 귀가가 도착의 78% 이상 (전국 55.7%)</span><span class="en">In all four dongs, going home makes up 78% or more of arrivals (national 55.7%)</span></td><td><span class="ko">평일 귀가 도착 중 19~23시 비중이 네 동 모두 33.0% 이상 (전국 30.8%)</span><span class="en">In all four dongs, 19:00–23:00 makes up 33.0% or more of weekday homecoming arrivals (national 30.8%)</span></td></tr>
               <tr><td><span class="ko">쇼핑 밀집형</span><span class="en">Shopping cluster</span></td><td class="num">105</td><td><span class="ko">국제시장권</span><span class="en">Gukje Market area</span></td><td><span class="ko">도착의 40.7%가 쇼핑·여가 목적 (전국 5.9%)</span><span class="en">40.7% of arrivals are for shopping and leisure (national 5.9%)</span></td><td><span class="ko">반경 2km 안 시장 19곳 (전국 평균 3.9곳)</span><span class="en">19 markets within a 2 km radius (national average 3.9)</span></td></tr>
             </tbody>
@@ -990,7 +992,7 @@ footer a{color:var(--t2)}
     </article>
 
     <article class="proj" id="p3-2">
-      <h3><span class="no">3-2</span><span class="ko">가전제품 VOC 분석</span><span class="en">Home Appliance VOC Analysis</span></h3>
+      <h3><span class="no">3-2</span><span class="ko">LG전자 의류관리기·무선청소기 VOC 분석</span><span class="en">Home Appliance VOC Analysis</span></h3>
       <p class="meta"><span class="ko">고려대 생활과학연구소 의뢰 · LG전자 과제 · 2024.11~2025.02 · 연구실 4인 팀</span><span class="en">Commissioned by the Center for Human Ecology Research, Korea University · LG Electronics project · 2024.11–2025.02 · Lab team of 4</span></p>
       <p class="links"><span class="chip">Python</span><span class="chip">Selenium</span><span class="chip">KoNLPy</span><span class="chip">NetworkX</span> <a class="gh" href="https://github.com/hyun8838/lg-voc-analysis" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><code>hyun8838/lg-voc-analysis</code><span class="gh-arrow" aria-hidden="true">↗</span></a></p>
       <p class="tldr ko">소비자 후기에서 기능 평가 대신 '어디서 어떻게 쓰는지'를 찾아, 소형 제품의 사용 장면을 제품·메시지 검토 단서로 제시</p><p class="tldr en">Looked in consumer reviews for where and how products are used rather than feature ratings, and presented usage scenes of small products as leads for product and messaging review</p>
@@ -1291,9 +1293,8 @@ footer a{color:var(--t2)}
       <p class="links"><span class="chip">Python</span><span class="chip">Dash</span><span class="chip">Plotly</span><span class="chip">SQLite</span><span class="chip">LightGBM</span> <a class="gh" href="https://github.com/hyun8838/ecommerce-mlops-dashboard" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><code>hyun8838/ecommerce-mlops-dashboard</code><span class="gh-arrow" aria-hidden="true">↗</span></a></p>
       <p class="tldr ko">실시간으로 들어오는 거래를 시뮬레이터로 재현하고, 고객·마케팅 지표와 예측이 이에 맞춰 자동으로 갱신·재학습되는 MLOps Level 1 대시보드 구현</p><p class="tldr en">Built an MLOps Level 1 dashboard where a simulator streams transactions in real time and metrics, forecasts, and retraining update automatically</p>
 
-      <div class="stats three">
+      <div class="stats two">
         <div class="stat"><b>550.5 vs 853.4</b><span class="ko">검증 58일 1일 앞 예측 MAE (LightGBM vs 전일 값, 시연 화면 기록값)</span><span class="en">One-day-ahead forecast MAE over 58 validation days (LightGBM vs previous-day value; recorded on the demo screen)</span></div>
-        <div class="stat"><b>58.2%</b><span class="ko">2일 이하만 관측된 고객. 짧은 관측 기간의 CLV 극단값을 보정한 이유</span><span class="en">Customers observed for 2 days or less, the reason CLV outliers from short observation were corrected</span></div>
         <div class="stat"><b class="ko">초당 15건</b><b class="en">15/sec</b><span class="ko">남겨 둔 20% 거래로 재현한 실시간 유입</span><span class="en">Real-time inflow replayed from the held-out 20% of transactions</span></div>
       </div>
       <dl class="steps">
@@ -1314,8 +1315,8 @@ footer a{color:var(--t2)}
             <li><b>응답 속도</b>: 100초 타이머로 열린 페이지만 다시 계산. 모델은 앱 시작 때 한 번 학습하고, 갱신할 때는 예측만 수행</li>
             <li><b>재학습 조건</b>: 유입된 마케팅비 분포가 기준 분포와 달라져 <span class="nw">Jensen-Shannon</span> 거리가 0.1을 넘으면 LightGBM을 백그라운드에서 재학습해 다음 버전으로 교체</li>
             <li><b>마케팅비 예측</b>: 일별로 변하는 온라인 비용만 LightGBM(1·2·3·7·14일 전 값, 7·14일 평균과 변동폭, 요일)으로 예측하고, 주 단위로 고정된 오프라인 비용은 최근 값을 사용</li>
-            <li><b>CLV 보정</b>: 최종 고객 1,468명 중 854명이 2일 이하만 관측돼, 구매율을 연 단위로 늘리면 CLV가 지나치게 커지므로, 짧은 관측 기간의 극단값을 보정</li>
-          </ul><ul class="en"><li><b>Inflow simulation</b>: With no access to a real database, built a simulator that writes the 20% of transactions not used for training (15 per second) and daily marketing spend (one day every 2 seconds) into SQLite</li> <li><b>Response speed</b>: A 100-second timer recalculates only open pages. The model is trained once at app start, and updates only run predictions</li> <li><b>Retraining condition</b>: When the incoming marketing spend distribution drifts from the reference and the <span class="nw">Jensen-Shannon</span> distance exceeds 0.1, LightGBM retrains in the background and replaces the current version</li> <li><b>Marketing spend forecast</b>: Forecast only the online cost, which changes daily, with LightGBM (values from 1, 2, 3, 7, and 14 days earlier, 7- and 14-day means and ranges, day of week); used the latest value for the offline cost, which is fixed weekly</li> <li><b>CLV correction</b>: 854 of the final 1,468 customers were observed for 2 days or less, and annualizing their purchase rate inflates CLV, so outliers from short observation periods were corrected</li></ul>
+            <li><b>CLV 계산</b>: 구매일 단위로 BG/NBD가 향후 구매 횟수와 활동 확률을, Gamma-Gamma가 1회 구매액을 추정해 향후 12개월 CLV 계산 (할인율 월 1%). 첫 화면 표에 CLV 상위 고객과 예측 이탈률을 함께 보여, 거래 유입에 따라 고객 가치가 바뀌거나 고가치 고객의 이탈률이 달라지는 것을 관리자가 바로 확인</li>
+          </ul><ul class="en"><li><b>Inflow simulation</b>: With no access to a real database, built a simulator that writes the 20% of transactions not used for training (15 per second) and daily marketing spend (one day every 2 seconds) into SQLite</li> <li><b>Response speed</b>: A 100-second timer recalculates only open pages. The model is trained once at app start, and updates only run predictions</li> <li><b>Retraining condition</b>: When the incoming marketing spend distribution drifts from the reference and the <span class="nw">Jensen-Shannon</span> distance exceeds 0.1, LightGBM retrains in the background and replaces the current version</li> <li><b>Marketing spend forecast</b>: Forecast only the online cost, which changes daily, with LightGBM (values from 1, 2, 3, 7, and 14 days earlier, 7- and 14-day means and ranges, day of week); used the latest value for the offline cost, which is fixed weekly</li> <li><b>CLV</b>: BG/NBD estimates future purchases and the probability of being active per purchase day, and Gamma-Gamma estimates spend per purchase, giving 12-month CLV (1% monthly discount). The home table lists top-CLV customers with their predicted churn probability, so managers can see customer value shift as transactions arrive and spot unusual churn among high-value customers</li></ul>
 
           <p class="abbr ko"><b>* JS 거리</b>: Jensen-Shannon distance, 두 분포가 얼마나 다른지를 0~1로 나타내는 값</p><p class="abbr en"><b>* JS distance</b>: Jensen-Shannon distance, a 0–1 measure of how different two distributions are</p>
 
@@ -1323,9 +1324,9 @@ footer a{color:var(--t2)}
         <dt><span class="ko">수행 역할</span><span class="en">My role</span></dt>
         <dd>
           <ul class="ko">
-            <li><b>담당</b>: 유입 시뮬레이터, 마케팅비 예측, CLV 계산과 보정, 재학습 구조</li>
+            <li><b>담당</b>: 유입 시뮬레이터, 마케팅비 예측, CLV 계산, 재학습 구조</li>
             <li><b>공동 작업</b>: 데이터 선정과 테이블 통합</li>
-          </ul><ul class="en"><li><b>My part</b>: Inflow simulator, marketing spend forecast, CLV calculation and correction, retraining setup</li> <li><b>Shared work</b>: Data selection and table merging</li></ul>
+          </ul><ul class="en"><li><b>My part</b>: Inflow simulator, marketing spend forecast, CLV calculation, retraining setup</li> <li><b>Shared work</b>: Data selection and table merging</li></ul>
         </dd>
         <dt><span class="ko">결과</span><span class="en">Results</span></dt>
         <dd>
@@ -1365,7 +1366,7 @@ footer a{color:var(--t2)}
       <div class="stats three">
         <div class="stat"><b>84.0%&nbsp;→&nbsp;0%</b><span class="ko">top5 중 다른 모델 설명서 비율 (품목 필터만&nbsp;→&nbsp;기기 필터)</span><span class="en">Other models' manuals in the top 5 (category filter only&nbsp;→&nbsp;device filter)</span></div>
         <div class="stat"><b>0.637&nbsp;→&nbsp;0.909</b><span class="ko">검색 R@5, BM25&nbsp;→&nbsp;최종 구성 (판정한 후보 안의 정답 기준)</span><span class="en">Retrieval R@5, BM25&nbsp;→&nbsp;final setup (based on gold chunks among judged candidates)</span></div>
-        <div class="stat"><b>0.861</b><span class="ko">답변의 필수 사실 포함률 (154문항, LLM 판정)</span><span class="en">Required facts included in answers (154 questions, LLM-judged)</span></div>
+        <div class="stat"><b>0.850</b><span class="ko">답변의 필수 사실 포함률 (154문항, LLM 판정)</span><span class="en">Required facts included in answers (154 questions, LLM-judged)</span></div>
       </div>
       <dl class="steps">
         <dt><span class="ko">문제</span><span class="en">Problem</span></dt>
@@ -1398,8 +1399,8 @@ footer a{color:var(--t2)}
           <ul class="ko">
             <li>기기 필터를 검색 단계 안에 넣으면 다른 모델 설명서가 top5에서 사라짐. 후보를 먼저 뽑고 나중에 거르는 기본 설정은 R@5가 0.514에 그침</li>
             <li>설명서에 없는 내용<span class="nw">(예: 수리비)은</span> 그렇다고 밝히고, 삼성 공식 웹사이트 검색 결과를 출처와 함께 따로 보여 주도록 구현</li>
-            <li>답변 평가(154문항): 필수 사실 포함률 0.861 [0.816, 0.904], 설명서로 답할 질문을 웹으로 잘못 넘긴 경우 14건. 사람이 확인한 답 40개 중 설명서에 없는 주장이 든 답은 0개</li>
-          </ul><ul class="en"><li>Putting the device filter inside the retrieval step removed other models' manuals from the top 5. The default setup, which retrieves candidates first and filters afterward, reached only 0.514 R@5</li> <li>For content not in the manual <span class="nw">(e.g., repair costs),</span> the chatbot says so and shows results from Samsung's official website separately, with sources</li> <li>Answer evaluation (154 questions): required-fact inclusion 0.861 [0.816, 0.904]; 14 questions the manual could answer were wrongly sent to web search. Of 40 answers checked by a person, 0 contained claims not in the manual</li></ul>
+            <li>답변 평가(154문항): 필수 사실 포함률 0.850 [0.802, 0.893], 설명서로 답할 질문을 웹으로 잘못 넘긴 경우 17건. 사람이 확인한 답 40개 중 설명서에 없는 주장이 든 답은 0개</li>
+          </ul><ul class="en"><li>Putting the device filter inside the retrieval step removed other models' manuals from the top 5. The default setup, which retrieves candidates first and filters afterward, reached only 0.514 R@5</li> <li>For content not in the manual <span class="nw">(e.g., repair costs),</span> the chatbot says so and shows results from Samsung's official website separately, with sources</li> <li>Answer evaluation (154 questions): required-fact inclusion 0.850 [0.802, 0.893]; 17 questions the manual could answer were wrongly sent to web search. Of 40 answers checked by a person, 0 contained claims not in the manual</li></ul>
           <div class="figs">
             <figure>
               <a class="zoom" href="assets/fig/rag-answer.png"><img src="assets/fig/rag-answer.png" alt="" loading="lazy" width="1600" height="1125"></a>
@@ -1508,7 +1509,7 @@ footer a{color:var(--t2)}
 
     <article class="proj" id="p6-2">
       <h3><span class="no">6-2</span>A Comparative Analysis of ESG Concepts in Home Economics Departments in Korea and Japan: Text Mining of Department Websites</h3>
-      <p class="h3-sub ko">한국·일본 가정학 계열 학과의 ESG 개념 비교 분석: 학과 홈페이지 텍스트 마이닝</p><p class="h3-sub en">A Comparative Analysis of ESG Concepts in Home Economics Departments in Korea and Japan: Text Mining of Department Websites</p>
+      <p class="h3-sub ko">한일 가정학 계열 학과 홈페이지의 ESG 개념 비교: 텍스트 마이닝을 중심으로</p><p class="h3-sub en">A Comparative Analysis of ESG Concepts in Home Economics Departments in Korea and Japan: Text Mining of Department Websites</p>
       <p class="meta"><span class="ko">ICES 2026 국제학술대회 · 제2저자 · 2026.04~2026.08</span><span class="en">ICES 2026 International Conference · Second author · 2026.04–2026.08</span></p>
 
       <p class="links"><span class="chip">Python</span><span class="chip"><span class="nw">gpt-4o-mini</span></span><span class="chip">kss</span> <a class="gh" href="https://github.com/hyun8838/korea-japan-esg-analysis" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><code>hyun8838/korea-japan-esg-analysis</code><span class="gh-arrow" aria-hidden="true">↗</span></a></p>
