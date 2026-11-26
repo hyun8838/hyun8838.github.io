@@ -225,6 +225,7 @@ h2 .en-eyebrow{display:block;margin-bottom:4px;font-size:13px;line-height:1.5;fo
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .stats.three{grid-template-columns:repeat(3,1fr)}
 .stats.two{grid-template-columns:repeat(2,1fr)}
+.mk-types td:nth-child(1),.mk-types td:nth-child(3){white-space:nowrap}
 .stat{background:var(--soft);border-radius:16px;padding:20px;color:inherit;display:block}
 .stat b{display:block;font-size:28px;font-weight:600;line-height:1.2;color:var(--h)}
 .stat span{display:block;margin-top:8px;font-size:14px;line-height:1.55;color:var(--t2)}
@@ -561,7 +562,7 @@ footer a{color:var(--t2)}
       <div class="rows">
 
         <p class="group-label"><span class="ko">졸업 후 · 개인 프로젝트, 연구 의뢰, 논문</span><span class="en">After graduation · Personal projects, research commissions, papers</span></p>
-        <div class="row"><span class="when">2026.09~2026.10</span><div class="what">
+        <div class="row"><span class="when">2026.09~2026.11</span><div class="what">
           <p class="tags"><span class="tag type" data-kind="project"><span class="ko">프로젝트</span><span class="en">Project</span></span><span class="tag"><span class="ko">개인</span><span class="en">Personal</span></span></p>
           <strong><span class="ko">갤럭시 기기별 사용설명서 RAG 챗봇</span><span class="en">Galaxy Device-Specific User Manual RAG Chatbot</span></strong>
           <ul class="dots ko"><li>삼성 공식 설명서와 자가수리 가이드 120개를 기기별 검색 범위로 나누고 검색 구성 13개를 비교, R@5&nbsp;0.637&nbsp;→&nbsp;0.909 (BM25&nbsp;→&nbsp;최종 구성)</li><li>기기 필터로 top5의 다른 모델 설명서 비율 84.0%&nbsp;→&nbsp;0%</li></ul><ul class="dots en"><li>Split 120 official Samsung manuals and self-repair guides into per-device search scopes and compared 13 retrieval setups: R@5&nbsp;0.637&nbsp;→&nbsp;0.909 (BM25&nbsp;→&nbsp;final setup)</li><li>With the device filter, other models' manuals in the top 5 fell from 84.0%&nbsp;→&nbsp;0%</li></ul>
@@ -569,7 +570,7 @@ footer a{color:var(--t2)}
           <p class="row-tools"><span class="chip">Python</span><span class="chip">LangChain</span><span class="chip">Chroma</span><span class="chip">RAGAS</span></p>
             <p class="abbr row-abbr ko"><b>* R@5</b>: 질문별 정답 근거 중 상위 5개 검색 결과 안에 든 비율의 평균</p><p class="abbr row-abbr en"><b>* R@5</b>: average share of each question's gold chunks (manual passages) that appear in the top 5 search results</p>
         </div><a class="ref go-detail" href="#p5-2">5-2 →</a></div>
-        <div class="row"><span class="when">2026</span><div class="what">
+        <div class="row"><span class="when">2026.04~2026.08</span><div class="what">
           <p class="tags"><span class="tag type" data-kind="paper"><span class="ko">논문</span><span class="en">Paper</span></span><span class="tag">ICES 2026</span><span class="tag"><span class="ko">제2저자</span><span class="en">Second author</span></span></p>
           <strong>A Comparative Analysis of ESG Concepts in Home Economics Departments in Korea and Japan: Text Mining of Department Websites</strong>
           <span class="sub ko">국제학술대회 · 분석 설계, 데이터 수집·분류, 분석, 결과 해석 담당</span><span class="sub en">International conference · Analysis design, data collection and classification, analysis, and interpretation</span>
@@ -641,7 +642,7 @@ footer a{color:var(--t2)}
           <div class="row"><span class="when">2024.06~2024.07</span><div class="what">
             <p class="tags"><span class="tag type" data-kind="contest"><span class="ko">공모전</span><span class="en">Competition</span></span><span class="tag"><span class="ko">2024 빅콘테스트</span><span class="en">2024 BigContest</span></span><span class="tag"><span class="ko">2인 팀</span><span class="en">Team of 2</span></span></p>
             <strong><span class="ko">OD·STAY 데이터를 활용한 전통시장 유형별 활성화 방안</span><span class="en">Traditional Market Typology by Movement and Stay Demand</span></strong>
-            <ul class="dots ko"><li>SKT 이동·체류 데이터와 공공 자료를 결합해 전국 830개 시장을 4유형으로 분류</li><li>유형별 시범 방안과 현장에서 수집할 판정 지표 제안</li></ul><ul class="dots en"><li>Combined SKT movement and stay data with public data to classify 830 markets nationwide into 4 types</li><li>Proposed a pilot plan for each type and on-site metrics to judge it</li></ul>
+            <ul class="dots ko"><li>SKT 이동·체류 데이터와 공공 자료를 결합해 전국 869개 시장을 4유형으로 분류</li><li>유형별 시범 방안과 현장에서 수집할 판정 지표 제안</li></ul><ul class="dots en"><li>Combined SKT movement and stay data with public data to classify 869 markets nationwide into 4 types</li><li>Proposed a pilot plan for each type and on-site metrics to judge it</li></ul>
 
             <p class="row-tools"><span class="chip">Python</span><span class="chip">GeoPandas</span><span class="chip">scikit-learn</span></p>
           </div><a class="ref go-detail" href="#p3-1">3-1 →</a></div>
@@ -649,7 +650,7 @@ footer a{color:var(--t2)}
             <p class="tags"><span class="tag type" data-kind="project"><span class="ko">프로젝트</span><span class="en">Project</span></span><span class="tag"><span class="ko">대학원 수업</span><span class="en">Graduate course</span></span><span class="tag"><span class="ko">6인 팀</span><span class="en">Team of 6</span></span></p>
             <strong><span class="ko">MLOps 기반 이커머스 고객·마케팅 모니터링 대시보드</span><span class="en">MLOps-Based E-commerce Customer &amp; Marketing Monitoring Dashboard</span></strong>
             <span class="sub ko">유입 시뮬레이터·마케팅비 예측·CLV·재학습 구조 담당</span><span class="sub en">My part: inflow simulator, marketing spend forecast, CLV, retraining setup</span>
-            <ul class="dots ko"><li>마케팅비 예측 MAE 550.5(전일 값 예측 853.4, 시연 화면 기록값)</li><li>분포 변화 시 자동 재학습 구조 구현, 인위적으로 키운 입력에서 작동 확인</li></ul><ul class="dots en"><li>Marketing spend forecast MAE 550.5 (previous-day baseline 853.4; values recorded on the demo screen)</li><li>Built automatic retraining on distribution shift and confirmed it works with artificially inflated input</li></ul>
+            <ul class="dots ko"><li>마케팅비 예측 MAE 550.5(전일 값 예측 853.4)</li><li>분포 변화 시 자동 재학습 구조 구현, 인위적으로 키운 입력에서 작동 확인</li></ul><ul class="dots en"><li>Marketing spend forecast MAE 550.5 (previous-day baseline 853.4)</li><li>Built automatic retraining on distribution shift and confirmed it works with artificially inflated input</li></ul>
 
           <p class="row-tools"><span class="chip">Python</span><span class="chip">Dash</span><span class="chip">LightGBM</span><span class="chip">SQLite</span></p>
 
@@ -809,7 +810,7 @@ footer a{color:var(--t2)}
       <div class="stats three">
         <div class="stat"><b>60.33%</b><span class="ko">문자를 받지 않고도 구매한 고객 비율 (구매 확률 순 발송이 어차피 살 고객에게 가는 이유)</span><span class="en">Share of customers who bought without receiving the SMS (why sending by purchase probability reaches customers who would buy anyway)</span></div>
         <div class="stat"><b>+7.37<span class="pp"></span></b><span class="ko">점수 상위 30%의 문자 효과. 전체(+3.32%p)의 약 2.2배</span><span class="en">SMS effect in the top 30% by score, about 2.2× the overall effect (+3.32%p)</span></div>
-        <div class="stat"><b>3</b><span class="ko">보정 후에도 문자 효과 차이가 유의한 고객군. 다음 실험의 층화 변수로 제안</span><span class="en">Customer segments whose SMS-effect gap stays significant after multiple-comparison correction; proposed as stratification variables for the next experiment</span></div>
+        <div class="stat"><b>3</b><span class="ko">세 가지 검증(절대 차이·상대 차이·공변량 통제 회귀)에서 모두 문자 효과 차이의 95% 신뢰구간이 0을 벗어난 고객군. 다음 실험의 층화 변수로 제안</span><span class="en">Segments whose SMS-effect gap had a 95% CI excluding 0 on all three checks (absolute difference, relative difference, covariate-adjusted regression); proposed as strata for the next experiment</span></div>
       </div>
       <dl class="steps">
         <dt><span class="ko">문제</span><span class="en">Problem</span></dt>
@@ -847,9 +848,9 @@ footer a{color:var(--t2)}
           <table class="tbl">
             <thead><tr><th><span class="ko">사후 탐색 고객군</span><span class="en">Post-hoc segments</span></th><th><span class="ko">문자 효과의 격차</span><span class="en">SMS-effect gap</span></th><th><span class="ko">검증 결과</span><span class="en">Validation result</span></th></tr></thead>
             <tbody>
-              <tr><td><span class="ko">구매 카테고리 10개 이하 vs 15개 이상</span><span class="en">10 or fewer purchase categories vs 15 or more</span></td><td class="num">+5.3<span class="pp"></span></td><td><span class="ko">보정 후에도 유의</span><span class="en">Significant after multiple-comparison correction</span></td></tr>
-              <tr><td><span class="ko">카드 발급 368일 이하 vs 583일 초과</span><span class="en">Card tenure of 368 days or less vs more than 583 days</span></td><td class="num">+2.9<span class="pp"></span></td><td><span class="ko">보정 후에도 유의 (368일 이하 +4.3 · 368~583일 +4.3 · 583일 초과 +1.3%p)</span><span class="en">Significant after multiple-comparison correction (368 days or less +4.3 · 368–583 days +4.3 · more than 583 days +1.3%p)</span></td></tr>
-              <tr><td><span class="ko">익스프레스 포인트 사용 vs 미사용</span><span class="en">Express points used vs not used</span></td><td class="num">+2.8<span class="pp"></span></td><td><span class="ko">보정 후에도 유의</span><span class="en">Significant after multiple-comparison correction</span></td></tr>
+              <tr><td><span class="ko">구매 카테고리 10개 이하 vs 15개 이상</span><span class="en">10 or fewer purchase categories vs 15 or more</span></td><td class="num">+5.3<span class="pp"></span></td><td><span class="ko">견고</span><span class="en">Robust</span></td></tr>
+              <tr><td><span class="ko">카드 발급 368일 이하 vs 583일 초과</span><span class="en">Card tenure of 368 days or less vs more than 583 days</span></td><td class="num">+2.9<span class="pp"></span></td><td><span class="ko">견고 (368일 이하 +4.3 · 368~583일 +4.3 · 583일 초과 +1.3%p)</span><span class="en">Robust (368 days or less +4.3 · 368–583 days +4.3 · more than 583 days +1.3%p)</span></td></tr>
+              <tr><td><span class="ko">익스프레스 포인트 사용 vs 미사용</span><span class="en">Express points used vs not used</span></td><td class="num">+2.8<span class="pp"></span></td><td><span class="ko">견고 · 다중비교 보정 후에도 유지</span><span class="en">Robust; holds after multiple-comparison correction</span></td></tr>
               <tr><td><span class="ko">최근 90일 구매액 · 구매 횟수가 적은 고객</span><span class="en">Customers with low purchase amount and count in the last 90 days</span></td><td class="num">+4.3 · +3.6<span class="pp"></span></td><td><span class="ko">조건부 (다른 변수를 통제하면 0과의 차이가 유의하지 않음)</span><span class="en">Conditional (not significantly different from 0 when other variables are controlled)</span></td></tr>
               <tr><td><span class="ko">65세 이상 vs 18~34세</span><span class="en">Age 65+ vs 18–34</span></td><td class="num">+2.8<span class="pp"></span></td><td><span class="ko">약함 (다중비교 보정 후 0과의 차이가 유의하지 않음)</span><span class="en">Weak (not significantly different from 0 after multiple-comparison correction)</span></td></tr>
             </tbody>
@@ -864,7 +865,7 @@ footer a{color:var(--t2)}
             </figure>
             <figure>
               <a class="zoom" href="assets/fig/x5-segment.png"><img src="assets/fig/x5-segment.png" alt="" loading="lazy" width="1290" height="660"></a>
-              <figcaption><span class="ko"><b>그림 2-2-2. 고객군별 문자 효과 격차</b>막대 색은 검증 결과. 진한 빨강은 보정 후에도 유의, 연한 빨강은 일부 조건에서만 유의, 회색은 근거 부족</span><span class="en"><b>Figure 2-2-2. SMS-effect gap by customer segment</b>Bar color shows the validation result: dark red is significant after multiple-comparison correction, light red is significant only under some conditions, gray lacks evidence</span></figcaption>
+              <figcaption><span class="ko"><b>그림 2-2-2. 고객군별 문자 효과 격차</b>막대 색은 검증 결과. 진한 빨강은 견고(세 검증 모두 유의), 연한 빨강은 조건부(일부 검증만 유의), 회색은 약함(보정 후 유의하지 않음). 오차막대는 보정 전 95% 신뢰구간</span><span class="en"><b>Figure 2-2-2. SMS-effect gap by customer segment</b>Bar color shows the validation result: dark red is robust (significant on all three checks), light red is conditional (significant on some checks only), gray is weak (not significant after correction). Error bars are 95% CIs before correction</span></figcaption>
             </figure>
           </div>
         </dd>
@@ -872,8 +873,8 @@ footer a{color:var(--t2)}
         <dd>
           <ul class="ko">
             <li><b>검증 실험</b>: 다음 캠페인에서 점수 상위 30%와 나머지 70% 안에서 각각 발송·미발송을 무작위로 나눠, 상위 30%의 차이가 새 고객에게서도 나오는지 확인</li>
-            <li><b>층화 무작위 배정</b>: 보정 후에도 유의했던 세 고객군을 층화 변수로 두고, 사전에 정한 가설로 검증</li>
-          </ul><ul class="en"><li><b>Follow-up experiment</b>: In the next campaign, randomly split send and no-send within both the top 30% and the remaining 70% by score, to check whether the top-30% gap holds for new customers</li> <li><b>Stratified randomization</b>: Use the three segments that stayed significant after multiple-comparison correction as strata and test them against pre-specified hypotheses</li></ul>
+            <li><b>층화 무작위 배정</b>: 견고 판정을 받은 세 고객군을 층화 변수로 두고, 사전에 정한 가설로 검증</li>
+          </ul><ul class="en"><li><b>Follow-up experiment</b>: In the next campaign, randomly split send and no-send within both the top 30% and the remaining 70% by score, to check whether the top-30% gap holds for new customers</li> <li><b>Stratified randomization</b>: Use the three segments judged robust as strata and test them against pre-specified hypotheses</li></ul>
 
         </dd>
         <dt><span class="ko">한계</span><span class="en">Limitations</span></dt>
@@ -892,7 +893,7 @@ footer a{color:var(--t2)}
   <!-- =================== 03 수요 발굴·소비자 인사이트 =================== -->
   <section class="panel" id="context" role="tabpanel" aria-labelledby="t-context" hidden>
     <h2><span class="en-eyebrow">03</span><span class="ko">시장·소비자 반응</span><span class="en">Markets &amp; Consumer Voice</span></h2>
-    <div class="lead chapter-intro"><p class="ci-label"><span class="ko">챕터 요약</span><span class="en">Chapter summary</span></p><p class="ci-head"><span class="ko">구매 기록만으로는 보이지 않는 이유를, 흩어진 자료와 소비자가 남긴 글에서 찾았습니다.</span><span class="en">I looked for reasons that purchase records alone can't show, in scattered data and in what consumers write.</span></p><p class="ci-body"><span class="ko">전통시장 과제에서는 SKT 이동·체류 데이터와 공공 자료를 결합해 830개 시장을 4유형으로 나눴습니다. 행정동 단위 자료만으로는 효과를 판정할 수 없어, 시범 구역에서 직접 수집할 판정 지표까지 제안했습니다. 의류관리기·무선청소기 VOC 분석에서는 기능 평가 대신 후기 속 사용 장면을 따라가, 제품이 어디서 어떻게 쓰이는지 찾았습니다. 패션 유튜브 댓글 분석에서는 시청자가 남긴 반응을 토픽별로 나눠 연구 자료로 정리했습니다.</span><span class="en">For the traditional market project, we combined SKT movement and stay data with public data and split 830 markets into 4 types. District-level data alone could not judge the effect, so we also proposed metrics to collect directly in pilot areas. In the home appliance VOC analysis, we followed usage scenes in reviews rather than feature ratings to find where and how products are used. In the fashion YouTube comment analysis, I grouped viewer reactions by topic and organized them as research material.</span></p><nav class="ci-jump" aria-label="Projects in this chapter"><a href="#p3-1"><b>3-1</b><span class="ko">OD·STAY 데이터를 활용한 전통시장 유형별 활성화 방안</span><span class="en">Traditional Market Typology by Movement and Stay Demand, with Revitalization Plans</span><i aria-hidden="true">↓</i></a><a href="#p3-2"><b>3-2</b><span class="ko">LG전자 의류관리기·무선청소기 VOC 분석</span><span class="en">Home Appliance VOC Analysis</span><i aria-hidden="true">↓</i></a><a href="#p3-3"><b>3-3</b><span class="ko">패션 유튜브 댓글 반응 분석</span><span class="en">Fashion YouTube Comment Analysis</span><i aria-hidden="true">↓</i></a></nav></div>
+    <div class="lead chapter-intro"><p class="ci-label"><span class="ko">챕터 요약</span><span class="en">Chapter summary</span></p><p class="ci-head"><span class="ko">구매 기록만으로는 보이지 않는 이유를, 흩어진 자료와 소비자가 남긴 글에서 찾았습니다.</span><span class="en">I looked for reasons that purchase records alone can't show, in scattered data and in what consumers write.</span></p><p class="ci-body"><span class="ko">전통시장 과제에서는 SKT 이동·체류 데이터와 공공 자료를 결합해 869개 시장을 4유형으로 나눴습니다. 행정동 단위 자료만으로는 효과를 판정할 수 없어, 시범 구역에서 직접 수집할 판정 지표까지 제안했습니다. 의류관리기·무선청소기 VOC 분석에서는 기능 평가 대신 후기 속 사용 장면을 따라가, 제품이 어디서 어떻게 쓰이는지 찾았습니다. 패션 유튜브 댓글 분석에서는 시청자가 남긴 반응을 토픽별로 나눠 연구 자료로 정리했습니다.</span><span class="en">For the traditional market project, we combined SKT movement and stay data with public data and split 869 markets into 4 types. District-level data alone could not judge the effect, so we also proposed metrics to collect directly in pilot areas. In the home appliance VOC analysis, we followed usage scenes in reviews rather than feature ratings to find where and how products are used. In the fashion YouTube comment analysis, I grouped viewer reactions by topic and organized them as research material.</span></p><nav class="ci-jump" aria-label="Projects in this chapter"><a href="#p3-1"><b>3-1</b><span class="ko">OD·STAY 데이터를 활용한 전통시장 유형별 활성화 방안</span><span class="en">Traditional Market Typology by Movement and Stay Demand, with Revitalization Plans</span><i aria-hidden="true">↓</i></a><a href="#p3-2"><b>3-2</b><span class="ko">LG전자 의류관리기·무선청소기 VOC 분석</span><span class="en">Home Appliance VOC Analysis</span><i aria-hidden="true">↓</i></a><a href="#p3-3"><b>3-3</b><span class="ko">패션 유튜브 댓글 반응 분석</span><span class="en">Fashion YouTube Comment Analysis</span><i aria-hidden="true">↓</i></a></nav></div>
 
     <article class="proj" id="p3-1">
       <h3><span class="no">3-1</span><span class="ko">OD·STAY 데이터를 활용한 전통시장 유형별 활성화 방안</span><span class="en">Traditional Market Typology by Movement and Stay Demand, with Revitalization Plans</span></h3>
@@ -901,9 +902,9 @@ footer a{color:var(--t2)}
       <p class="tldr ko">시장마다 찾아오는 이유가 달라 방안 하나로는 맞지 않는다고 보고, 전국 전통시장을 수요 유형으로 나눠 유형별 시범 방안과 현장 판정 지표를 제안</p><p class="tldr en">Markets draw people for different reasons, so one plan would not fit them all. We grouped traditional markets nationwide by demand type and proposed a pilot plan and on-site metrics for each type</p>
 
       <div class="stats three">
-        <div class="stat"><b>830&nbsp;→&nbsp;4</b><span class="ko">전국 전통시장을 이동·체류 수요로 나눈 유형 수</span><span class="en">Types of traditional markets nationwide, grouped by movement and stay demand</span></div>
-        <div class="stat"><b class="ko">78% 이상</b><b class="en">78%+</b><span class="ko">주거 귀가형 신림: 네 동 모두 도착 중 귀가 목적 (전국 55.7%)</span><span class="en">Residential homecoming type, Sillim: share of arrivals for going home, all four dongs (national 55.7%)</span></div>
-        <div class="stat"><b>40.7%</b><span class="ko">쇼핑 밀집형 국제시장권: 도착 중 쇼핑·여가 목적 (전국 5.9%)</span><span class="en">Shopping cluster type, Gukje Market area: share of arrivals for shopping and leisure (national 5.9%)</span></div>
+        <div class="stat"><b>869&nbsp;→&nbsp;4</b><span class="ko">전국 전통시장을 이동·체류 수요로 나눈 유형 수</span><span class="en">Types of traditional markets nationwide, grouped by movement and stay demand</span></div>
+        <div class="stat"><b class="ko">78% 이상</b><b class="en">78%+</b><span class="ko">주거 귀가형 신림: 세 동 모두 도착 중 귀가 목적 (전국 55.8%)</span><span class="en">Residential homecoming type, Sillim: share of arrivals for going home, all three dongs (national 55.8%)</span></div>
+        <div class="stat"><b>40.7%</b><span class="ko">쇼핑 밀집형 국제시장권: 도착 중 쇼핑·여가 목적 (전국 5.7%)</span><span class="en">Shopping cluster type, Gukje Market area: share of arrivals for shopping and leisure (national 5.7%)</span></div>
       </div>
       <dl class="steps">
         <dt><span class="ko">문제</span><span class="en">Problem</span></dt>
@@ -922,9 +923,9 @@ footer a{color:var(--t2)}
             <li><b>자료 통합</b>: 여러 기관에 흩어진 시장·점포, 주차장·버스정류장·도시철도역·대규모점포 위치, 주민등록인구 자료를 하나의 테이블로 통합하고 OD·STAY와 행정동 코드로 연결</li>
             <li><b>관측 기간</b>: 2023.09.01~2023.10.15 중 연휴·공휴일을 뺀 38일(평일 26일, 주말 12일)</li>
             <li><b>지표 산출</b>: OD 이동 지표, 주민 연령 구성, 시장과 배후지의 코사인 유사도를 계산</li>
-            <li><b>1차 분류</b>: 변수 묶음 5개(이동·체류, 시장 정보, 접근시간, 배후지, 인근 시장 관계)를 묶음별로 PCA로 요약하고, 주성분 30개로 K-Means를 돌려 외곽형 204곳과 도심형 626곳으로 분류(K=2, 실루엣 계수 0.285)</li>
+            <li><b>1차 분류</b>: 변수 묶음 5개(이동·체류, 시장 정보, 접근시간, 배후지, 인근 시장 관계)를 묶음별로 PCA로 요약하고, 주성분 30개로 K-Means를 돌려 외곽형 206곳과 도심형 663곳으로 분류(K=2, 실루엣 계수 0.290)</li>
             <li><b>2차 분류</b>: 도심형에는 관광형과 생활형 성격이 섞여 있다고 보고, 아키타입 분석으로 원형 3개를 찾아 시장마다 비중이 가장 큰 원형에 배정</li>
-          </ul><ul class="en"><li><b>Data integration</b>: Merged market and store data, locations of parking lots, bus stops, urban rail stations, and large retail stores, and resident population data, scattered across several agencies, into one table linked to OD and STAY by administrative district code</li> <li><b>Observation period</b>: 38 days between 2023.09.01 and 2023.10.15, excluding holidays (26 weekdays, 12 weekend days)</li> <li><b>Metrics</b>: Calculated OD movement metrics, resident age composition, and cosine similarity between each market and its catchment area</li> <li><b>First-stage grouping</b>: Summarized 5 variable groups (movement and stay, market information, access time, catchment, relationship with nearby markets) with PCA per group, then ran K-Means on 30 principal components to split markets into 204 outskirts and 626 urban markets (K=2, silhouette 0.285)</li> <li><b>Second-stage grouping</b>: The urban group mixed tourist and everyday traits, so archetypal analysis found 3 archetypes and each market went to the archetype with its largest weight</li></ul>
+          </ul><ul class="en"><li><b>Data integration</b>: Merged market and store data, locations of parking lots, bus stops, urban rail stations, and large retail stores, and resident population data, scattered across several agencies, into one table linked to OD and STAY by administrative district code</li> <li><b>Observation period</b>: 38 days between 2023.09.01 and 2023.10.15, excluding holidays (26 weekdays, 12 weekend days)</li> <li><b>Metrics</b>: Calculated OD movement metrics, resident age composition, and cosine similarity between each market and its catchment area</li> <li><b>First-stage grouping</b>: Summarized 5 variable groups (movement and stay, market information, access time, catchment, relationship with nearby markets) with PCA per group, then ran K-Means on 30 principal components to split markets into 206 outskirts and 663 urban markets (K=2, silhouette 0.290)</li> <li><b>Second-stage grouping</b>: The urban group mixed tourist and everyday traits, so archetypal analysis found 3 archetypes and each market went to the archetype with its largest weight</li></ul>
 
           <p class="abbr ko"><b>* OD</b>: Origin–Destination, 출발지-도착지 이동 데이터 · <b>STAY</b>: 지역별 체류 인구 데이터 · <b>아키타입 분석</b>: 데이터의 극단적 원형 몇 개를 찾고 각 관측을 원형의 조합으로 표현하는 방법</p><p class="abbr en"><b>* OD</b>: Origin–Destination, movement data from origin to destination · <b>STAY</b>: population staying in each area · <b>Archetypal analysis</b>: a method that finds a few extreme prototypes in the data and expresses each observation as a mix of them</p>
 
@@ -939,13 +940,13 @@ footer a{color:var(--t2)}
         <dt><span class="ko">결과</span><span class="en">Results</span></dt>
         <dd>
           <div class="scroll">
-          <table class="tbl">
+          <table class="tbl mk-types">
             <thead><tr><th><span class="ko">유형</span><span class="en">Type</span></th><th class="num"><span class="ko">시장 수</span><span class="en">Markets</span></th><th><span class="ko">대표 시장</span><span class="en">Example market</span></th><th><span class="ko">유형 근거 (대표 시장)</span><span class="en">Type evidence (example market)</span></th><th><span class="ko">시간·여건 근거 (대표 시장)</span><span class="en">Time and setting evidence (example market)</span></th></tr></thead>
             <tbody>
-              <tr><td><span class="ko">외곽형</span><span class="en">Outskirts</span></td><td class="num">204</td><td><span class="ko">구룡포시장</span><span class="en">Guryongpo Market</span></td><td><span class="ko">도착의 35.6%가 여행 목적 (전국 8.2%)</span><span class="en">35.6% of arrivals are for travel (national 8.2%)</span></td><td><span class="ko">주말 일평균 도착이 평일의 2.33배 (전국 1.03배)</span><span class="en">Weekend daily arrivals are 2.33× weekday (national 1.03×)</span></td></tr>
-              <tr><td><span class="ko">독립 근린형</span><span class="en">Standalone neighborhood</span></td><td class="num">255</td><td><span class="ko">중마시장</span><span class="en">Jungma Market</span></td><td><span class="ko">인근 세 동 쇼핑 이동의 84.7%가 중마동행 (전국 16.3%)</span><span class="en">84.7% of shopping trips from three nearby dongs go to Jungma-dong (national 16.3%)</span></td><td><span class="ko">평일 쇼핑 도착의 63.1%가 14~16시 (전국 29.1%)</span><span class="en">63.1% of weekday shopping arrivals fall between 14:00 and 16:00 (national 29.1%)</span></td></tr>
-              <tr><td><span class="ko">주거 귀가형</span><span class="en">Residential homecoming</span></td><td class="num">266</td><td><span class="ko">신림 시장권</span><span class="en">Sillim market area</span></td><td><span class="ko">네 동 모두 귀가가 도착의 78% 이상 (전국 55.7%)</span><span class="en">In all four dongs, going home makes up 78% or more of arrivals (national 55.7%)</span></td><td><span class="ko">평일 귀가 도착 중 19~23시 비중이 네 동 모두 33.0% 이상 (전국 30.8%)</span><span class="en">In all four dongs, 19:00–23:00 makes up 33.0% or more of weekday homecoming arrivals (national 30.8%)</span></td></tr>
-              <tr><td><span class="ko">쇼핑 밀집형</span><span class="en">Shopping cluster</span></td><td class="num">105</td><td><span class="ko">국제시장권</span><span class="en">Gukje Market area</span></td><td><span class="ko">도착의 40.7%가 쇼핑·여가 목적 (전국 5.9%)</span><span class="en">40.7% of arrivals are for shopping and leisure (national 5.9%)</span></td><td><span class="ko">반경 2km 안 시장 19곳 (전국 평균 3.9곳)</span><span class="en">19 markets within a 2 km radius (national average 3.9)</span></td></tr>
+              <tr><td><span class="ko">외곽형</span><span class="en">Outskirts</span></td><td class="num">206</td><td><span class="ko">구룡포시장</span><span class="en">Guryongpo Market</span></td><td><span class="ko">도착의 35.6%가 여행 목적 (전국 8.2%)</span><span class="en">35.6% of arrivals are for travel (national 8.2%)</span></td><td><span class="ko">주말 일평균 도착이 평일의 2.33배 (전국 1.02배)</span><span class="en">Weekend daily arrivals are 2.33× weekday (national 1.02×)</span></td></tr>
+              <tr><td><span class="ko">독립 근린형</span><span class="en">Standalone neighborhood</span></td><td class="num">221</td><td><span class="ko">중마시장</span><span class="en">Jungma Market</span></td><td><span class="ko">반경 5km 안 다른 세 동에서 출발한 쇼핑 이동의 84.5%가 중마동행 (전국 14.7%)</span><span class="en">84.5% of shopping trips from three other dongs within 5 km go to Jungma-dong (national 14.7%)</span></td><td><span class="ko">평일 쇼핑 도착의 63.1%가 14~16시 (전국 29.1%)</span><span class="en">63.1% of weekday shopping arrivals fall between 14:00 and 16:00 (national 29.1%)</span></td></tr>
+              <tr><td><span class="ko">주거 귀가형</span><span class="en">Residential homecoming</span></td><td class="num">311</td><td><span class="ko">신림 시장권</span><span class="en">Sillim market area</span></td><td><span class="ko">세 동 모두 귀가가 도착의 78% 이상 (전국 55.8%)</span><span class="en">In all three dongs, going home makes up 78% or more of arrivals (national 55.8%)</span></td><td><span class="ko">평일 귀가 도착 중 19~23시 비중이 세 동 모두 37% 이상 (전국 30.9%)</span><span class="en">In all three dongs, 19:00–23:00 makes up 37% or more of weekday homecoming arrivals (national 30.9%)</span></td></tr>
+              <tr><td><span class="ko">쇼핑 밀집형</span><span class="en">Shopping cluster</span></td><td class="num">131</td><td><span class="ko">국제시장권</span><span class="en">Gukje Market area</span></td><td><span class="ko">도착의 40.7%가 쇼핑·여가 목적 (전국 5.7%)</span><span class="en">40.7% of arrivals are for shopping and leisure (national 5.7%)</span></td><td><span class="ko">반경 2km 안 시장 20곳 (전국 평균 4.1곳)</span><span class="en">20 markets within a 2 km radius (national average 4.1)</span></td></tr>
             </tbody>
           </table>
           </div>
@@ -953,27 +954,27 @@ footer a{color:var(--t2)}
 
           <div class="figs">
             <figure>
-              <a class="zoom" href="assets/fig/mk-pca.png"><img src="assets/fig/mk-pca.png" alt="" loading="lazy" width="2688" height="1256"></a>
-              <figcaption><span class="ko"><b>그림 3-1-1. 830개 시장의 4유형 분포 (PCA 2차원·3차원)</b>점 색은 유형, 동그라미는 대표 시장. 누적 분산은 2차원 47.0%, 3차원 57.7%</span><span class="en"><b>Figure 3-1-1. 4-type distribution of 830 markets (PCA, 2D and 3D)</b>Dot color is type; circles mark example markets. Cumulative variance is 47.0% in 2D and 57.7% in 3D</span></figcaption>
+              <a class="zoom" href="assets/fig/mk-pca.png"><img src="assets/fig/mk-pca.png" alt="" loading="lazy" width="2694" height="1260"></a>
+              <figcaption><span class="ko"><b>그림 3-1-1. 869개 시장의 4유형 분포 (PCA 2차원·3차원)</b>점 색은 유형, 동그라미는 대표 시장. 누적 분산은 2차원 47.2%, 3차원 57.7%</span><span class="en"><b>Figure 3-1-1. 4-type distribution of 869 markets (PCA, 2D and 3D)</b>Dot color is type; circles mark example markets. Cumulative variance is 47.2% in 2D and 57.7% in 3D</span></figcaption>
             </figure>
             <figure>
-              <a class="zoom" href="assets/fig/mk-sillim.png"><img src="assets/fig/mk-sillim.png" alt="" loading="lazy" width="1949" height="698"></a>
-              <figcaption><span class="ko"><b>그림 3-1-2. 신림 시장권 네 동의 귀가 목적 도착(OD)·체류(STAY)</b>회색 막대는 전국 평균. 네 동 모두 도착과 체류의 78% 이상이 귀가 목적</span><span class="en"><b>Figure 3-1-2. Homecoming arrivals (OD) and stays (STAY) in the four Sillim dongs</b>Gray bars are national averages. In all four dongs, 78% or more of arrivals and stays are for going home</span></figcaption>
+              <a class="zoom" href="assets/fig/mk-sillim.png"><img src="assets/fig/mk-sillim.png" alt="" loading="lazy" width="1948" height="698"></a>
+              <figcaption><span class="ko"><b>그림 3-1-2. 신림 시장권 세 동의 귀가 목적 도착(OD)·체류(STAY)</b>회색 막대는 전국 평균. 세 동 모두 귀가가 도착의 78% 이상, 체류의 72% 이상</span><span class="en"><b>Figure 3-1-2. Homecoming arrivals (OD) and stays (STAY) in the three Sillim dongs</b>Gray bars are national averages. In all three dongs, going home makes up 78% or more of arrivals and 72% or more of stays</span></figcaption>
             </figure>
             <figure>
               <a class="zoom" href="assets/fig/mk-gukje.png"><img src="assets/fig/mk-gukje.png" alt="" loading="lazy" width="2231" height="1260"></a>
-              <figcaption><span class="ko"><b>그림 3-1-3. 국제시장 반경 2km 안 시장 19곳과 쇼핑 이동</b>빨강은 국제시장, 주황은 약 0.5km 안 공동 시범 대상 7곳. 쇼핑 이동의 41.1%가 2km 안에서 출발(전국 25.1%)</span><span class="en"><b>Figure 3-1-3. 19 markets within 2 km of Gukje Market, and shopping trips</b>Red is Gukje Market; orange marks the 7 joint-pilot markets within about 0.5 km. 41.1% of shopping trips start within 2 km (national 25.1%)</span></figcaption>
+              <figcaption><span class="ko"><b>그림 3-1-3. 국제시장 반경 2km 안 시장 20곳과 쇼핑 이동</b>빨강은 국제시장, 주황은 약 0.5km 안 공동 시범 대상 7곳. 쇼핑 이동의 41.1%가 2km 안에서 출발(전국 24.1%)</span><span class="en"><b>Figure 3-1-3. 20 markets within 2 km of Gukje Market, and shopping trips</b>Red is Gukje Market; orange marks the 7 joint-pilot markets within about 0.5 km. 41.1% of shopping trips start within 2 km (national 24.1%)</span></figcaption>
             </figure>
           </div>
         </dd>
         <dt><span class="ko">다음 액션</span><span class="en">Next steps</span></dt>
         <dd>
           <ul class="ko">
-            <li><b>구룡포</b>: 장이 서지 않는 주말 11~16시에 문 여는 점포를 여행객에게 안내. 영업 점포 수와 점포 매출로 판정</li>
+            <li><b>구룡포</b>: 장이 서지 않는 주말 11~16시에 문 여는 점포를 주말 방문객에게 안내. 영업 점포 수와 점포 매출로 판정</li>
             <li><b>중마</b>: 평일 14~16시 인근 주민에게 장보기 품목과 영업 점포를 안내. 시범 시간대 방문객 수와 매출로 판정</li>
             <li><b>신림 시장권</b>: 평일 저녁 귀가 주민을 위한 장보기 품목 판매를 관악신사시장부터 시범 검토. 시범 시간대 구매 건수와 매출로 판정</li>
-            <li><b>국제시장권</b>: 인접 8개 시장의 공동 지도·쿠폰과 동선 안내를 시범 운영. 2개 시장 이상에서 쿠폰을 쓴 비율로 판정</li>
-          </ul><ul class="en"><li><b>Guryongpo</b>: On weekends without a market day, tell travelers which stores are open from 11:00 to 16:00. Judge by the number of open stores and store sales</li> <li><b>Jungma</b>: On weekdays from 14:00 to 16:00, tell nearby residents about grocery items and open stores. Judge by visitors and sales during the pilot hours</li> <li><b>Sillim market area</b>: Consider a pilot of grocery sales for residents coming home on weekday evenings, starting with Gwanak Sinsa Market. Judge by purchases and sales during the pilot hours</li> <li><b>Gukje Market area</b>: Pilot a shared map, coupons, and route guidance across 8 adjacent markets. Judge by the share of coupons used at 2 or more markets</li></ul>
+            <li><b>국제시장권</b>: 국제시장과 약 0.5km 안 7곳, 모두 8개 시장의 공동 지도·쿠폰과 동선 안내를 시범 검토. 2개 시장 이상에서 쿠폰을 쓴 비율로 판정</li>
+          </ul><ul class="en"><li><b>Guryongpo</b>: On weekends without a market day, tell weekend visitors which stores are open from 11:00 to 16:00. Judge by the number of open stores and store sales</li> <li><b>Jungma</b>: On weekdays from 14:00 to 16:00, tell nearby residents about grocery items and open stores. Judge by visitors and sales during the pilot hours</li> <li><b>Sillim market area</b>: Consider a pilot of grocery sales for residents coming home on weekday evenings, starting with Gwanak Sinsa Market. Judge by purchases and sales during the pilot hours</li> <li><b>Gukje Market area</b>: Consider piloting a shared map, coupons, and route guidance across 8 markets, Gukje Market and the 7 within about 0.5 km. Judge by the share of coupons used at 2 or more markets</li></ul>
 
           <p class="note ko">OD·STAY는 행정동 단위라 운영 전후 자료만으로는 시장 방문 효과를 판정하기 어려워, 판정 지표는 시범 구역에서 직접 수집하도록 제안</p><p class="note en">OD and STAY are at the administrative district level, so before-and-after data alone can hardly judge the effect on market visits. We proposed collecting the metrics directly in the pilot areas</p>
 
@@ -982,8 +983,8 @@ footer a{color:var(--t2)}
         <dd>
           <ul class="ko">
             <li>관측 단위가 행정동이라 한 동을 공유하는 시장(광복동 시장 4곳 등)은 구분되지 않고, 실제 입장·구매도 관측되지 않음. 시범 운영에서 현장 지표를 수집하면 이 공백을 메울 수 있음</li>
-            <li>5km Huff 기대점유가 없는 121곳은 결측 표시 후 중앙값으로 대체. 대체 방식을 바꾸면 외곽형이 204곳에서 206곳으로 바뀌므로, 경계에 있는 시장은 시범 대상을 고를 때 따로 검토해야 함</li>
-          </ul><ul class="en"><li>The unit of observation is the administrative district, so markets that share a district (such as the 4 markets in Gwangbok-dong) cannot be told apart, and actual entries and purchases are not observed. Collecting on-site metrics during pilots can fill this gap</li> <li>The 121 markets with no 5 km Huff expected share were flagged as missing and filled with the median. A different imputation moves the outskirts count from 204 to 206, so markets near the boundary need a separate look when choosing pilot sites</li></ul>
+            <li>5km Huff 기대점유가 없는 122곳은 결측 표시 후 중앙값으로 대체. 대체 방식을 바꾸면 외곽형이 206곳에서 203곳으로 바뀌므로, 경계에 있는 시장은 시범 대상을 고를 때 따로 검토해야 함</li>
+          </ul><ul class="en"><li>The unit of observation is the administrative district, so markets that share a district (such as the 4 markets in Gwangbok-dong) cannot be told apart, and actual entries and purchases are not observed. Collecting on-site metrics during pilots can fill this gap</li> <li>The 122 markets with no 5 km Huff expected share were flagged as missing and filled with the median. A different imputation moves the outskirts count from 206 to 203, so markets near the boundary need a separate look when choosing pilot sites</li></ul>
 
           <p class="abbr ko"><b>* Huff 모형</b>: 거리와 매력도로 상권별 방문 확률<span class="nw">(기대점유)을</span> 추정하는 모형</p><p class="abbr en"><b>* Huff model</b>: a model that estimates the probability of visiting each trade area <span class="nw">(expected share)</span> from distance and attractiveness</p>
 
@@ -1294,7 +1295,7 @@ footer a{color:var(--t2)}
       <p class="tldr ko">실시간으로 들어오는 거래를 시뮬레이터로 재현하고, 고객·마케팅 지표와 예측이 이에 맞춰 자동으로 갱신·재학습되는 MLOps Level 1 대시보드 구현</p><p class="tldr en">Built an MLOps Level 1 dashboard where a simulator streams transactions in real time and metrics, forecasts, and retraining update automatically</p>
 
       <div class="stats two">
-        <div class="stat"><b>550.5 vs 853.4</b><span class="ko">검증 58일 1일 앞 예측 MAE (LightGBM vs 전일 값, 시연 화면 기록값)</span><span class="en">One-day-ahead forecast MAE over 58 validation days (LightGBM vs previous-day value; recorded on the demo screen)</span></div>
+        <div class="stat"><b>550.5 vs 853.4</b><span class="ko">검증 58일 1일 앞 예측 MAE (LightGBM vs 전일 값)</span><span class="en">One-day-ahead forecast MAE over 58 validation days (LightGBM vs previous-day value)</span></div>
         <div class="stat"><b class="ko">초당 15건</b><b class="en">15/sec</b><span class="ko">남겨 둔 20% 거래로 재현한 실시간 유입</span><span class="en">Real-time inflow replayed from the held-out 20% of transactions</span></div>
       </div>
       <dl class="steps">
@@ -1342,7 +1343,7 @@ footer a{color:var(--t2)}
               <figcaption><span class="ko"><b>그림 5-1-2. 홈 화면 (팀 결과물)</b>RFM 기반 5개 고객 세그먼트의 고객 수와 매출 (시작 시점 1,288명)</span><span class="en"><b>Figure 5-1-2. Home view (team output)</b>Customer counts and revenue for 5 RFM-based customer segments (1,288 customers at start)</span></figcaption>
             </figure>
           </div>
-          <p class="note ko">검증 MAE는 저장된 시연 화면의 기록값이며, 현재 환경에서 다시 측정한 값은 아님. 재학습 확인도 인위적으로 키운 입력으로 진행</p><p class="note en">Validation MAE is the value recorded on a saved demo screen, not remeasured in the current environment. Retraining was also checked with artificially inflated input</p>
+          <p class="note ko">검증 MAE는 앱 시작 때 학습하며 모형 학습 기록에 남기는 값. 재학습 확인은 인위적으로 키운 입력으로 진행</p><p class="note en">Validation MAE is logged in the model training record when the app trains at startup. Retraining was checked with artificially inflated input</p>
 
         </dd>
         <dt><span class="ko">한계</span><span class="en">Limitations</span></dt>
@@ -1359,7 +1360,7 @@ footer a{color:var(--t2)}
 
     <article class="proj" id="p5-2">
       <h3><span class="no">5-2</span><span class="ko">갤럭시 기기별 사용설명서 RAG 챗봇</span><span class="en">Galaxy Device-Specific User Manual RAG Chatbot</span></h3>
-      <p class="meta"><span class="ko">개인 프로젝트 · 2026.09~2026.10</span><span class="en">Personal project · 2026.09–2026.10</span></p>
+      <p class="meta"><span class="ko">개인 프로젝트 · 2026.09~2026.11</span><span class="en">Personal project · 2026.09–2026.11</span></p>
       <p class="links"><span class="chip">Python</span><span class="chip">LangChain</span><span class="chip">Chroma</span><span class="chip">RAGAS</span><span class="chip">Streamlit</span><span class="chip">MCP</span> <a class="gh" href="https://github.com/hyun8838/samsung-mobile-rag" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><code>hyun8838/samsung-mobile-rag</code><span class="gh-arrow" aria-hidden="true">↗</span></a></p>
       <p class="tldr ko">여러 기기가 설명서를 함께 써 다른 기기의 답이 섞일 수 있어, 질문을 사용자 기기의 설명서 근거에 연결하는 상담 챗봇을 구현</p><p class="tldr en">Several devices share manuals, so answers about other devices can creep in. I built a support chatbot that ties each question to evidence in the user's own device manual</p>
 
@@ -1397,10 +1398,10 @@ footer a{color:var(--t2)}
           </div>
           <p class="note ko">최종 구성이 네 지표에서 1위. 2위와의 R@5 차이는 +0.030 [−0.011, +0.071]로 통계적으로 유의한 차이는 아님</p><p class="note en">The final setup ranked first on all four metrics. Its R@5 lead over second place is +0.030 [−0.011, +0.071], not statistically significant</p>
           <ul class="ko">
-            <li>기기 필터를 검색 단계 안에 넣으면 다른 모델 설명서가 top5에서 사라짐. 후보를 먼저 뽑고 나중에 거르는 기본 설정은 R@5가 0.514에 그침</li>
+            <li>기기 필터를 검색 단계 안에 넣으면 다른 모델 설명서가 top5에서 사라짐. 후보를 먼저 뽑고 나중에 거르는 기본 설정은 R@5가 0.514에 그침(같은 조건에서 기기 필터를 검색 안에 넣으면 0.863)</li>
             <li>설명서에 없는 내용<span class="nw">(예: 수리비)은</span> 그렇다고 밝히고, 삼성 공식 웹사이트 검색 결과를 출처와 함께 따로 보여 주도록 구현</li>
             <li>답변 평가(154문항): 필수 사실 포함률 0.850 [0.802, 0.893], 설명서로 답할 질문을 웹으로 잘못 넘긴 경우 17건. 사람이 확인한 답 40개 중 설명서에 없는 주장이 든 답은 0개</li>
-          </ul><ul class="en"><li>Putting the device filter inside the retrieval step removed other models' manuals from the top 5. The default setup, which retrieves candidates first and filters afterward, reached only 0.514 R@5</li> <li>For content not in the manual <span class="nw">(e.g., repair costs),</span> the chatbot says so and shows results from Samsung's official website separately, with sources</li> <li>Answer evaluation (154 questions): required-fact inclusion 0.850 [0.802, 0.893]; 17 questions the manual could answer were wrongly sent to web search. Of 40 answers checked by a person, 0 contained claims not in the manual</li></ul>
+          </ul><ul class="en"><li>Putting the device filter inside the retrieval step removed other models' manuals from the top 5. The default setup, which retrieves candidates first and filters afterward, reached only 0.514 R@5 (0.863 with the device filter inside retrieval under the same conditions)</li> <li>For content not in the manual <span class="nw">(e.g., repair costs),</span> the chatbot says so and shows results from Samsung's official website separately, with sources</li> <li>Answer evaluation (154 questions): required-fact inclusion 0.850 [0.802, 0.893]; 17 questions the manual could answer were wrongly sent to web search. Of 40 answers checked by a person, 0 contained claims not in the manual</li></ul>
           <div class="figs">
             <figure>
               <a class="zoom" href="assets/fig/rag-answer.png"><img src="assets/fig/rag-answer.png" alt="" loading="lazy" width="1600" height="1125"></a>
@@ -1533,10 +1534,10 @@ footer a{color:var(--t2)}
         <dt><span class="ko">결과</span><span class="en">Results</span></dt>
         <dd>
           <ul class="ko">
-            <li><b>ESG 범주</b>: 사회 범주의 밀도는 한국이 1.57배로 실질 차이. 환경은 유의하나 대학 일반 표현이 섞여 확정하지 않았고, 거버넌스는 양국 사전 차이 때문에 실질 차이로 보지 않음</li>
+            <li><b>ESG 범주</b>: 사회 범주의 밀도는 한국이 1.57배로 실질 차이. 환경은 유의하나 문서 길이 차이가 주된 원인이어서 실질 차이로 단정하지 않았고, 거버넌스는 양국 사전 차이 때문에 실질 차이로 보지 않음</li>
             <li><b>학과</b>: 가정교육은 한국(1.77배), 식품영양은 일본(한국이 0.56배)의 밀도가 높음</li>
             <li><b>페이지 유형</b>: 학과소개는 한국(1.33배), 교수·연구는 일본(한국이 0.65배)의 밀도가 높음</li>
-          </ul><ul class="en"><li><b>ESG categories</b>: Social category density was 1.57× higher in Korea, a confirmed difference. Environment was significant but mixed with general university wording, so it was not confirmed; governance was not treated as a confirmed difference because the two countries' dictionaries differ</li> <li><b>Departments</b>: Density was higher in Korea for home economics education (1.77×) and in Japan for food and nutrition (Korea 0.56×)</li> <li><b>Page types</b>: Density was higher in Korea for department introductions (1.33×) and in Japan for faculty and research pages (Korea 0.65×)</li></ul>
+          </ul><ul class="en"><li><b>ESG categories</b>: Social category density was 1.57× higher in Korea, a confirmed difference. Environment was significant, but the gap mainly came from differences in document length, so it was not treated as a confirmed difference; governance was not treated as a confirmed difference because the two countries' dictionaries differ</li> <li><b>Departments</b>: Density was higher in Korea for home economics education (1.77×) and in Japan for food and nutrition (Korea 0.56×)</li> <li><b>Page types</b>: Density was higher in Korea for department introductions (1.33×) and in Japan for faculty and research pages (Korea 0.65×)</li></ul>
         </dd>
         <dt><span class="ko">한계</span><span class="en">Limitations</span></dt>
         <dd><ul class="ko">
