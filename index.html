@@ -910,7 +910,7 @@ footer a{color:var(--t2)}
         <dt><span class="ko">수행 역할</span><span class="en">My role</span></dt>
         <dd>
           <ul class="ko">
-            <li><b>담당</b>: OD·연령 구성·배후지 유사도 지표 산출, 도심형 아키타입 분석, 신림·국제시장권 사례 해석과 활성화 방안</li>
+            <li><b>담당</b>: OD·연령 구성·배후지 유사도 지표 산출, 도심형 아키타입 분석, 신림·국제시장권 사례 해석</li>
             <li><b>공동 작업</b>: 자료 수집, 시장 분석 테이블 통합, K-Means 외곽·도심 구분</li>
           </ul><ul class="en"><li>Calculated origin-destination (OD), age-mix, and catchment-similarity metrics; applied archetypal analysis to the urban markets; interpreted the Sillim and Gukje Market cases and proposed revitalization plans for them</li> <li>Worked with my teammate on data collection, the market-level analysis table, and the k-means clustering that separated outskirts from urban markets</li></ul>
         </dd>
@@ -1323,8 +1323,8 @@ footer a{color:var(--t2)}
             <li><b>응답 속도</b>: 100초 타이머로 열린 페이지만 다시 계산. 모델은 앱 시작 때 한 번 학습하고, 갱신할 때는 예측만 수행</li>
             <li><b>재학습 조건</b>: 유입된 마케팅비 분포가 기준 분포와 달라져 <span class="nw">Jensen-Shannon</span> 거리가 0.1을 넘으면 LightGBM을 백그라운드에서 재학습해 다음 버전으로 교체</li>
             <li><b>마케팅비 예측</b>: 일별로 변하는 온라인 비용만 LightGBM(1·2·3·7·14일 전 값, 7·14일 평균과 변동폭, 요일)으로 예측하고, 주 단위로 고정된 오프라인 비용은 최근 값을 사용</li>
-            <li><b>CLV 계산</b>: 구매일 단위로 BG/NBD가 향후 구매 횟수와 활동 확률을, Gamma-Gamma가 1회 구매액을 추정해 향후 12개월 CLV 계산 (할인율 월 1%). 첫 화면 표에 CLV 상위 고객과 예측 이탈률을 함께 보여, 거래 유입에 따라 고객 가치가 바뀌거나 고가치 고객의 이탈률이 평소와 다르게 움직이는 것을 관리자가 바로 확인</li>
-          </ul><ul class="en"><li><b>Inflow simulation</b>: With no access to a real database, built a simulator that writes the 20% of transactions not used for training (15 per second) and daily marketing spend (one day every 2 seconds) into SQLite</li> <li><b>Response speed</b>: A 100-second timer recalculates only open pages. The model is trained once at app start, and refreshes run inference only</li> <li><b>Retraining condition</b>: When the incoming marketing spend distribution drifts from the reference and the <span class="nw">Jensen-Shannon</span> distance exceeds 0.1, LightGBM retrains in the background and replaces the current version</li> <li><b>Marketing spend forecast</b>: Forecast only the online cost, which changes daily, with LightGBM (values from 1, 2, 3, 7, and 14 days earlier, 7- and 14-day means and ranges, day of week); used the latest value for the offline cost, which is fixed weekly</li> <li><b>CLV</b>: BG/NBD estimates future purchases and the probability of being active per purchase day, and Gamma-Gamma estimates spend per purchase, giving 12-month CLV (1% monthly discount). The home table lists top-CLV customers with their predicted churn probability, so managers can see customer value shift as transactions arrive and spot unusual churn among high-value customers</li></ul>
+            <li><b>CLV 계산</b>: 구매 이력 기준으로 BG/NBD가 향후 구매 횟수와 활동 확률을, Gamma-Gamma가 거래당 평균 구매액을 추정해 향후 12개월 CLV 계산 (할인율 월 1%). 첫 화면 표에 CLV 상위 고객과 예측 이탈률을 함께 보여, 거래 유입에 따라 고객 가치가 바뀌거나 고가치 고객의 이탈률이 평소와 다르게 움직이는 것을 관리자가 바로 확인</li>
+          </ul><ul class="en"><li><b>Inflow simulation</b>: With no access to a real database, built a simulator that writes the 20% of transactions not used for training (15 per second) and daily marketing spend (one day every 2 seconds) into SQLite</li> <li><b>Response speed</b>: A 100-second timer recalculates only open pages. The model is trained once at app start, and refreshes run inference only</li> <li><b>Retraining condition</b>: When the incoming marketing spend distribution drifts from the reference and the <span class="nw">Jensen-Shannon</span> distance exceeds 0.1, LightGBM retrains in the background and replaces the current version</li> <li><b>Marketing spend forecast</b>: Forecast only the online cost, which changes daily, with LightGBM (values from 1, 2, 3, 7, and 14 days earlier, 7- and 14-day means and ranges, day of week); used the latest value for the offline cost, which is fixed weekly</li> <li><b>CLV</b>: BG/NBD estimates future purchases and the probability of being active from purchase history, and Gamma-Gamma estimates average spend per transaction, giving 12-month CLV (1% monthly discount). The home table lists top-CLV customers with their predicted churn probability, so managers can see customer value shift as transactions arrive and spot unusual churn among high-value customers</li></ul>
 
           <p class="abbr ko"><b>* JS 거리</b>: Jensen-Shannon distance, 두 분포가 얼마나 다른지를 0~1로 나타내는 값</p><p class="abbr en"><b>* JS distance</b>: Jensen-Shannon distance, a 0–1 measure of how different two distributions are</p>
 
@@ -1366,7 +1366,7 @@ footer a{color:var(--t2)}
 
       <div class="stats three">
         <div class="stat"><b>84.0%&nbsp;→&nbsp;0%</b><span class="ko">top5 중 다른 모델 설명서 비율 (품목 필터만&nbsp;→&nbsp;기기 필터)</span><span class="en">Other models' manuals in the top 5 (category filter only&nbsp;→&nbsp;device filter)</span></div>
-        <div class="stat"><b>0.637&nbsp;→&nbsp;0.909</b><span class="ko">검색 R@5, BM25&nbsp;→&nbsp;최종 구성 (판정한 후보 안의 정답 기준)</span><span class="en">Retrieval R@5, BM25&nbsp;→&nbsp;final setup (based on gold chunks among judged candidates)</span></div>
+        <div class="stat"><b>0.637&nbsp;→&nbsp;0.909</b><span class="ko">검색 R@5, BM25&nbsp;→&nbsp;최종 구성 (검색 후보 안에서 판정한 정답 기준)</span><span class="en">Retrieval R@5, BM25&nbsp;→&nbsp;final setup (based on gold chunks among judged candidates)</span></div>
         <div class="stat"><b>0.850</b><span class="ko">답변의 필수 사실 포함률 (154문항, LLM 판정)</span><span class="en">Required facts included in answers (154 questions, LLM-judged)</span></div>
       </div>
       <dl class="steps">
@@ -1511,7 +1511,7 @@ footer a{color:var(--t2)}
     <article class="proj" id="p6-2">
       <h3><span class="no">6-2</span>A Comparative Analysis of ESG Concepts in Home Economics Departments in Korea and Japan: Text Mining of Department Websites</h3>
       <p class="h3-sub ko">한일 가정학 계열 학과 홈페이지의 ESG 개념 비교: 텍스트 마이닝을 중심으로</p><p class="h3-sub en">A Comparative Analysis of ESG Concepts in Home Economics Departments in Korea and Japan: Text Mining of Department Websites</p>
-      <p class="meta"><span class="ko">ICES 2026 국제학술대회 · 제2저자 · 2026.04~2026.08</span><span class="en">ICES 2026 International Conference · Second author · 2026.04–2026.08</span></p>
+      <p class="meta"><span class="ko">ICES 2026(제8차 국제감성과학학술대회) · 제2저자 · 2026.04~2026.08</span><span class="en">ICES 2026 International Conference · Second author · 2026.04–2026.08</span></p>
 
       <p class="links"><span class="chip">Python</span><span class="chip"><span class="nw">gpt-4o-mini</span></span><span class="chip">kss</span> <a class="gh" href="https://github.com/hyun8838/korea-japan-esg-analysis" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><code>hyun8838/korea-japan-esg-analysis</code><span class="gh-arrow" aria-hidden="true">↗</span></a></p>
       <dl class="steps">
